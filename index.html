@@ -2435,7 +2435,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       permSwaps: 'Every-week swaps', noneSwaps: 'None: every meal is on its usual day.',
       resetPerm: 'Back to the usual days', confirm: 'Tap again to confirm',
       permSubs: 'Every-week replacements', noneSubs: 'None.',
-      undo: 'Undo',
+      undo: 'Undo', everyUndone: 'Undone: everything is back to how it was.',
       oneOff: 'One-off replacements', oneOffN: function (n) { return n + ' active right now'; }, clearOneOff: 'Undo them all',
       backUsual: 'Back to the usual days.',
       // progress
@@ -2778,7 +2778,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       permSwaps: 'تبديلات كل أسبوع', noneSwaps: 'مفيش: كل وجبة في يومها الأصلي.',
       resetPerm: 'رجّع الأيام زي الأصل', confirm: 'دوس تاني للتأكيد',
       permSubs: 'بدائل كل أسبوع', noneSubs: 'مفيش.',
-      undo: 'رجّعها',
+      undo: 'رجّعها', everyUndone: 'اتلغى: كل حاجة رجعت زي ما كانت.',
       oneOff: 'بدائل لمرة واحدة', oneOffN: function (n) { return 'فيه ' + n + ' شغالين دلوقتي'; }, clearOneOff: 'رجّعهم كلهم',
       backUsual: 'رجعت الأيام زي الأصل.',
       kg: 'كيلو', wkMin: ['ح', 'ن', 'ث', 'ر', 'خ', 'ج', 'س'],
@@ -4001,6 +4001,23 @@ if (typeof module !== 'undefined') module.exports = ENG;
     });
     return { n: Object.keys(places).length, list: labels.join(prefs.lang === 'ar' ? '؛ ' : '; ') };
   }
+  // Nov 29: an "every week" choice tapped by mistake can be taken back from the toast that follows it. Whatever the
+  // choice changed (the swaps, the replacements and the one-off ones it cleared, the week's make-up) goes back to how
+  // it was just before the tap.
+  var undoEvery = null;
+  function everyUndo(before) {
+    undoEvery = null;
+    if (!before || !state) return null;
+    var snap = {}, seen = {}, n = 0;
+    Object.keys(before).concat(Object.keys(state)).forEach(function (k) {
+      if (k === 'updated' || seen[k]) return;
+      seen[k] = 1;
+      if (JSON.stringify(before[k]) !== JSON.stringify(state[k])) { snap[k] = before[k]; n++; }
+    });
+    if (!n) return null;
+    undoEvery = { id: 'u' + Date.now(), snap: snap };
+    return { label: T_().undo, act: 'undo-every', attrs: { 'data-u': undoEvery.id } };
+  }
   function finish(msg, act) {
     var ret = sheet && sheet.ret;
     sheet = null; renderSheet();
@@ -4034,7 +4051,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
     commit();
     var skip = {}; skip[d + '-' + SWD.block[slot][d]] = 1; skip[e + '-' + SWD.block[slot][e]] = 1;
     var r = afterChange(before, skip), t = T_();
-    finish(t.swapped + ' ' + (r.list ? t.alsoUpdated(r.list) : t.nothingElse));
+    finish(t.swapped + ' ' + (r.list ? t.alsoUpdated(r.list) : t.nothingElse), scope === 'all' ? everyUndo(before) : null);
   }
   function resetPerm() {
     if (!state) return;
@@ -4060,10 +4077,10 @@ if (typeof module !== 'undefined') module.exports = ENG;
   function doRep(scope) {
     var s = sheet;
     if (!s || !s.pick) return;
-    var g = s.pick.ing, id = s.pick.id, x = s.ctx, t = T_();
+    var g = s.pick.ing, id = s.pick.id, x = s.ctx, t = T_(), b0 = scope === 'all' && state ? clone(state) : null;
     var r = repApply(g, id, scope, x);
     var a = ENG.altOf(g, id), what = a ? altName(a) : baseName(g);
-    finish(t.repDone(what, scope === 'all' ? t.scopeAll : scope === 'week' ? (x.shop ? t.scopeShop : t.scopeWeek) : scope === 'line' ? x.line.label : t.scopeMeal, r.n));
+    finish(t.repDone(what, scope === 'all' ? t.scopeAll : scope === 'week' ? (x.shop ? t.scopeShop : t.scopeWeek) : scope === 'line' ? x.line.label : t.scopeMeal, r.n), b0 ? everyUndo(b0) : null);
   }
   // A replacement picked on a shopping list (the week's list, the first-week list or a day-by-day line) is what gets
   // bought, so it is used at once in every meal of that week and on both lists: nothing to answer. The toast offers to
@@ -6286,6 +6303,15 @@ if (typeof module !== 'undefined') module.exports = ENG;
       }
     }
     else if (a === 'rep-do') doRep(b.getAttribute('data-scope'));
+    else if (a === 'undo-every') {
+      var u = undoEvery;
+      if (!u || !state || b.getAttribute('data-u') !== u.id) return;
+      undoEvery = null;
+      Object.keys(u.snap).forEach(function (k) { if (u.snap[k] === undefined) delete state[k]; else state[k] = clone(u.snap[k]); });
+      buyCache = null; updatedSet = {};
+      commit(); render();
+      toast(t.everyUndone);
+    }
     else if (a === 'sheet-close') closeSheet();
     else if (a === 'todo-done') {
       if (!state) return;

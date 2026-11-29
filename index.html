@@ -4769,6 +4769,21 @@ if (typeof module !== 'undefined') module.exports = ENG;
     var b = a.map(function (g) { return g + ' g'; });
     return b.length > 1 ? b.slice(0, -1).join(', ') + ' and ' + b[b.length - 1] : b[0];
   }
+  // Nov 29: fresh produce is bought by weight, so its lines say about what it weighs as well as how many. Grams a piece
+  // as bought (the nutrition uses the same onions; a pepper or a carrot in place of tomatoes or cucumbers has its own)
+  var PCW = { tomM: 120, tomS: 100, cuc: 100, oniM: 100, oniS: 70, gar: 40, lem: 30, ora: 200, apple: 170, banana: 120, guava: 120, mandarin: 80, plum: 60 };
+  function wtTxt(g) {
+    var en = prefs.lang === 'en';
+    if (g >= 1000) return (Math.round(g / 100) / 10).toFixed(1).replace(/\.0$/, '') + (en ? ' kg' : ' كيلو');
+    return (g >= 300 ? Math.round(g / 50) * 50 : Math.max(10, Math.round(g / 10) * 10)) + (en ? ' g' : ' جرام');
+  }
+  // "17 medium and 4 small" -> "17 medium and 4 small, about 2.4 kg" (left alone if it already gives a weight)
+  function withWt(amt, g) {
+    var s = stripTags(amt);
+    if (!(g > 0) || /\d\s*(kg|g)\b|كيلو|جرام/.test(s)) return amt;
+    return amt + (prefs.lang === 'en' ? ', about ' : '، حوالي ') + wtTxt(g);
+  }
+  function fruitW(subs) { return PCW[subs && subs.ora ? subs.ora.id : 'ora'] || 0; }
   // name, amount and "when it arrives" for one line of the list
   function buyParts(x) {
     var t = T_(), en = prefs.lang === 'en', sfx = en ? '' : 'A';
@@ -4790,11 +4805,14 @@ if (typeof module !== 'undefined') module.exports = ENG;
       amt = subs.mus ? f(x.n === 1 ? '⟦mus.one' + sfx + '⟧' : x.n === 2 ? '⟦mus.two' + sfx + '⟧' : x.n + ' × ⟦mus.one' + sfx + '⟧')
         : en ? x.n + (x.n === 1 ? ' pack' : ' packs') + ' of 200 g' : (x.n === 1 ? 'علبة 200 جرام' : x.n + ' علب، 200 جرام كل علبة');
     } else if ((x.id === 'tom' || x.id === 'cuc') && subs[x.id]) {
-      amt = n + f('⟦' + x.id + '.sfx' + sfx + '⟧');
+      amt = withWt(n + f('⟦' + x.id + '.sfx' + sfx + '⟧'), n * (subs[x.id].pcg || 0));
     } else if (x.id === 'tom' || x.id === 'oni') {
       amt = en ? [x.m ? x.m + ' medium' : '', x.s ? x.s + ' small' : ''].filter(Boolean).join(' and ')
         : [x.m ? x.m + ' وسط' : '', x.s ? arSm(x.s) : ''].filter(Boolean).join(' و');
-    } else if (x.id === 'cuc' || x.id === 'egg' || x.id === 'ora') amt = String(n);
+      amt = withWt(amt, x.id === 'tom' ? x.m * PCW.tomM + x.s * PCW.tomS : x.m * PCW.oniM + x.s * PCW.oniS);
+    } else if (x.id === 'egg') amt = String(n);
+    else if (x.id === 'cuc') amt = withWt(String(n), n * PCW.cuc);
+    else if (x.id === 'ora') amt = withWt(String(n), n * fruitW(subs));
     else if ((x.id === 'qar' || x.id === 'ray') && x.g) amt = x.g + (en ? ' g' : ' جرام') + ' · ' + ENG.measure(x.id, subs[x.id] || null, x.g, prefs.lang);
     else if (x.id === 'yog' && n === 1) amt = f('⟦yog.cup' + sfx + '⟧');
     else if (x.id === 'yog') {
@@ -4805,7 +4823,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       else if ((ym = /^(\d+) /.exec(amt))) amt = amt.replace(ym[0], n + ' ');
     }
     else if (x.id === 'brd') amt = n > 2 && !subs.brd ? (en ? n + ' loaves, about 90 g each' : n + (n > 10 ? ' رغيف' : ' أرغفة') + '، حوالي 90 جرام الرغيف') : f(n === 1 ? '⟦brd.one' + sfx + '⟧' : n === 2 ? '⟦brd.two' + sfx + '⟧' : n + ' × ⟦brd.one' + sfx + '⟧');
-    else if (x.id === 'lem') amt = en ? (n === 1 ? '1 small baladi lemon' : n + ' small baladi lemons') : (n === 1 ? 'لمونة بلدي صغيرة' : n + ' لمونة بلدي صغيرة');
+    else if (x.id === 'lem') amt = withWt(en ? (n === 1 ? '1 small baladi lemon' : n + ' small baladi lemons') : (n === 1 ? 'لمونة بلدي صغيرة' : n + ' لمونة بلدي صغيرة'), n * PCW.lem);
     else if (x.id === 'tun' || x.id === 'ful' || x.id === 'chp') amt = en ? (n === 1 ? '1 can' : n + ' cans') : (n === 1 ? 'علبة' : n + ' علب');
     else if (x.id === 'mol') amt = en ? (n === 1 ? '1 bag of 400 g' : n + ' bags of 400 g') : (n === 1 ? 'كيس 400 جرام' : n + ' كيس، 400 جرام كل كيس');
     if ((x.id === 'sar' || x.id === 'mac') && x.frz) note = t.buyFishBag;
@@ -5347,6 +5365,17 @@ if (typeof module !== 'undefined') module.exports = ENG;
     var key = list === 'f' ? 'first' : 'weekly', subs = ENG.resolve(subMap(S, null)), ex = ENG.mkExtras(mkWeek(addK(S, 1)).byMeal);
     var g = ENG.listGroups(prefs.lang, key, subs, ex), ge = prefs.lang === 'en' ? g : ENG.listGroups('en', key, subs, ex);
     g.forEach(function (o, gi) { o.sig = ge[gi].rows.map(function (r) { return stripTags(r[0]) + '|' + stripTags(r[r.length - 1]); }); });
+    var rows = g[0] && g[0].rows;
+    if (rows) {
+      var cell = function (id) { var r = rows[ENG.BUY[id].row]; return r ? stripTags(r[r.length - 1]) : ''; };
+      var setW = function (id, grams) { var r = rows[ENG.BUY[id].row]; if (r) r[r.length - 1] = withWt(r[r.length - 1], grams); };
+      var num = function (id) { var m = /\d+/.exec(cell(id)); return m ? +m[0] : 0; };
+      var om = /(\d+)\s*(medium|وسط)/.exec(cell('oni')), os = /(\d+)\s*(small|صغير)/.exec(cell('oni'));
+      setW('oni', (om ? +om[1] : 0) * PCW.oniM + (os ? +os[1] : 0) * PCW.oniS);
+      if (!subs.gar) setW('gar', num('gar') * PCW.gar);
+      setW('lem', num('lem') * PCW.lem);
+      setW('ora', num('ora') * fruitW(subs));
+    }
     return g;
   }
   // a tick on the shopping list holds what the line said then; if the line changes later, it shows as not bought yet

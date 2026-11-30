@@ -591,7 +591,7 @@ li.is-done .bnote, li.is-done .bwhen { display: none; }
 .note.stick { margin: 6px 0 0; }
 .wt-table small.since { display: block; font-size: 11.5px; color: var(--warn); white-space: normal; max-width: 14em; line-height: 1.35; margin-top: 2px; }
 
-/* When the weigh-in was (Nov 29): in the morning after the toilet, or later in the day (counts as 1 kg less) */
+/* When the weigh-in was (Nov 29): in the morning after the toilet, or later in the day (counts a little less) */
 .wt-form .wt-when { flex: 1 1 100%; max-width: 460px; }
 .wt-form .wt-when .seg { display: grid; grid-template-columns: 1fr 1fr; border-radius: 12px; }
 .wt-form .wt-when .seg button { border-radius: 9px; padding: 7px 8px; white-space: normal; line-height: 1.3; text-align: center; }
@@ -2452,13 +2452,13 @@ if (typeof module !== 'undefined') module.exports = ENG;
       wtSaved: function (kg, date) { return 'Saved: ' + kg + ' kg on ' + date + '.'; },
       // when the weigh-in was (Nov 29)
       wtWhen: 'When', wtAm: 'Morning, after the toilet', wtPm: 'Later in the day', wtAmS: 'Morning', wtPmS: 'Later', wtPmD: 'later in the day',
-      wtPmHint: "Later in the day you weigh about a kilo more (the day's food and water), so this counts as 1 kg less. A morning weigh-in in the same week counts instead.",
-      wtSavedPm: function (kg, date, adj) { return 'Saved: ' + kg + ' kg on ' + date + ', later in the day. It counts as ' + adj + ' kg.'; },
-      wtMarked: function (pm, date, adj) { return pm ? date + ': later in the day, so it counts as ' + adj + ' kg.' : date + ': in the morning.'; },
+      wtPmHint: function (g) { return g ? "Later in the day the scale reads a little higher (the day's food and water). Going by your own weigh-ins that's about " + g + ' for now, so this counts as ' + g + ' less. A morning weigh-in in the same week counts instead.' : 'Going by your own weigh-ins, later in the day reads no higher than your mornings for now, so this counts as it is. A morning weigh-in in the same week counts instead.'; },
+      wtSavedPm: function (kg, date, adj) { return 'Saved: ' + kg + ' kg on ' + date + ', later in the day.' + (adj ? ' It counts as ' + adj + ' kg.' : ''); },
+      wtMarked: function (pm, date, adj) { return pm ? date + ': later in the day' + (adj ? ', so it counts as ' + adj + ' kg.' : '.') : date + ': in the morning.'; },
       wtLate: function (raw) { return 'later in the day: ' + raw + ' on the scale'; },
       wtScale: function (raw) { return raw + ' on the scale'; },
       wtWhenAria: function (d, pm) { return d + ': ' + (pm ? 'later in the day' : 'in the morning') + '. Tap to change.'; },
-      chkPm: 'It was later in the day, so it counts as 1 kg less. Weigh tomorrow morning after the toilet and enter it under Progress: that one counts for this week instead.',
+      chkPm: function (g) { return 'It was later in the day' + (g ? ', so it counts as about ' + g + ' less' : '') + '. Weigh tomorrow morning after the toilet and enter it under Progress: that one counts for this week instead.'; },
       wtBad: 'Enter your weight in kg, for example 104.6.', wtBadDate: 'Pick the day you weighed yourself. It cannot be in the future.',
       wtNow: 'Now', wtLost: 'Lost so far', wtGained: 'Up so far', wtSince: function (d) { return 'since ' + d; },
       wtPace: function (w) { return 'Last ' + w + ' weeks'; }, perWeekLost: 'lost a week', perWeekGained: 'gained a week', wtPaceNeed: 'shows on your 4th Sunday weigh-in',
@@ -2793,13 +2793,13 @@ if (typeof module !== 'undefined') module.exports = ENG;
       wtDate: 'اليوم', wtKg: 'الوزن بالكيلو', wtToday: 'وزن النهارده بالكيلو', wtThatDay: 'الوزن اليوم ده بالكيلو', wtSave: 'سجّل', seeChart: 'شوف الرسم',
       wtSaved: function (kg, date) { return 'اتسجّل: ' + kg + ' كيلو يوم ' + date + '.'; },
       wtWhen: 'إمتى', wtAm: 'الصبح بعد الحمام', wtPm: 'متأخر في اليوم', wtAmS: 'الصبح', wtPmS: 'متأخر', wtPmD: 'متأخر في اليوم',
-      wtPmHint: 'متأخر في اليوم بتبقى أتقل حوالي كيلو (أكل اليوم وشربه)، فالوزن ده بيتحسب أقل بكيلو. ولو اتوزنت الصبح في نفس الأسبوع، وزن الصبح هو اللي بيتحسب.',
-      wtSavedPm: function (kg, date, adj) { return 'اتسجّل: ' + kg + ' كيلو يوم ' + date + '، متأخر في اليوم. بيتحسب ' + adj + ' كيلو.'; },
-      wtMarked: function (pm, date, adj) { return pm ? date + ': متأخر في اليوم، فبيتحسب ' + adj + ' كيلو.' : date + ': الصبح.'; },
+      wtPmHint: function (g) { return g ? 'متأخر في اليوم الميزان بيقرا أعلى شوية (أكل اليوم وشربه). على حسب أوزانك انت، الفرق ده حوالي ' + g + ' دلوقتي، فالوزن ده بيتحسب أقل بـ' + g + '. ولو اتوزنت الصبح في نفس الأسبوع، وزن الصبح هو اللي بيتحسب.' : 'على حسب أوزانك انت لحد دلوقتي، الوزن متأخر في اليوم مش أعلى من أوزان الصبح، فبيتحسب زي ما هو. ولو اتوزنت الصبح في نفس الأسبوع، وزن الصبح هو اللي بيتحسب.'; },
+      wtSavedPm: function (kg, date, adj) { return 'اتسجّل: ' + kg + ' كيلو يوم ' + date + '، متأخر في اليوم.' + (adj ? ' بيتحسب ' + adj + ' كيلو.' : ''); },
+      wtMarked: function (pm, date, adj) { return pm ? date + ': متأخر في اليوم' + (adj ? '، فبيتحسب ' + adj + ' كيلو.' : '.') : date + ': الصبح.'; },
       wtLate: function (raw) { return 'متأخر في اليوم: ' + raw + ' على الميزان'; },
       wtScale: function (raw) { return raw + ' على الميزان'; },
       wtWhenAria: function (d, pm) { return d + ': ' + (pm ? 'متأخر في اليوم' : 'الصبح') + '. دوس عشان تغيّره.'; },
-      chkPm: 'الوزن ده كان متأخر في اليوم، فبيتحسب أقل بكيلو. اتوزن بكرة الصبح بعد الحمام واكتبه في التقدّم: وزن بكرة هو اللي هيتحسب للأسبوع ده.',
+      chkPm: function (g) { return 'الوزن ده كان متأخر في اليوم' + (g ? '، فبيتحسب أقل بحوالي ' + g : '') + '. اتوزن بكرة الصبح بعد الحمام واكتبه في التقدّم: وزن بكرة هو اللي هيتحسب للأسبوع ده.'; },
       wtBad: 'اكتب وزنك بالكيلو، مثلًا 104.6.', wtBadDate: 'اختار اليوم اللي اتوزنت فيه. مينفعش يكون في المستقبل.',
       wtNow: 'دلوقتي', wtLost: 'نزلت لحد دلوقتي', wtGained: 'زدت لحد دلوقتي', wtSince: function (d) { return 'من ' + d; },
       wtPace: function (w) { return 'آخر ' + w + ' أسابيع'; }, perWeekLost: 'نزول في الأسبوع', perWeekGained: 'زيادة في الأسبوع', wtPaceNeed: 'هيظهر مع رابع وزن يوم حد',
@@ -4265,16 +4265,49 @@ if (typeof module !== 'undefined') module.exports = ENG;
   function signed(n) { var x = (n > 0 ? '+' : n < 0 ? '−' : '') + fmtKg(Math.abs(n)); return prefs.lang === 'ar' ? '\u2066' + x + '\u2069' : x; }
   // a weight as the scale shows it: 103.25, or 103.3 when there is no second decimal (never 103.30)
   function fmtKg(w) { var r = Math.round(w * 100) / 100; return Math.abs(r * 10 - Math.round(r * 10)) < 1e-6 ? r.toFixed(1) : r.toFixed(2); }
-  // Nov 29: a weigh-in later in the day reads about a kilo high (the day's food and water are still in you), so it
-  // counts as WT_PM kg less: w is what a weigh-in counts as, raw what the scale said, pm whether it was later in the day.
-  var WT_PM = 1, wtPick = null;
+  // A weigh-in later in the day reads higher than that morning would have (the day's food and water are still in you),
+  // so it counts as wtGap() kg less: w is what a weigh-in counts as, raw what the scale said, pm whether it was later in
+  // the day, adj whether anything came off.
+  // Nov 30: the gap is Seif's own, not a flat kilo (a flat kilo put 102.65 on the scale on Nov 29 at ≈101.65, under
+  // mornings of 102.75 the day before and 103 the day after). Each later-in-the-day weigh-in with a morning one in the
+  // 3 days before it and in the 3 days after it is one measured gap: the scale's number minus that day's morning weight
+  // on the straight line between those two mornings. Mornings alone move about half a kilo from one day to the next, so
+  // one gap is rough: WT_PM0 (a usual gap) counts as one more of them, and the average is kept between 0 and 1.5 kg,
+  // to the nearest 0.05 kg like the scale.
+  var WT_PM0 = 0.5, wtPick = null, wtGapMemo = null;
   function wtPm(k) { return !!(state && state.wtAt && state.wtAt[k] === 'pm'); }
   function approx(w) { var x = '≈' + fmtKg(w); return prefs.lang === 'ar' ? '⁦' + x + '⁩' : x; }
+  function wtGap() {
+    if (!state || !state.wt) return WT_PM0;
+    var sig = JSON.stringify([state.wt, state.wtAt || {}]);
+    if (wtGapMemo && wtGapMemo.sig === sig) return wtGapMemo.v;
+    var ks = Object.keys(state.wt).filter(function (k) { return state.wt[k] > 0; }).sort(), sum = WT_PM0, n = 1;
+    ks.forEach(function (k, i) {
+      if (!wtPm(k)) return;
+      var a = null, b = null, j;
+      for (j = i - 1; j >= 0 && !a; j--) if (!wtPm(ks[j])) a = ks[j];
+      for (j = i + 1; j < ks.length && !b; j++) if (!wtPm(ks[j])) b = ks[j];
+      if (!a || !b) return;
+      var d = parseYmd(k), da = diffDays(parseYmd(a), d), db = diffDays(d, parseYmd(b));
+      if (da < 1 || da > 3 || db < 1 || db > 3) return;
+      sum += state.wt[k] - (state.wt[a] + (state.wt[b] - state.wt[a]) * da / (da + db)); n++;
+    });
+    var v = Math.round(Math.max(0, Math.min(1.5, sum / n)) * 20) / 20;
+    wtGapMemo = { sig: sig, v: v };
+    return v;
+  }
+  // what raw kg on the scale later in the day counts as
+  function wtCounts(raw) { return Math.round((raw - wtGap()) * 100) / 100; }
+  // the gap in words (150 g; 1.2 kg from a kilo up), or '' when nothing comes off
+  function wtGapTxt() {
+    var g = wtGap(), en = prefs.lang === 'en';
+    return !(g > 0) ? '' : g < 1 ? Math.round(g * 1000) + (en ? ' g' : ' جرام') : fmtKg(g) + (en ? ' kg' : ' كيلو');
+  }
   function weighIns() {
     if (!state || !state.wt) return [];
     return Object.keys(state.wt).sort().filter(function (k) { return state.wt[k] > 0; }).map(function (k) {
-      var raw = state.wt[k], pm = wtPm(k);
-      return { k: k, d: parseYmd(k), w: pm ? Math.round((raw - WT_PM) * 100) / 100 : raw, raw: raw, pm: pm };
+      var raw = state.wt[k], pm = wtPm(k), w = pm ? wtCounts(raw) : raw;
+      return { k: k, d: parseYmd(k), w: w, raw: raw, pm: pm, adj: pm && w !== raw };
     });
   }
   // one weigh-in per plan week: the first one of that week (Sunday's, unless it was missed); Nov 29: the first one in
@@ -4337,8 +4370,9 @@ if (typeof module !== 'undefined') module.exports = ENG;
     else if (st === 2) txt = t.chkStall2;
     else if (st === 1) txt = t.chkStall(t.stallWhy(pc.lost, pc.weeks));
     else txt = t.chkOk(pc.lost.toFixed(1), pc.weeks, pc.perWeek.toFixed(1));
-    // Nov 29: weighed later in the day, so it counts as 1 kg less, and tomorrow morning's weigh-in can take its place
-    if (wtPm(today) && wk[wk.length - 1].k === today) txt += ' ' + t.chkPm;
+    // Nov 29: weighed later in the day, so it counts a little less (Nov 30: by Seif's own gap), and tomorrow morning's
+    // weigh-in can take its place
+    if (wtPm(today) && wk[wk.length - 1].k === today) txt += ' ' + t.chkPm(wtGapTxt());
     return '<p class="wchk">' + ICON_CHECK + '<span>' + esc(txt) + '</span></p>';
   }
   function planLines() {
@@ -4395,14 +4429,14 @@ if (typeof module !== 'undefined') module.exports = ENG;
     return '<div class="fld wt-when"><span id="wtWhen' + id + '">' + esc(t.wtWhen) + '</span><div class="seg" role="group" aria-labelledby="wtWhen' + id + '">' +
       '<button type="button" data-act="wt-when" data-v="am" aria-pressed="' + !pm + '"' + dis + '>' + esc(t.wtAm) + '</button>' +
       '<button type="button" data-act="wt-when" data-v="pm" aria-pressed="' + pm + '"' + dis + '>' + esc(t.wtPm) + '</button></div></div>' +
-      '<p class="note wt-pm"' + (pm ? '' : ' hidden') + '>' + esc(t.wtPmHint) + '</p>';
+      '<p class="note wt-pm"' + (pm ? '' : ' hidden') + '>' + esc(t.wtPmHint(wtGapTxt())) + '</p>';
   }
   function tilesHtml(list) {
     var t = T_(), first = list[0], last = list[list.length - 1], diff = Math.round((first.w - last.w) * 100) / 100;
     var wk = weeklyOf(list), pc = paceAt(wk, wk.length - 1), exp = expectedAt(last.w);
     var unit = '<small> ' + esc(t.kg) + '</small>';
     return '<div class="tiles">' +
-      '<div class="tile"><span class="t-l">' + esc(t.wtNow) + '</span><span class="t-v">' + (last.pm ? approx(last.w) : fmtKg(last.w)) + unit + '</span><span class="t-d">' + esc(fmtDate(last.d) + (last.pm ? ' · ' + t.wtPmD : '')) + '</span></div>' +
+      '<div class="tile"><span class="t-l">' + esc(t.wtNow) + '</span><span class="t-v">' + (last.adj ? approx(last.w) : fmtKg(last.w)) + unit + '</span><span class="t-d">' + esc(fmtDate(last.d) + (last.pm ? ' · ' + t.wtPmD : '')) + '</span></div>' +
       '<div class="tile"><span class="t-l">' + esc(diff >= 0 ? t.wtLost : t.wtGained) + '</span><span class="t-v">' + fmtKg(Math.abs(diff)) + unit + '</span><span class="t-d">' + esc(t.wtSince(fmtShort(first.d))) + '</span></div>' +
       '<div class="tile"><span class="t-l">' + esc(t.wtPace(pc ? pc.weeks : 3)) + '</span><span class="t-v">' + (pc ? Math.abs(pc.perWeek).toFixed(1) + unit : '–') + '</span><span class="t-d">' +
       esc(pc ? (pc.perWeek >= 0 ? t.perWeekLost : t.perWeekGained) + (exp ? ' · ' + t.wtExpect(exp) : '') : t.wtPaceNeed) + '</span></div></div>';
@@ -4414,7 +4448,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       var sp = i > 0 ? slipParts(slips(ymd(addDays(list[i - 1].d, 1)), ymd(addDays(e.d, -1)))) : [];
       rows += '<tr><td>' + esc(fmtDate(e.d)) +
         '<button type="button" class="wt-at' + (e.pm ? ' is-pm' : '') + '" data-act="wt-at" data-k="' + e.k + '" aria-label="' + esc(t.wtWhenAria(fmtDate(e.d), e.pm)) + '" title="' + esc(e.pm ? t.wtPm : t.wtAm) + '"' + dis + '>' + (e.pm ? ICON_MOON : ICON_SUN) + '<span>' + esc(e.pm ? t.wtPmS : t.wtAmS) + '</span></button>' +
-        (sp.length ? '<small class="since">' + esc(t.since(sp)) + '</small>' : '') + '</td><td>' + (e.pm ? approx(e.w) + '<small class="scale">' + esc(t.wtScale(fmtKg(e.raw))) + '</small>' : fmtKg(e.w)) + '</td><td>' + (ch == null ? '' : esc(signed(ch))) + '</td><td><button type="button" class="btn quiet sm" data-act="wt-del" data-k="' + e.k + '" aria-label="' + esc(t.delAria(fmtDate(e.d))) + '"' + dis + '>' + esc(t.del) + '</button></td></tr>';
+        (sp.length ? '<small class="since">' + esc(t.since(sp)) + '</small>' : '') + '</td><td>' + (e.adj ? approx(e.w) + '<small class="scale">' + esc(t.wtScale(fmtKg(e.raw))) + '</small>' : fmtKg(e.w)) + '</td><td>' + (ch == null ? '' : esc(signed(ch))) + '</td><td><button type="button" class="btn quiet sm" data-act="wt-del" data-k="' + e.k + '" aria-label="' + esc(t.delAria(fmtDate(e.d))) + '"' + dis + '>' + esc(t.del) + '</button></td></tr>';
     }
     return '<details class="wt-all" data-open="wt"' + (openSet.wt ? ' open' : '') + '><summary>' + esc(t.wtAll) + ' (' + list.length + ')' + CHEV + '</summary><div class="tbl-wrap"><table class="wt-table"><thead><tr><th>' +
       esc(t.colDate) + '</th><th>' + esc(t.colKg) + '</th><th>' + esc(t.colChg) + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div></details>';
@@ -4530,7 +4564,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
     if (list.length > 1) s += '<path class="ln" d="' + list.map(function (e, i) { return (i ? 'L' : 'M') + X(e.d.getTime()).toFixed(1) + ' ' + Y(e.w).toFixed(1); }).join(' ') + '"/>';
     s += '<line class="xh" x1="0" x2="0" y1="' + m.t + '" y2="' + (m.t + ph) + '" visibility="hidden"/>';
     list.forEach(function (e, i) {
-      s += '<circle class="pt' + (e.pm ? ' pm' : '') + '" data-i="' + i + '" tabindex="0" role="img" aria-label="' + esc(fmtDate(e.d) + ': ' + (e.pm ? approx(e.w) : fmtKg(e.w)) + ' ' + t.kg + (e.pm ? ', ' + t.wtLate(fmtKg(e.raw)) : '')) + '" cx="' + X(e.d.getTime()).toFixed(1) + '" cy="' + Y(e.w).toFixed(1) + '" r="' + (i === list.length - 1 ? 5 : 4) + '"/>';
+      s += '<circle class="pt' + (e.pm ? ' pm' : '') + '" data-i="' + i + '" tabindex="0" role="img" aria-label="' + esc(fmtDate(e.d) + ': ' + (e.adj ? approx(e.w) : fmtKg(e.w)) + ' ' + t.kg + (e.pm ? ', ' + t.wtLate(fmtKg(e.raw)) : '')) + '" cx="' + X(e.d.getTime()).toFixed(1) + '" cy="' + Y(e.w).toFixed(1) + '" r="' + (i === list.length - 1 ? 5 : 4) + '"/>';
     });
     s += '<text class="end" x="' + (X(last.d.getTime()) + 10).toFixed(1) + '" y="' + (Y(last.w) + 4).toFixed(1) + '">' + fmtKg(last.w) + ' ' + esc(t.kg) + '</text>';
     s += '<rect class="hit" x="' + m.l + '" y="' + m.t + '" width="' + pw + '" height="' + ph + '" fill="transparent"/></svg><div class="tip" hidden></div>';
@@ -4541,7 +4575,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       var e = i != null ? list[i] : null, day = e ? e.d : dd, x = X(day.getTime()), sc = (host.clientWidth || W) / W, hw = host.clientWidth || W, ls = dayLines(ymd(day), false);
       xh.setAttribute('x1', x.toFixed(1)); xh.setAttribute('x2', x.toFixed(1)); xh.setAttribute('visibility', 'visible');
       tip.textContent = '';
-      var b = document.createElement('b'); b.textContent = e ? (e.pm ? approx(e.w) : fmtKg(e.w)) + ' ' + t.kg : fmtDate(day); tip.appendChild(b);
+      var b = document.createElement('b'); b.textContent = e ? (e.adj ? approx(e.w) : fmtKg(e.w)) + ' ' + t.kg : fmtDate(day); tip.appendChild(b);
       if (e) tip.appendChild(document.createTextNode(fmtDate(e.d)));
       if (e && e.pm) { var d1 = document.createElement('div'); d1.textContent = t.wtLate(fmtKg(e.raw)); tip.appendChild(d1); }
       if (e && i > 0) { var d2 = document.createElement('div'); d2.textContent = t.tipChange(signed(Math.round((e.w - list[i - 1].w) * 100) / 100)); tip.appendChild(d2); }
@@ -6539,7 +6573,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       commit();
       pendingFocus = '[data-act="wt-at"][data-k="' + wk2 + '"]';
       render();
-      toast(t.wtMarked(pm2, fmtDate(parseYmd(wk2)), fmtKg(state.wt[wk2] - WT_PM)));
+      toast(t.wtMarked(pm2, fmtDate(parseYmd(wk2)), wtGap() > 0 ? fmtKg(wtCounts(state.wt[wk2])) : ''));
     }
     else if (a === 'nb') { sheet = { type: 'nb', k: b.getAttribute('data-k'), g: b.getAttribute('data-g'), ret: retSel(b) }; renderSheet(true); }
     else if (a === 'nb-do') {
@@ -6658,7 +6692,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
     commit();
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     render();
-    toast(pm ? t.wtSavedPm(fmtKg(kg), fmtDate(parseYmd(date)), fmtKg(kg - WT_PM)) : t.wtSaved(fmtKg(kg), fmtDate(parseYmd(date))));
+    toast(pm ? t.wtSavedPm(fmtKg(kg), fmtDate(parseYmd(date)), wtGap() > 0 ? fmtKg(wtCounts(kg)) : '') : t.wtSaved(fmtKg(kg), fmtDate(parseYmd(date))));
   });
   var resizeTimer = null;
   window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawChart, 150); });

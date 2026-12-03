@@ -362,6 +362,10 @@ html.sheet-open { overflow: hidden; }
 .ex-none { justify-self: center; width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
 /* Dec 3: the box picked on Progress, and its three choices under the grid */
 .ex-c.is-sel { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* not marked on a past day: counted as done, a lighter tick than one marked */
+.ex-c.is-auto { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.k .dn.auto { background: transparent; border: 1px dashed color-mix(in srgb, var(--accent) 60%, transparent); }
+.ex-pick .note { margin: 0; }
 .ex-pick { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .ex-pick .log-t, .catchup .cu-l { font-size: 13px; font-weight: 600; }
 .ex-pick .card-tools, .catchup .card-tools { margin: 0; }
@@ -2555,7 +2559,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       exSwapsH: 'Exercises swapped', exProg: ' Swapped exercises: each one\u2019s own step says how to make it harder.',
       exNeed: { chair: 'a sturdy chair', counter: 'the kitchen counter', rug: 'a rug or mat', wall: 'a bare wall', stair: 'the stairs', bag: 'a backpack with a few books', sofa: 'a sofa that won\u2019t slide' },
       exCount: function (b, s) { return 'Bike ' + b + ' of 7 · Strength ' + s + ' of 3'; },
-      exAria: function (kind, date, st, why) { return kind + ', ' + date + ': ' + (st === 'done' ? 'done' : st === 'no' ? "didn't do it" : st === 'part' ? 'partly done' + (why ? ' (' + why + ')' : '') : 'not marked'); },
+      exAria: function (kind, date, st, why) { return kind + ', ' + date + ': ' + (st === 'done' ? 'done' : st === 'no' ? "didn't do it" : st === 'part' ? 'partly done' + (why ? ' (' + why + ')' : '') : st === 'auto' ? 'not marked, counted as done' : 'not marked'); },
       // Nov 27: a workout done in part, and what fell short; what each day had, on Progress
       exPartBtn: 'Partly done', exPartT: 'Partly done', exWhyH: 'What fell short',
       exWhy: { time: 'Fewer minutes', rpm: 'Under the RPM', res: 'Lower resistance', rounds: 'Fewer rounds', skip: 'Skipped exercises', reps: 'Fewer reps' },
@@ -2565,9 +2569,10 @@ if (typeof module !== 'undefined') module.exports = ENG;
       lgNo: 'A meal not followed', lgHalf: 'Workout partly done', dayDiet: 'Diet not quite followed (the whole day)',
       dayListH: 'Day by day', dayListN: function (n) { return n + (n === 1 ? ' day' : ' days'); }, tipNone: 'Nothing marked',
       openDay: 'Open the day', wholeHint: "Which meals isn't marked: open the day and mark them on their cards.",
-      wkEmpty: function (days) { return 'Nothing marked on ' + days + '. Tap a box to fill in a workout; meals are marked on their own cards in the Plan.'; },
+      wkEmpty: function (days) { return 'Nothing marked on ' + days + ', so the workouts count as done. Tap a box to change one; meals are marked on their own cards in the Plan.'; },
+      exAutoNote: 'Not marked, so it counts as done.', exAutoT: 'Counted as done',
       weekOf: function (d) { return 'Week of ' + d; },
-      cuH: 'Not marked yet', cuSub: 'These workouts went by without a mark. Tap what happened.',
+      cuH: "Yesterday's workouts", cuSub: "Not marked, so they count as done. Didn't do one, or only part of it? Change it here.",
       thisWeekT: function (n, cal) { return 'Week ' + n + "'s numbers (plan week " + cal + ')'; },
       trainRule: function (kind, last) {
         var what = kind === 'b' ? 'rides' : 'strength sessions';
@@ -2904,7 +2909,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       exSwapsH: 'تمارين متبدّلة', exProg: ' التمارين اللي بدّلتها: خطوة كل واحد فيهم بتقول إزاي تصعّبه.',
       exNeed: { chair: 'كرسي تقيل وثابت', counter: 'رخامة المطبخ', rug: 'سجادة أو مرتبة رياضة', wall: 'حيطة فاضية', stair: 'السلم', bag: 'شنطة ضهر فيها كام كتاب', sofa: 'كنبة مش بتتزق' },
       exCount: function (b, s) { return 'العجلة ' + b + ' من 7 · القوة ' + s + ' من 3'; },
-      exAria: function (kind, date, st, why) { return kind + '، ' + date + ': ' + (st === 'done' ? 'خلص' : st === 'no' ? 'متعملش' : st === 'part' ? 'اتعمل جزء منه' + (why ? ' (' + why + ')' : '') : 'مش متعلّم'); },
+      exAria: function (kind, date, st, why) { return kind + '، ' + date + ': ' + (st === 'done' ? 'خلص' : st === 'no' ? 'متعملش' : st === 'part' ? 'اتعمل جزء منه' + (why ? ' (' + why + ')' : '') : st === 'auto' ? 'مش متعلّم، متحسوب إنه اتعمل' : 'مش متعلّم'); },
       exPartBtn: 'عملت جزء منه', exPartT: 'اتعمل جزء منه', exWhyH: 'إيه اللي نقص',
       exWhy: { time: 'دقايق أقل', rpm: 'أبطأ من الـRPM', res: 'مقاومة أقل', rounds: 'لفات أقل', skip: 'سبت تمارين', reps: 'عدّات أقل' },
       exPartToast: 'اتسجل إنه اتعمل جزء منه. علّم إيه اللي نقص.',
@@ -2913,9 +2918,10 @@ if (typeof module !== 'undefined') module.exports = ENG;
       lgNo: 'وجبة ممشيتش عليها', lgHalf: 'تمرين اتعمل جزء منه', dayDiet: 'الأكل ممشيش كويس (اليوم كله)',
       dayListH: 'يوم بيوم', dayListN: function (n) { return arN(n, 'يوم', 'يومين', 'أيام', 'يوم'); }, tipNone: 'مفيش حاجة متعلّمة',
       openDay: 'افتح اليوم', wholeHint: 'الوجبات نفسها مش متعلّمة: افتح اليوم وعلّمها في كروتها.',
-      wkEmpty: function (days) { return 'مفيش حاجة متعلّمة يوم ' + days + '. دوس على المربع عشان تعلّم تمرين؛ والأكل بيتعلّم في كروته في الخطة.'; },
+      wkEmpty: function (days) { return 'مفيش حاجة متعلّمة يوم ' + days + '، فالتمارين متحسوبة إنها اتعملت. دوس على المربع عشان تغيّر واحد؛ والأكل بيتعلّم في كروته في الخطة.'; },
+      exAutoNote: 'مش متعلّم، فمتحسوب إنه اتعمل.', exAutoT: 'متحسوب إنه اتعمل',
       weekOf: function (d) { return 'أسبوع ' + d; },
-      cuH: 'لسه ماعلّمتش عليهم', cuSub: 'التمارين دي عدّت من غير علامة. دوس على اللي حصل.',
+      cuH: 'تمارين امبارح', cuSub: 'مش متعلّمة، فمتحسوبة إنها اتعملت. معملتش واحد، أو عملت جزء منه بس؟ غيّره من هنا.',
       thisWeekT: function (n, cal) { return 'أرقام الأسبوع ' + n + ' (أسبوع الخطة ' + cal + ')'; },
       trainRule: function (kind, last) {
         var what = kind === 'b' ? 'مرات العجلة' : 'مرات تمرين القوة';
@@ -4515,12 +4521,15 @@ if (typeof module !== 'undefined') module.exports = ENG;
   }
   // Dec 3: Done / Partly done / Didn't do it for one workout, and what fell short when partly done (the same marks as the
   // workout's own card). where: 'cu' (the catch-up card on the Plan) or 'pick' (under the grid on Progress)
-  function exChoiceHtml(k, kind, where) {
+  // a past day of the plan, not off it: a workout there that nobody marked counts as done (as everywhere on the page)
+  function exAuto(k) { return k < ymd(clock().day) && !!(state && state.start) && k >= state.start && !offOn(k); }
+  function exChoiceHtml(k, kind, where, noDone) {
     var t = T_(), st = exSt(k, kind), dis = decided ? '' : ' disabled';
     function btn(act, on, icon, lbl, cls) {
       return '<button type="button" class="btn sm ' + cls + '" data-act="' + act + '" data-date="' + k + '" data-kind="' + kind + '" data-in="' + where + '" aria-pressed="' + on + '"' + dis + '>' + icon + '<span>' + esc(lbl) + '</span></button>';
     }
-    var h = '<div class="card-tools">' + btn('ex', st === 'done', ICON_CHECK, t.exDoneT, 'ex-b') + btn('ex-part', st === 'part', ICON_PART, t.exPartBtn, 'ex-p') + btn('ex-no', st === 'no', ICON_X, t.exNoBtn, 'ex-n') + '</div>';
+    var h = '<div class="card-tools">' + (noDone ? '' : btn('ex', st === 'done', ICON_CHECK, t.exDoneT, 'ex-b')) + btn('ex-part', st === 'part', ICON_PART, t.exPartBtn, 'ex-p') + btn('ex-no', st === 'no', ICON_X, t.exNoBtn, 'ex-n') + '</div>';
+    if (where === 'pick' && !st && exAuto(k)) h += '<p class="note">' + esc(t.exAutoNote) + '</p>';
     if (st === 'part') {
       var why0 = exPart(k, kind) || [];
       h += '<div class="ex-why"><span class="log-t">' + esc(t.exWhyH) + '</span><div class="card-tools">' + EXWHY[kind].map(function (r) {
@@ -4532,19 +4541,18 @@ if (typeof module !== 'undefined') module.exports = ENG;
   function exPickLbl(k, kind) { var t = T_(); return fmtDate(parseYmd(k)) + ' · ' + (kind === 'b' ? t.exBike : t.exStr); }
   // the box picked on Progress ({k, kind}), whose choices show under its week's grid
   var exPickSel = null;
-  // Workouts of the last 7 days (not today: its own card) that went by without a mark. One marked here stays on the card,
-  // showing what was picked, until the page is opened again.
+  // Yesterday's workouts that weren't marked count as done; this card is where a "didn't do it" (or "only part of it")
+  // forgotten last night is said the next day. One changed here stays on the card, showing what was picked, until the
+  // page is opened again.
   var catchKeep = {};
   function catchMark(b) { if (b.getAttribute('data-in') === 'cu') catchKeep[b.getAttribute('data-date') + '|' + b.getAttribute('data-kind')] = 1; }
   function catchUpHtml() {
     if (!state || !state.start || navWk || notStartedYet()) return '';
-    var t = T_(), today = clock().day, lis = '';
-    for (var i = 7; i >= 1; i--) {
-      var d = addDays(today, -i), k = ymd(d);
-      if (k < state.start || offOn(k)) continue;
+    var t = T_(), d = addDays(clock().day, -1), k = ymd(d), lis = '';
+    if (k >= state.start && !offOn(k)) {
       dayKinds(d.getDay()).forEach(function (kind) {
         if (exSt(k, kind) && !catchKeep[k + '|' + kind]) return;
-        lis += '<li><span class="cu-l">' + esc(exPickLbl(k, kind)) + '</span>' + exChoiceHtml(k, kind, 'cu') + '</li>';
+        lis += '<li><span class="cu-l">' + esc(exPickLbl(k, kind)) + '</span>' + exChoiceHtml(k, kind, 'cu', true) + '</li>';
       });
     }
     if (!lis) return '';
@@ -4559,12 +4567,12 @@ if (typeof module !== 'undefined') module.exports = ENG;
       for (var j = 0; j < 7; j++) {
         var date = addDays(W, j), k = ymd(date);
         if (kind === 's' && STR_DAYS.indexOf(j) < 0) { h += '<span class="ex-none" aria-hidden="true"></span>'; continue; }
-        var est = exSt(k, kind), on = est === 'done' || est === 'part';
+        var est = exSt(k, kind), auto = !est && exAuto(k), on = est === 'done' || est === 'part' || auto;
         if (on) { if (kind === 'b') nb++; else ns++; }
         if (!on && offOn(k)) { h += '<span class="ex-none ex-off" title="' + esc(t.exOffDay) + '" aria-label="' + esc(t.exOffDay + ', ' + fmtDate(date)) + '">–</span>'; continue; }
         var isSel = !!(exPickSel && exPickSel.k === k && exPickSel.kind === kind);
-        h += '<button type="button" class="ex-c' + (k === todayK ? ' is-today' : '') + (isSel ? ' is-sel' : '') + (est === 'no' ? ' is-no' : est === 'part' ? ' is-part' : '') + '" data-act="ex-cyc" data-date="' + k + '" data-kind="' + kind + '" data-st="' + est + '" aria-expanded="' + isSel + '" aria-pressed="' + (est === 'part' ? 'mixed' : on) + '" aria-label="' +
-          esc(t.exAria(kind === 'b' ? t.exBike : t.exStr, fmtDate(date), est, est === 'part' ? exWhyText(exPart(k, kind)) : '')) + '"' + (k > todayK ? ' disabled' : dis) + '>' + (est === 'no' ? ICON_X : est === 'part' ? ICON_PART : ICON_CHECK) + '</button>';
+        h += '<button type="button" class="ex-c' + (k === todayK ? ' is-today' : '') + (isSel ? ' is-sel' : '') + (auto ? ' is-auto' : '') + (est === 'no' ? ' is-no' : est === 'part' ? ' is-part' : '') + '" data-act="ex-cyc" data-date="' + k + '" data-kind="' + kind + '" data-st="' + (auto ? 'auto' : est) + '" aria-expanded="' + isSel + '" aria-pressed="' + (est === 'part' ? 'mixed' : est === 'done') + '" aria-label="' +
+          esc(t.exAria(kind === 'b' ? t.exBike : t.exStr, fmtDate(date), auto ? 'auto' : est, est === 'part' ? exWhyText(exPart(k, kind)) : '')) + '"' + (k > todayK ? ' disabled' : dis) + '>' + (est === 'no' ? ICON_X : est === 'part' ? ICON_PART : ICON_CHECK) + '</button>';
       }
     });
     // the diet: not quite followed (a tap), or off the plan (set on the day itself)
@@ -4590,7 +4598,10 @@ if (typeof module !== 'undefined') module.exports = ENG;
     var rows = '';
     for (var n = 2; n <= 9; n++) {
       var W = addDays(sun, -7 * n), nb = 0, ns = 0;
-      for (var j = 0; j < 7; j++) { var v = exGet(ymd(addDays(W, j))); if (v.indexOf('b') >= 0) nb++; if (v.indexOf('s') >= 0) ns++; }
+      for (var j = 0; j < 7; j++) {
+        var dj = addDays(W, j), kj = ymd(dj);
+        dayKinds(dj.getDay()).forEach(function (kind) { var sj = exSt(kj, kind); if (sj === 'done' || sj === 'part' || (!sj && exAuto(kj))) { if (kind === 'b') nb++; else ns++; } });
+      }
       if (nb || ns) rows += '<li><span>' + esc(t.weekOf(fmtShort(W))) + '</span><span class="note">' + esc(t.exCount(nb, ns)) + '</span></li>';
     }
     if (rows) h += '<div class="ex-week"><span class="sub">' + esc(t.exEarlier) + '</span><ul class="ex-old">' + rows + '</ul></div>';
@@ -5380,7 +5391,8 @@ if (typeof module !== 'undefined') module.exports = ENG;
   }
   // Dec 3: the bike's and the strength circuit's numbers go by the workouts done, not by the calendar. A plan week that
   // is over moves them up one week only when more than half of its sessions of that kind were done (partly done counts as
-  // half; not marked counts as not done). Two weeks or more in a row without a single session bring them back down, one
+  // half; one not marked counts as done, as everywhere on the page). Two weeks or more in a row without a single session
+  // bring them back down, one
   // week for each of those weeks after the first (4 weeks off: 3 weeks back), never below week 1. A week's numbers come
   // from the weeks already over, so they don't change halfway through it.
   var trainMemo = null;
@@ -5397,7 +5409,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
         if (offOn(k) || dayKinds(d.getDay()).indexOf(kind) < 0) continue;
         planned++;
         var st = exSt(k, kind);
-        done += st === 'done' ? 1 : st === 'part' ? 0.5 : 0;
+        done += st === 'no' ? 0 : st === 'part' ? 0.5 : 1;
       }
       var need = Math.floor(planned / 2) + 1, ok = planned > 0 && done >= need;
       if (!done) run++;
@@ -5770,6 +5782,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       if (on) sum = sum.replace('<span class="cat">', '<span class="dn">' + ICON_CHECK + esc(t.exDoneT) + '</span><span class="cat">');
       else if (pt) sum = sum.replace('<span class="cat">', '<span class="dn part">' + ICON_PART + esc(t.exPartT) + '</span><span class="cat">');
       else if (no) sum = sum.replace('<span class="cat">', '<span class="dn no">' + ICON_X + esc(t.exNoT) + '</span><span class="cat">');
+      else if (ctx.past && exAuto(dk)) sum = sum.replace('<span class="cat">', '<span class="dn auto">' + ICON_CHECK + esc(t.exAutoT) + '</span><span class="cat">');
     }
     var weigh = ctx.d === 0 && ctx.bi === 0 && (isToday || ctx.past) ? weighFormHtml(true, ctx.dateK) + (isToday ? weighCheckHtml() : '') : '';
     var wd = (mb.cat === 'meal' || mb.cat === 'prep') && !ctx.shop && !ctx.past ? weighDay(ctx.date) : null;

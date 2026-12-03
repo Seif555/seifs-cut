@@ -367,11 +367,8 @@ html.sheet-open { overflow: hidden; }
 .k .dn.auto { background: transparent; border: 1px dashed color-mix(in srgb, var(--accent) 60%, transparent); }
 .ex-pick .note { margin: 0; }
 .ex-pick { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.ex-pick .log-t, .catchup .cu-l { font-size: 13px; font-weight: 600; }
-.ex-pick .card-tools, .catchup .card-tools { margin: 0; }
-/* Dec 3: workouts that went by without a mark, on the Plan */
-.catchup li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-.catchup .note { margin: 0; }
+.ex-pick .log-t { font-size: 13px; font-weight: 600; }
+.ex-pick .card-tools { margin: 0; }
 .train-note { margin: 6px 0 0; }
 .ex-old { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .ex-old li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font-size: 14px; }
@@ -2572,7 +2569,6 @@ if (typeof module !== 'undefined') module.exports = ENG;
       wkEmpty: function (days) { return 'Nothing marked on ' + days + ', so the workouts count as done. Tap a box to change one; meals are marked on their own cards in the Plan.'; },
       exAutoNote: 'Not marked, so it counts as done.', exAutoT: 'Counted as done',
       weekOf: function (d) { return 'Week of ' + d; },
-      cuH: "Yesterday's workouts", cuSub: "Not marked, so they count as done. Didn't do one, or only part of it? Change it here.",
       thisWeekT: function (n, cal) { return 'Week ' + n + "'s numbers (plan week " + cal + ')'; },
       trainRule: function (kind, last) {
         var what = kind === 'b' ? 'rides' : 'strength sessions';
@@ -2921,7 +2917,6 @@ if (typeof module !== 'undefined') module.exports = ENG;
       wkEmpty: function (days) { return 'مفيش حاجة متعلّمة يوم ' + days + '، فالتمارين متحسوبة إنها اتعملت. دوس على المربع عشان تغيّر واحد؛ والأكل بيتعلّم في كروته في الخطة.'; },
       exAutoNote: 'مش متعلّم، فمتحسوب إنه اتعمل.', exAutoT: 'متحسوب إنه اتعمل',
       weekOf: function (d) { return 'أسبوع ' + d; },
-      cuH: 'تمارين امبارح', cuSub: 'مش متعلّمة، فمتحسوبة إنها اتعملت. معملتش واحد، أو عملت جزء منه بس؟ غيّره من هنا.',
       thisWeekT: function (n, cal) { return 'أرقام الأسبوع ' + n + ' (أسبوع الخطة ' + cal + ')'; },
       trainRule: function (kind, last) {
         var what = kind === 'b' ? 'مرات العجلة' : 'مرات تمرين القوة';
@@ -4520,15 +4515,15 @@ if (typeof module !== 'undefined') module.exports = ENG;
       esc(t.colDate) + '</th><th>' + esc(t.colKg) + '</th><th>' + esc(t.colChg) + '</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div></details>';
   }
   // Dec 3: Done / Partly done / Didn't do it for one workout, and what fell short when partly done (the same marks as the
-  // workout's own card). where: 'cu' (the catch-up card on the Plan) or 'pick' (under the grid on Progress)
+  // workout's own card). where: 'pick' (under the grid on Progress)
   // a past day of the plan, not off it: a workout there that nobody marked counts as done (as everywhere on the page)
   function exAuto(k) { return k < ymd(clock().day) && !!(state && state.start) && k >= state.start && !offOn(k); }
-  function exChoiceHtml(k, kind, where, noDone) {
+  function exChoiceHtml(k, kind, where) {
     var t = T_(), st = exSt(k, kind), dis = decided ? '' : ' disabled';
     function btn(act, on, icon, lbl, cls) {
       return '<button type="button" class="btn sm ' + cls + '" data-act="' + act + '" data-date="' + k + '" data-kind="' + kind + '" data-in="' + where + '" aria-pressed="' + on + '"' + dis + '>' + icon + '<span>' + esc(lbl) + '</span></button>';
     }
-    var h = '<div class="card-tools">' + (noDone ? '' : btn('ex', st === 'done', ICON_CHECK, t.exDoneT, 'ex-b')) + btn('ex-part', st === 'part', ICON_PART, t.exPartBtn, 'ex-p') + btn('ex-no', st === 'no', ICON_X, t.exNoBtn, 'ex-n') + '</div>';
+    var h = '<div class="card-tools">' + btn('ex', st === 'done', ICON_CHECK, t.exDoneT, 'ex-b') + btn('ex-part', st === 'part', ICON_PART, t.exPartBtn, 'ex-p') + btn('ex-no', st === 'no', ICON_X, t.exNoBtn, 'ex-n') + '</div>';
     if (where === 'pick' && !st && exAuto(k)) h += '<p class="note">' + esc(t.exAutoNote) + '</p>';
     if (st === 'part') {
       var why0 = exPart(k, kind) || [];
@@ -4541,23 +4536,6 @@ if (typeof module !== 'undefined') module.exports = ENG;
   function exPickLbl(k, kind) { var t = T_(); return fmtDate(parseYmd(k)) + ' · ' + (kind === 'b' ? t.exBike : t.exStr); }
   // the box picked on Progress ({k, kind}), whose choices show under its week's grid
   var exPickSel = null;
-  // Yesterday's workouts that weren't marked count as done; this card is where a "didn't do it" (or "only part of it")
-  // forgotten last night is said the next day. One changed here stays on the card, showing what was picked, until the
-  // page is opened again.
-  var catchKeep = {};
-  function catchMark(b) { if (b.getAttribute('data-in') === 'cu') catchKeep[b.getAttribute('data-date') + '|' + b.getAttribute('data-kind')] = 1; }
-  function catchUpHtml() {
-    if (!state || !state.start || navWk || notStartedYet()) return '';
-    var t = T_(), d = addDays(clock().day, -1), k = ymd(d), lis = '';
-    if (k >= state.start && !offOn(k)) {
-      dayKinds(d.getDay()).forEach(function (kind) {
-        if (exSt(k, kind) && !catchKeep[k + '|' + kind]) return;
-        lis += '<li><span class="cu-l">' + esc(exPickLbl(k, kind)) + '</span>' + exChoiceHtml(k, kind, 'cu', true) + '</li>';
-      });
-    }
-    if (!lis) return '';
-    return '<section class="todo catchup" aria-labelledby="cuT"><h3 class="todo-t" id="cuT">' + esc(t.cuH) + '</h3><p class="note">' + esc(t.cuSub) + '</p><ul>' + lis + '</ul></section>';
-  }
   function exWeekHtml(W, label) {
     var t = T_(), todayK = ymd(clock().day), dis = decided ? '' : ' disabled', nb = 0, ns = 0, i, st0 = state && state.start ? state.start : '';
     var h = '<div class="ex-grid" role="group" aria-label="' + esc(label) + '"><span></span>';
@@ -5899,7 +5877,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
     var viewWk = weekNo(date), todayK = ymd(c.day), dateK = ymd(date), isToday = dateK === todayK, past = dateK < todayK;
     var blocks = day.blocks.map(function (x, bi) { return blockAt(lang, k, selDay, bi); });
     if (buyDay() && selDay === 6) blocks[1].title = t.buyShopT;
-    var h = todoHtml() + notesHtml() + buyBannerHtml() + catchUpHtml();
+    var h = todoHtml() + notesHtml() + buyBannerHtml();
     h += navHtml();
     h += '<div class="days" role="tablist" aria-label="' + esc(t.days) + '">';
     for (var i = 0; i < 7; i++) {
@@ -6561,13 +6539,11 @@ if (typeof module !== 'undefined') module.exports = ENG;
     else if (a === 'ex') {
       // the card's "Mark as done": done, or not marked again
       if (!state) state = blankState();
-      catchMark(b);
       exPut(b.getAttribute('data-date'), b.getAttribute('data-kind'), b.getAttribute('aria-pressed') !== 'true' ? 'done' : '');
       commit(); pendingFocus = retSel(b); render();
     }
     else if (a === 'ex-no') {
       if (!state) state = blankState();
-      catchMark(b);
       var xno = b.getAttribute('aria-pressed') !== 'true';
       exPut(b.getAttribute('data-date'), b.getAttribute('data-kind'), xno ? 'no' : '');
       commit(); pendingFocus = retSel(b); render(); toast(xno ? T_().exNoToast : T_().exClearToast);
@@ -6582,7 +6558,6 @@ if (typeof module !== 'undefined') module.exports = ENG;
     else if (a === 'ex-part') {
       // Nov 27: done, but not all of it (what fell short is ticked under it); again: not marked
       if (!state) state = blankState();
-      catchMark(b);
       var pk = b.getAttribute('data-date'), pkd = b.getAttribute('data-kind'), pon = b.getAttribute('aria-pressed') !== 'true';
       exPut(pk, pkd, pon ? 'done' : '');
       if (pon) exPartPut(pk, pkd, []);
@@ -6590,7 +6565,6 @@ if (typeof module !== 'undefined') module.exports = ENG;
     }
     else if (a === 'ex-why') {
       if (!state) state = blankState();
-      catchMark(b);
       var wk2 = b.getAttribute('data-date'), wkd = b.getAttribute('data-kind'), wr = b.getAttribute('data-r'), cur2 = exPart(wk2, wkd);
       if (!cur2 || !EXWHY[wkd] || EXWHY[wkd].indexOf(wr) < 0) return;
       var nx2 = cur2.indexOf(wr) >= 0 ? cur2.filter(function (x) { return x !== wr; }) : cur2.concat([wr]);

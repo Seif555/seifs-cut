@@ -369,6 +369,12 @@ html.sheet-open { overflow: hidden; }
 .ex-pick { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .ex-pick .log-t { font-size: 13px; font-weight: 600; }
 .ex-pick .card-tools { margin: 0; }
+/* Dec 4: a day's meals under the grid on Progress, each marked partly followed or not followed */
+.diet-pick .dp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.diet-pick .dp-list li { display: grid; gap: 6px; }
+.diet-pick .dp-m { font-size: 13.5px; line-height: 1.4; }
+.diet-pick .dp-m b { font-weight: 600; }
+.diet-pick .row { margin: 0; }
 .train-note { margin: 6px 0 0; }
 .ex-old { display: grid; gap: 2px; }
 .ex-oldw > summary { font-weight: 400; }
@@ -2284,8 +2290,8 @@ if (typeof module !== 'undefined') module.exports = ENG;
       backToday: 'Back to today',
       navComing: 'Coming days', navThis: 'This week', navLast: 'Last week', navWeekOf: function (d) { return 'Week of ' + d; },
       navAria: 'Which days', navPrev: 'Earlier', navNext: 'Later', navPrevAria: 'Earlier days', navNextAria: 'Later days', pastDay: 'past',
-      pastNote: "This day is over. Tick what you did: the exercise, any line you didn't have, and a replacement you made for a meal.",
-      pastOld: "This day is over. Tick what you did: the exercise, and any line you didn't have.",
+      pastNote: "This day is over, but you can still mark what happened: the exercise, how each meal went, a line you didn't have, another meal or a replacement. Meals you've already had stay as they were; any difference is made up in the meals still ahead.",
+      pastOld: "This day is over, but you can still mark the exercise and how each meal went. It's too far back for anything to be made up, so its meals stay as they are.",
       showWake: 'Wake-up and bed', showEx: 'Exercise', showWater: 'Water', simple: 'Simple view',
       waterHideAria: 'Hide the water times', waterHidden: 'Water times hidden. The Water switch above the day brings them back.',
       cat: { wake: 'Wake-up', prep: 'Prep', exercise: 'Exercise', meal: 'Meal', sleep: 'Bedtime' },
@@ -2447,6 +2453,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       // another meal, just this once
       altBtn: 'Another meal', altChange: 'Pick another meal',
       altTitle: function (slot, d) { return 'Another ' + T.en.slot[slot] + ' on ' + T.en.wkLong[d]; },
+      altLedePast: "Whatever it gave more or less of than the plan's meal is made up in the meals still ahead, this week or next week. Meals you've had since stay as they were.",
       altLede: "Just this once. Whatever it gives more or less of than the plan's meal is made up in your other meals, later this week or next week. What it needs that isn't on your shopping list is on the Groceries page.",
       altHeld: function (list) { return "Not offered this week, so the week doesn't get too much of it: " + list.join('; ') + '. To have it today anyway, swap days instead.'; },
       altWhy: function (n, cap) { return n === 'fish' ? 'this week already has ' + cap + ' fish meals, as many as the plan gives a week' : n === 'tun' ? 'already ' + cap + ' cans of tuna this week' : 'red meat already ' + (cap === 2 ? 'twice' : cap + ' times') + ' this week'; },
@@ -2579,7 +2586,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       chkStall: function (why) { return 'Checked: ' + why + '. Your weight has stalled, so this is a weighing week. The page reminds you on every meal for 7 days.'; },
       chkStall2: 'Checked: still stalled. Do what the note at the top of the plan says.',
       plat2: 'Still stalled after a week of weighing everything. From today, ride one resistance notch higher for the whole ride, apart from the easy start and the easy finish. Already on the top notch: pedal faster. The bike never goes over 60 minutes.',
-      exSecT: 'Workouts and diet', exSub: 'Tap a box to mark it: done, partly done or didn\u2019t do it. Days off the plan show –.',
+      exSecT: 'Workouts and diet', exSub: 'Tap a box to mark it: a workout done, partly done or not done, and the diet meal by meal. Days off the plan show –.',
       exDoneT: 'Done', exNoBtn: "Didn't do it", exNoT: "Didn't do it",
       dietRow: 'Diet', logH: 'How today went', logHDay: 'How that day went',
       dietNo: "Didn't quite follow the diet", exNoAll: 'No workout', exNoBike: 'No bike', exNoStr: 'No strength circuit',
@@ -2594,6 +2601,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       nMealOff: function (n) { return n + (n === 1 ? ' meal' : ' meals') + ' not followed'; },
       nMealPart: function (n) { return n + (n === 1 ? ' meal' : ' meals') + ' partly followed'; },
       mealH: 'How this meal went', mealPart: 'Partly followed', mealOff: "Didn't follow", mealPartT: 'Partly followed', mealOffT: "Didn't follow",
+      dpGo: 'Left part of a meal out, or had another meal? Open the day and change it on its card; the meals still ahead make up the difference.',
       mealHint: "Partly followed: you ate it with other food that isn't one of its swaps. Didn't follow: you ate something else.",
       logMealHint: 'Only one meal was off? Mark it on its own card.',
       logMeals: function (off, part) { return 'Marked on the cards: ' + [off ? T.en.nMealOff(off) : '', part ? T.en.nMealPart(part) : ''].filter(Boolean).join(', ') + '.'; },
@@ -2620,7 +2628,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       lgNo: 'A meal not followed', lgHalf: 'Workout partly done', dayDiet: 'Diet not quite followed (the whole day)',
       dayListH: 'Day by day', dayListN: function (n) { return n + (n === 1 ? ' day' : ' days'); }, tipNone: 'Nothing marked',
       openDay: 'Open the day', wholeHint: "Which meals isn't marked: open the day and mark them on their cards.",
-      wkEmpty: function (days) { return 'Nothing marked on ' + days + ', so the workouts count as done. Tap a box to change one; meals are marked on their own cards in the Plan.'; },
+      wkEmpty: function (days) { return 'Nothing marked on ' + days + ', so the workouts count as done. Tap a box to change one; a Diet box opens that day\u2019s meals.'; },
       exAutoNote: 'Not marked, so it counts as done.', exAutoT: 'Counted as done',
       weekOf: function (d) { return 'Week of ' + d; },
       thisWeekT: function (n, cal) { return 'Week ' + n + "'s numbers (plan week " + cal + ')'; },
@@ -2648,8 +2656,8 @@ if (typeof module !== 'undefined') module.exports = ENG;
       backToday: 'ارجع للنهارده',
       navComing: 'الأيام الجاية', navThis: 'الأسبوع ده', navLast: 'الأسبوع اللي فات', navWeekOf: function (d) { return 'أسبوع ' + d; },
       navAria: 'أنهي أيام', navPrev: 'قبل كده', navNext: 'بعد كده', navPrevAria: 'الأيام اللي فاتت', navNextAria: 'الأيام اللي بعدها', pastDay: 'فات',
-      pastNote: 'اليوم ده خلص. علّم اللي عملته: التمرين، وأي حاجة ماأكلتهاش، وأي بديل استخدمته في وجبة.',
-      pastOld: 'اليوم ده خلص. علّم اللي عملته: التمرين، وأي حاجة ماأكلتهاش.',
+      pastNote: 'اليوم ده خلص، بس لسه تقدر تعلّم اللي حصل: التمرين، والوجبات مشيت إزاي، وأي حاجة ماأكلتهاش، أو وجبة تانية أو بديل. الوجبات اللي أكلتها خلاص بتفضل زي ما هي؛ وأي فرق بيتعوّض في الوجبات اللي لسه جاية.',
+      pastOld: 'اليوم ده خلص، بس لسه تقدر تعلّم التمرين والوجبات مشيت إزاي. فات عليه وقت كتير ومبقاش فيه حاجة تتعوّض، فوجباته بتفضل زي ما هي.',
       showWake: 'الصحيان والنوم', showEx: 'التمارين', showWater: 'المية', simple: 'مختصر',
       waterHideAria: 'اخفي مواعيد المية', waterHidden: 'مواعيد المية اتخفت. زرار المية اللي فوق اليوم بيرجعها.',
       cat: { wake: 'الصحيان', prep: 'تحضير', exercise: 'تمرين', meal: 'أكل', sleep: 'النوم' },
@@ -2808,6 +2816,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       doNow: 'اعمل ده دلوقتي', gotIt: 'تمام',
       altBtn: 'وجبة تانية', altChange: 'اختار وجبة تانية',
       altTitle: function (slot, d) { return T.ar.slot[slot] + ' تاني يوم ' + T.ar.wkLong[d]; },
+      altLedePast: 'أي حاجة كانت فيها أكتر أو أقل من وجبة الخطة بتتعوّض في الوجبات اللي لسه جاية، في نفس الأسبوع أو الأسبوع الجاي. والوجبات اللي أكلتها بعدها بتفضل زي ما هي.',
       altLede: 'المرة دي بس. أي حاجة فيها أكتر أو أقل من وجبة الخطة بتتعوّض في باقي أكلك، بعدها في نفس الأسبوع أو الأسبوع الجاي. واللي محتاجه ومش في لستة المشتريات موجود في صفحة المشتريات.',
       altHeld: function (list) { return 'مش متاحة الأسبوع ده، عشان الأسبوع مياخدش منها أكتر من اللازم: ' + list.join('؛ ') + '. لو عايزها النهارده برضه، بدّل الأيام بدالها.'; },
       altWhy: function (n, cap) { return n === 'fish' ? 'الأسبوع ده فيه ' + cap + ' وجبات سمك، قد اللي الخطة بتديه في الأسبوع' : n === 'tun' ? 'فيه ' + cap + ' علب تونة الأسبوع ده' : 'اللحمة الحمرا اتاكلت ' + (cap === 2 ? 'مرتين' : cap + ' مرات') + ' الأسبوع ده'; },
@@ -2934,7 +2943,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       chkStall: function (why) { return 'اتقارن: ' + why + '. وزنك واقف، فده أسبوع وزن بالجرام. الصفحة هتفكّرك في كل أكلة لمدة 7 أيام.'; },
       chkStall2: 'اتقارن: لسه واقف. اعمل اللي مكتوب في الملحوظة اللي فوق في الخطة.',
       plat2: 'لسه واقف بعد أسبوع من وزن كل حاجة. من النهارده اركب العجلة على تقل أعلى درجة طول الركوبة، ما عدا البداية الهادية والآخر الهادي. لو انت على أعلى تقل أصلًا: بدّل أسرع. العجلة متزيدش عن 60 دقيقة أبدًا.',
-      exSecT: 'التمارين والأكل', exSub: 'دوس على المربع عشان تعلّم عليه: خلص، اتعمل جزء منه، أو معملتوش. أيام برة الخطة عليها –.',
+      exSecT: 'التمارين والأكل', exSub: 'دوس على المربع عشان تعلّم عليه: التمرين خلص، اتعمل جزء منه، أو معملتوش، والأكل وجبة وجبة. أيام برة الخطة عليها –.',
       exDoneT: 'خلص', exNoBtn: 'معملتوش', exNoT: 'متعملش',
       dietRow: 'الأكل', logH: 'النهارده مشي إزاي', logHDay: 'اليوم ده مشي إزاي',
       dietNo: 'ممشيتش على الأكل كويس', exNoAll: 'من غير تمرين', exNoBike: 'من غير عجلة', exNoStr: 'من غير تمارين قوة',
@@ -2949,6 +2958,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       nMealOff: function (n) { return arN(n, 'وجبة ممشيتش عليها', 'وجبتين ممشيتش عليهم', 'وجبات ممشيتش عليها', 'وجبة ممشيتش عليها'); },
       nMealPart: function (n) { return arN(n, 'وجبة نص نص', 'وجبتين نص نص', 'وجبات نص نص', 'وجبة نص نص'); },
       mealH: 'الوجبة دي مشيت إزاي', mealPart: 'مشيت عليها نص نص', mealOff: 'ممشيتش عليها', mealPartT: 'نص نص', mealOffT: 'ممشيتش عليها',
+      dpGo: 'سبت حاجة من وجبة، أو أكلت وجبة تانية؟ افتح اليوم وغيّرها في الكارت بتاعها؛ والوجبات اللي لسه جاية بتعوّض الفرق.',
       mealHint: 'نص نص: كلتها بأكل تاني مش من بدايلها. ممشيتش عليها: كلت حاجة تانية خالص.',
       logMealHint: 'وجبة واحدة بس اللي باظت؟ علّمها في الكارت بتاعها.',
       logMeals: function (off, part) { return 'متعلّم في الكروت: ' + [off ? T.ar.nMealOff(off) : '', part ? T.ar.nMealPart(part) : ''].filter(Boolean).join('، ') + '.'; },
@@ -2974,7 +2984,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       lgNo: 'وجبة ممشيتش عليها', lgHalf: 'تمرين اتعمل جزء منه', dayDiet: 'الأكل ممشيش كويس (اليوم كله)',
       dayListH: 'يوم بيوم', dayListN: function (n) { return arN(n, 'يوم', 'يومين', 'أيام', 'يوم'); }, tipNone: 'مفيش حاجة متعلّمة',
       openDay: 'افتح اليوم', wholeHint: 'الوجبات نفسها مش متعلّمة: افتح اليوم وعلّمها في كروتها.',
-      wkEmpty: function (days) { return 'مفيش حاجة متعلّمة يوم ' + days + '، فالتمارين متحسوبة إنها اتعملت. دوس على المربع عشان تغيّر واحد؛ والأكل بيتعلّم في كروته في الخطة.'; },
+      wkEmpty: function (days) { return 'مفيش حاجة متعلّمة يوم ' + days + '، فالتمارين متحسوبة إنها اتعملت. دوس على المربع عشان تغيّر واحد؛ ومربع الأكل بيفتح وجبات اليوم ده.'; },
       exAutoNote: 'مش متعلّم، فمتحسوب إنه اتعمل.', exAutoT: 'متحسوب إنه اتعمل',
       weekOf: function (d) { return 'أسبوع ' + d; },
       thisWeekT: function (n, cal) { return 'أرقام الأسبوع ' + n + ' (أسبوع الخطة ' + cal + ')'; },
@@ -3318,6 +3328,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
         fx[id] = { v: f.v.map(Number), m: m };
       });
       b.mk[k] = { at: Math.round(a.at), fx: fx };
+      if (Array.isArray(a.adj) && a.adj.length === DATA.nut.cols.length && a.adj.every(function (x) { return isFinite(x); })) b.mk[k].adj = a.adj.map(Number);
     });
     // "I didn't have it": week|day-card -> {r: the recipe that day, x: the lines}
     if (s.skip && typeof s.skip === 'object') Object.keys(s.skip).forEach(function (k) {
@@ -3360,8 +3371,9 @@ if (typeof module !== 'undefined') module.exports = ENG;
     var c = clock(), sun = sundayOf(c.day), cur = ymd(sun), lastSat = ymd(addDays(sun, -1)), today = ymd(c.day);
     Object.keys(s.sw.wk).forEach(function (k) { if (k < cur) delete s.sw.wk[k]; });
     s.sw.todo = s.sw.todo.filter(function (t) { return addK(t.w, t.d) >= today; });
-    Object.keys(s.sub.wk).forEach(function (k) { if (k < lastSat) delete s.sub.wk[k]; });
-    Object.keys(s.sub.meal).forEach(function (k) { if (k.slice(0, 10) < cur) delete s.sub.meal[k]; });
+    // (Dec 4: last week's one-off replacements stay a week more: its meals still show what was had, and can be changed)
+    Object.keys(s.sub.wk).forEach(function (k) { if (k < ymd(addDays(sun, -8))) delete s.sub.wk[k]; });
+    Object.keys(s.sub.meal).forEach(function (k) { if (k.slice(0, 10) < ymd(addDays(sun, -7))) delete s.sub.meal[k]; });
     var oldEx = ymd(addDays(c.day, -400)), oldP = ymd(addDays(c.day, -60));
     Object.keys(s.ex).forEach(function (k) { if (k < oldEx) delete s.ex[k]; });
     Object.keys(s.ack).forEach(function (k) { if (k.charAt(0) === 'P' && k.slice(3) < oldP) delete s.ack[k]; });
@@ -3953,13 +3965,14 @@ if (typeof module !== 'undefined') module.exports = ENG;
   }
   // the other meals in the order closest to the plan's (calories, protein, fat, fibre, what's in it), and the ones left
   // out because, with the rest of the week, they would make it too much of something
-  function altRanked(k, d, bi) {
+  // (any, Dec 4: a meal already had: none is left out, it's what was eaten)
+  function altRanked(k, d, bi, any) {
     var sl = ENG.altSlot(d, bi), x = ctxFor(k, d, bi), subs = ENG.resolve(x.map), caps = SWD.caps || {}, wk = weekGroups(k, d, bi);
     var plan = blockAt('en', k, d, bi, null, ''), pv = ENG.nutOf(plan, subs), pt = tagSet(plan), ok = [], held = [];
     altChoices(k, d, bi).forEach(function (A) {
       var b = blockAt('en', k, d, bi, null, A.id), g = mealGroups(b, x.map, A), why = [];
       ['fish', 'tun', 'red'].forEach(function (n) { if (g[n] && caps[n] != null && wk[n] + 1 > caps[n]) why.push(n); });
-      if (why.length) { held.push({ A: A, why: why }); return; }
+      if (why.length && !any) { held.push({ A: A, why: why }); return; }
       var v = ENG.nutOf(b, Object.assign({}, subs, A.subs ? ENG.altSubs(sl, A.id) : {})), ct = tagSet(b), both = 0, all = {};
       Object.keys(pt).concat(Object.keys(ct)).forEach(function (t) { all[t] = 1; });
       Object.keys(ct).forEach(function (t) { if (pt[t]) both++; });
@@ -3989,7 +4002,13 @@ if (typeof module !== 'undefined') module.exports = ENG;
     });
     return items.length ? '<section class="chart-card alt-buy" aria-labelledby="abH"><h3 class="sec-t" id="abH">' + esc(t.altBuyH) + '</h3><ul class="ab">' + items.join('') + '</ul></section>' : '';
   }
-  // can another meal still be picked: until that meal is over
+  // Dec 4: another meal can be picked, or taken back, for any meal from last week on (since the plan began): for one
+  // already had, the meals still ahead make up the difference
+  function altCan(k, d, bi) {
+    if (!YMD.test(k) || k < addK(weekKeys().cur, -7)) return false;
+    return !(state && state.start && ymd(addDays(parseYmd(k), d)) < state.start);
+  }
+  // is that meal still ahead (what another meal needs is still to be bought): until that meal is over
   function altOpen(k, d, bi) {
     var c = clock(), cur = ymd(sundayOf(c.day));
     if (k !== cur) return k > cur;
@@ -4070,8 +4089,13 @@ if (typeof module !== 'undefined') module.exports = ENG;
     return JSON.stringify([k, arrFor(k), arrFor(addK(k, 7)), storeFor(k), s.sub || null, s.mk && s.mk[k] || null, sk, !!(s.mkHold && s.mkHold[k]), off, cookSig(k), cookSig(addK(k, 7)), altSig(k), nb]);
   }
   function holdOn(k) { return !!(state && state.mkHold && state.mkHold[k]); }
+  // Dec 4: a week that is over and was changed afterwards is shut: every meal of it keeps what it was shown with
+  // (state.mk[k].at is the week's end), and what it still owes, short or over, goes on to the week after it
+  var WEEK_END = 10080;
+  function mkShut(k) { var a = state && state.mk ? state.mk[k] : null; return !!(a && a.at >= WEEK_END); }
+  function mkCarries(prev) { return !!(state && state.mk && state.mk[prev]) && (!holdOn(prev) || mkShut(prev)); }
   function mkWeek(k, noCarry) {
-    var prev = addK(k, -7), carryOn = !noCarry && !!(state && state.mk && state.mk[prev]) && !holdOn(prev), wide = holdOn(k), skips = [], drops = {};
+    var prev = addK(k, -7), carryOn = !noCarry && mkCarries(prev), wide = holdOn(k), skips = [], drops = {};
     var sig = mkSig(k) + (carryOn ? mkSig(prev) : '') + (noCarry ? '#' : '');
     if (mkCache[sig]) return mkCache[sig];
     var A = state && state.mk ? state.mk[k] || null : null, arr = arrFor(k), meals = [], alts = {}, altMeals = [];
@@ -4096,17 +4120,27 @@ if (typeof module !== 'undefined') module.exports = ENG;
       }
       meals.push(m);
     });
-    // what the week before could not make up any more (a change too late in that week) is made up here
+    // what the week before could not make up any more (a change too late in that week, or made after it) is made up here
     var carry = null;
     if (carryOn) {
-      var P = mkWeek(prev, true);
-      if (mkLeft(P)) { carry = P.resid; P.alts.forEach(function (a) { alts[a] = 1; }); skips = P.skips.concat(skips); altMeals = P.altMeals.concat(altMeals); Object.keys(P.drops || {}).forEach(function (g) { if (!drops[g]) drops[g] = P.drops[g]; }); }
+      var P = mkWeek(prev, true), cv = mkCarryV(k);
+      if (Math.abs(cv[0]) >= 1 || cv.some(function (x, i) { return i > 0 && x > 1e-6; })) { carry = { need: cv, kcal: cv[0] }; P.alts.forEach(function (a) { alts[a] = 1; }); skips = P.skips.concat(skips); altMeals = P.altMeals.concat(altMeals); Object.keys(P.drops || {}).forEach(function (g) { if (!drops[g]) drops[g] = P.drops[g]; }); }
     }
     var r = ENG.balanceWeek(meals, 7, carry);
     meals.forEach(function (m) { if (m.fixed) r.byMeal[m.id] = m.fixed; });
     r.meals = meals; r.alts = Object.keys(alts); r.carried = !!carry; r.skips = skips; r.altMeals = altMeals; r.drops = drops; r.k = k;
     if (++mkCacheN > 60) { mkCache = {}; mkCacheN = 1; }
     return (mkCache[sig] = r);
+  }
+  // Dec 4: what week k gets from the week before it (kcal over, then what each nutrient is short), or null. A shut week
+  // keeps giving what it gave until it was shut (adj), so only a change made in it afterwards moves what this week makes up.
+  function mkCarryV(k) {
+    var prev = addK(k, -7);
+    if (!mkCarries(prev)) return null;
+    var P = mkWeek(prev, true), v = P.resid.need.slice(), adj = mkShut(prev) ? state.mk[prev].adj : null;
+    v[0] = P.resid.kcal;
+    if (adj) for (var i = 0; i < v.length; i++) v[i] += adj[i] || 0;
+    return v;
   }
   // is something left over that this week's meals could not make up
   function mkLeft(W) { return !!(W.resid.kcal || W.resid.need.some(function (x) { return x > 0; })); }
@@ -4116,13 +4150,43 @@ if (typeof module !== 'undefined') module.exports = ENG;
   }
   // call after a change, before commit: if this week's meals changed, the ones already eaten keep what they had.
   // touched: the meals the change is about (a line not had, a replacement made at that meal): they count as they are now.
-  function anchorMk(before, touched) {
+  // tk (Dec 4): the week of the touched meals. A change in last week, made afterwards, shuts it (shutWeek): its meals keep
+  // what they had, and the difference goes on to this week's meals still ahead.
+  function anchorMk(before, touched, tk) {
     var k = weekKeys().cur, c = clock(), now = c.dow * 1440 + c.m;
-    var old = withState(before, function () { return mkWeek(k); });
-    if (!(touched && touched.length) && mkSame(old, mkWeek(k))) return;
+    shutWeek(addK(k, -7), before, tk === addK(k, -7) ? touched : null);
+    if (tk && tk !== k) touched = null;
+    var old = withState(before, function () { return mkWeek(k); }), nw = mkWeek(k);
+    if (!(touched && touched.length) && mkSame(old, nw) && JSON.stringify(old.byMeal) === JSON.stringify(nw.byMeal)) return;
+    var fx = mkFix(k, old, touched, now);
+    if (!state.mk) state.mk = {};
+    state.mk[k] = { at: now, fx: fx };
+  }
+  // Dec 4: last week is over. When a change made now moves what its meals had (a line not had, another meal, a
+  // replacement or a day off the plan, marked afterwards), every meal of it keeps what it was shown with (the touched
+  // ones: what they have now), and what that leaves short or over is made up in this week's meals still ahead.
+  function shutWeek(k, before, touched) {
+    var old = withState(before, function () { return mkWeek(k); }), nw = mkWeek(k);
+    if (!(touched && touched.length) && mkSame(old, nw) && JSON.stringify(old.byMeal) === JSON.stringify(nw.byMeal)) return;
+    var adj = mkShut(k) ? state.mk[k].adj || null : null;
+    if (!mkShut(k)) {
+      // shut now: what the week after it was getting from it stays as it was, so only this change moves that
+      var nx = addK(k, 7), b2 = Object.assign({}, before), r0 = withState(before, function () { return mkCarryV(nx); });
+      b2.mk = Object.assign({}, before.mk || {});
+      b2.mk[k] = { at: WEEK_END, fx: mkFix(k, old, null, WEEK_END) };
+      var r1 = withState(b2, function () { return mkCarryV(nx); }) || [];
+      adj = r1.map(function (x, i) { return Math.round(((r0 ? r0[i] : 0) - x) * 100) / 100; });
+    }
+    var fx = mkFix(k, old, touched, WEEK_END);
+    if (!state.mk) state.mk = {};
+    state.mk[k] = { at: WEEK_END, fx: fx, adj: adj };
+  }
+  // what week k's meals that start by upTo keep: what they were shown with (old: the week before the change), or for a
+  // touched one what it has now, with the make-up it had
+  function mkFix(k, old, touched, upTo) {
     var fx = {};
     old.meals.forEach(function (m) {
-      if (m.start > now) return;
+      if (m.start > upTo) return;
       var mo = old.byMeal[m.id] || null, v;
       if (touched && touched.indexOf(m.id) >= 0) {
         var x = ctxFor(k, m.d, m.bi), subs = ENG.resolve(x.map), al = offDay(k, m.d) ? null : altRaw(k, m.d, m.bi, x.arr);
@@ -4135,8 +4199,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       }
       fx[m.id] = { v: v.map(function (x) { return Math.round(x * 100) / 100; }), m: mo };
     });
-    if (!state.mk) state.mk = {};
-    state.mk[k] = { at: now, fx: fx };
+    return fx;
   }
   // does this replacement give less of nutrient n than what it replaces (per calorie when the amount follows the calories)
   function lowers(g, a, n) {
@@ -4338,8 +4401,8 @@ if (typeof module !== 'undefined') module.exports = ENG;
     var before = clone(state), sb = state.sub;
     if (scope === 'all') {
       if (id === 'orig') delete sb.perm[g]; else sb.perm[g] = id;
-      Object.keys(sb.wk).forEach(function (k) { delIn(sb.wk, k, g); });
-      Object.keys(sb.meal).forEach(function (k) { delIn(sb.meal, k, g); });
+      Object.keys(sb.wk).forEach(function (k) { if (oneOffLive('wk', k)) delIn(sb.wk, k, g); });
+      Object.keys(sb.meal).forEach(function (k) { if (oneOffLive('meal', k) || (x && k === x.mk)) delIn(sb.meal, k, g); });
     } else if (scope === 'week') {
       var S = x.shopK, Wk = addK(S, 1);
       if ((sb.perm[g] || 'orig') === id) delIn(sb.wk, S, g);
@@ -4357,15 +4420,17 @@ if (typeof module !== 'undefined') module.exports = ENG;
       else { sb.meal[x.mk] = sb.meal[x.mk] || {}; sb.meal[x.mk][g] = id; }
     }
     if (scope === 'all' || scope === 'week') { if (!sb.at) sb.at = {}; sb.at[(scope === 'all' ? '*' : x.shopK) + '|' + g] = Date.now(); }
-    anchorMk(before, scope === 'line' ? (x.line.k === weekKeys().cur ? x.line.cards : null) : x && x.mk && x.k === weekKeys().cur ? [x.d + '-' + x.bi] : null);
+    anchorMk(before, scope === 'line' ? x.line.cards : x && x.mk ? [x.d + '-' + x.bi] : null, scope === 'line' ? x.line.k : x && x.mk ? x.k : null);
     buyCache = null;
     commit();
     return afterChange(before, null);
   }
+  // a one-off replacement still running: from this week's shopping on (last week's are kept as what was had)
+  function oneOffLive(s, k) { var w = weekKeys().cur; return s === 'wk' ? k >= addK(w, -1) : k.slice(0, 10) >= w; }
   function countOneOff() {
     if (!state) return 0;
     var n = 0;
-    ['wk', 'meal'].forEach(function (s) { Object.keys(state.sub[s]).forEach(function (k) { n += Object.keys(state.sub[s][k]).length; }); });
+    ['wk', 'meal'].forEach(function (s) { Object.keys(state.sub[s]).forEach(function (k) { if (oneOffLive(s, k)) n += Object.keys(state.sub[s][k]).length; }); });
     return n;
   }
 
@@ -4707,6 +4772,27 @@ if (typeof module !== 'undefined') module.exports = ENG;
     return h;
   }
   function exPickLbl(k, kind) { var t = T_(); return fmtDate(parseYmd(k)) + ' · ' + (kind === 'b' ? t.exBike : t.exStr); }
+  // Dec 4: a day's meals under its week's grid on Progress, each one partly followed or not followed (the same marks as on
+  // its card), for any day since the plan began; the whole day at once; and the way to that day's cards. (Left open:
+  // exWeekHtml closes it.)
+  function dietPickHtml(k) {
+    var t = T_(), d = parseYmd(k), dow = d.getDay(), W = ymd(sundayOf(d)), dis = decided ? '' : ' disabled', lbl = fmtDate(d) + ' · ' + t.dietRow, rows = '';
+    orderOf(dow).forEach(function (bi) {
+      var mb = META.days[dow].blocks[bi];
+      if (mb.cat !== 'meal' || !blockShown(W, dow, bi)) return;
+      var b = blockAt(prefs.lang, W, dow, bi), mv = mealIs(k, bi), nm = mealLbl(k, dow, bi);
+      if (b.hidden) return;
+      var mbtn = function (v, l) {
+        return '<button type="button" class="btn sm meal-b" data-act="meal" data-k="' + k + '" data-bi="' + bi + '" data-v="' + v + '" aria-pressed="' + (mv === v) + '"' + dis + '>' + (v === 2 ? ICON_X : ICON_PART) + '<span>' + esc(l) + '</span></button>';
+      };
+      rows += '<li><span class="dp-m"><b>' + esc(nm) + '</b> · ' + esc(shortTitle(stripTags(b.title))) + '</span><span class="card-tools" role="group" aria-label="' + esc(nm) + '">' + mbtn(1, t.mealPart) + mbtn(2, t.mealOff) + '</span></li>';
+    });
+    var fl = dietFlag(k), back = W >= addK(weekKeys().cur, -7);
+    return '<div class="ex-pick diet-pick" role="group" aria-label="' + esc(lbl) + '"><span class="log-t">' + esc(lbl) + '</span><ul class="dp-list">' + rows + '</ul>' +
+      '<div class="card-tools"><button type="button" class="btn sm meal-b" data-act="diet" data-k="' + k + '" aria-pressed="' + fl + '"' + dis + '>' + ICON_X + '<span>' + esc(t.dayDiet) + '</span></button></div>' +
+      '<p class="note">' + esc(t.mealHint) + '</p>' + (back ? '<p class="note">' + esc(t.dpGo) + '</p>' : '') +
+      '<div class="row"><button type="button" class="btn quiet sm" data-act="goto-day" data-k="' + k + '">' + esc(t.openDay) + '</button></div>';
+  }
   // the box picked on Progress ({k, kind}), whose choices show under its week's grid
   var exPickSel = null;
   function exWeekHtml(W, label) {
@@ -4726,17 +4812,19 @@ if (typeof module !== 'undefined') module.exports = ENG;
           esc(t.exAria(kind === 'b' ? t.exBike : t.exStr, fmtDate(date), auto ? 'auto' : est, est === 'part' ? exWhyText(exPart(k, kind)) : '')) + '"' + (k > todayK ? ' disabled' : dis) + '>' + (est === 'no' ? ICON_X : est === 'part' ? ICON_PART : ICON_CHECK) + '</button>';
       }
     });
-    // the diet: not quite followed (a tap), or off the plan (set on the day itself)
+    // the diet (Dec 4): a day's box opens that day's meals under the grid, each one marked partly followed or not
+    // followed, like a workout's box; a day off the plan is set on the day itself
     h += '<span class="rl">' + esc(t.dietRow) + '</span>';
     for (i = 0; i < 7; i++) {
-      var dd = addDays(W, i), dk = ymd(dd), ds = dietIs(dk), mc3 = mealCount(dk), fl = dietFlag(dk);
+      var dd = addDays(W, i), dk = ymd(dd), ds = dietIs(dk), mc3 = mealCount(dk), fl = dietFlag(dk), nm3 = mc3.off + mc3.part;
       if (ds === 'off') { h += '<span class="ex-none ex-off" title="' + esc(t.exOffDay) + '" aria-label="' + esc(t.dietAria(fmtDate(dd), ds)) + '">–</span>'; continue; }
-      if (!fl && (mc3.off || mc3.part)) { h += '<span class="ex-c diet-c is-no meal-n' + (dk === todayK ? ' is-today' : '') + '" role="img" aria-label="' + esc(t.dietAriaM(fmtDate(dd), mc3.off, mc3.part)) + '">' + (mc3.off + mc3.part) + '</span>'; continue; }
-      h += '<button type="button" class="ex-c diet-c' + (dk === todayK ? ' is-today' : '') + (fl ? ' is-no' : '') + '" data-act="diet" data-k="' + dk + '" aria-pressed="' + fl + '" aria-label="' +
-        esc(t.dietAria(fmtDate(dd), fl ? 'part' : ds)) + '"' + (dk > todayK || (st0 && dk < st0) ? ' disabled' : dis) + '>' + ICON_X + '</button>';
+      var dSel = !!(exPickSel && exPickSel.k === dk && exPickSel.kind === 'd');
+      h += '<button type="button" class="ex-c diet-c' + (dk === todayK ? ' is-today' : '') + (dSel ? ' is-sel' : '') + (nm3 ? ' is-no meal-n' : fl ? ' is-no' : '') + '" data-act="ex-cyc" data-date="' + dk + '" data-kind="d" aria-expanded="' + dSel + '" aria-label="' +
+        esc(nm3 ? t.dietAriaM(fmtDate(dd), mc3.off, mc3.part) : t.dietAria(fmtDate(dd), fl ? 'part' : ds)) + '"' + (dk > todayK || (st0 && dk < st0) ? ' disabled' : dis) + '>' + (nm3 ? nm3 : ICON_X) + '</button>';
     }
-    var sel = exPickSel && exPickSel.k >= ymd(W) && exPickSel.k <= ymd(addDays(W, 6)) && exPickSel.k <= todayK ? exPickSel : null;
-    if (sel) h += '</div><div class="ex-pick" role="group" aria-label="' + esc(exPickLbl(sel.k, sel.kind)) + '"><span class="log-t">' + esc(exPickLbl(sel.k, sel.kind)) + '</span>' + exChoiceHtml(sel.k, sel.kind, 'pick');
+    var sel = exPickSel && exPickSel.k >= ymd(W) && exPickSel.k <= ymd(addDays(W, 6)) && exPickSel.k <= todayK && !(exPickSel.kind === 'd' && (offOn(exPickSel.k) || (st0 && exPickSel.k < st0))) ? exPickSel : null;
+    if (sel && sel.kind === 'd') h += '</div>' + dietPickHtml(sel.k);
+    else if (sel) h += '</div><div class="ex-pick" role="group" aria-label="' + esc(exPickLbl(sel.k, sel.kind)) + '"><span class="log-t">' + esc(exPickLbl(sel.k, sel.kind)) + '</span>' + exChoiceHtml(sel.k, sel.kind, 'pick');
     return { html: h + '</div>', b: nb, s: ns };
   }
   function exerciseHtml() {
@@ -5524,7 +5612,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
   function ingHtml(tb, kind, rc) {
     var t = T_();
     var reps = !!(rc && !rc.old && tb.tags && tb.tags.some(function (x) { return tagList(x).length; }));
-    var skips = !!(rc && rc.meal && tb.kinds && tb.kinds.some(Boolean));
+    var skips = !!(rc && rc.meal && !rc.old && tb.kinds && tb.kinds.some(Boolean));
     var lis = tb.rows.map(function (r, ri) {
       var p = rowParts(r, kind), main = p.grams || p.measure, sub = p.grams ? p.measure : '', sk = !!(tb.sk && tb.sk[ri]), dk = !!(tb.dk && tb.dk[ri]);
       var part = tb.skp && tb.skp[ri] && rc && rc.k ? joinList(tb.skp[ri].map(function (g) { return foodName(rc.k, g).toLowerCase(); })) : '';
@@ -5532,7 +5620,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       var tg0 = tb.repFish && tagList(tb.tags[ri]).join() === 'sar' ? ['mac', 'sar'] : tagList(tb.tags[ri]);
       var chg = tb.chg && tb.chg[ri] ? tb.chg[ri] : [], tags = reps ? tg0.filter(function (g) { return !(rc.own && rc.own[g]) && !(ING[g] && ING[g].noRep); }) : [];
       var btn = reps || skips ? '<span class="ing-btns">' + (tags.length && !sk ? repBtn(tags, rc, ri, p.name, chg.length) : '') +
-        (skips && tb.kinds[ri] && !dk ? (sk ? (skipOpen(rc.k, rc.d) ? hadBtn(rc, tb.kinds[ri], p.name) : '') : skipBtn(rc, tb.kinds[ri], p.name, sk)) : '') + '</span>' : '';
+        (skips && tb.kinds[ri] && !dk ? (sk && skipOpen(rc.k, rc.d) ? hadBtn(rc, tb.kinds[ri], p.name) : skipBtn(rc, tb.kinds[ri], p.name, sk)) : '') + '</span>' : '';
       return '<li' + (sk ? ' class="is-skip"' : '') + '><span class="ing-name"><span>' + p.name + '</span>' + (p.ar ? '<bdi class="ar" lang="ar" dir="rtl">' + p.ar + '</bdi>' : '') + wasHtml(chg) +
         (sk ? '<span class="skp">' + esc(dk ? t.nbRowCard : t.skipRow) + '</span>' : '') + (part ? '<span class="skp">' + esc(t.nbPart(part)) + '</span>' : '') + '</span>' +
         '<span class="ing-amt"><b>' + main + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</span>' + btn + '</li>';
@@ -5852,7 +5940,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
   // the lines of this meal marked "I didn't have it"
   function skipHtml(b) {
     if (!b.skip || !b.skip.names.length) return '';
-    var t = T_(), W = mkWeek(b._x.k), F = DATA.nut.cols, sh = W.short.filter(function (n) { return b.skip.v && b.skip.v[F.indexOf(n)] > 0; });
+    var t = T_(), W = mkWeek(b._x.k), F = DATA.nut.cols, sh = mkShut(b._x.k) ? [] : W.short.filter(function (n) { return b.skip.v && b.skip.v[F.indexOf(n)] > 0; });
     return '<div class="chg skp-box"><div class="sub">' + esc(t.skipH) + (b.skip.kcal ? ' · ' + esc(t.kcalDelta(b.skip.kcal)) : '') + '</div><ul>' +
       b.skip.names.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul><p class="note">' + esc(t.skipWhy) + '</p>' +
       (sh.length ? '<p class="note warn-t">' + esc(t.mkShort(nutList(sh))) + '</p>' + (sh.indexOf('o3') >= 0 ? '<p class="note">' + esc(t.mkO3) + '</p>' : '') : '') + holdHtml(b._x.k) + '</div>';
@@ -5884,7 +5972,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
     if (!b.alt) return '';
     var t = T_(), en = prefs.lang === 'en', plan = blockAt(prefs.lang, ctx.k, ctx.d, ctx.bi, null, '');
     var h = '<div class="chg alt-box"><div class="sub">' + esc(t.altH) + '</div><p class="note alt-was">' + esc(t.altWas(stripTags(plan.title))) + '</p>';
-    if (!ctx.past) {
+    if (altOpen(ctx.k, ctx.d, ctx.bi)) {
       var ex = altExtra(ctx.k, ctx.d, ctx.bi, b.alt);
       if (ex.length) h += '<p class="note alt-nh">' + esc(t.altNeedsH) + '</p><ul>' + ex.map(function (x) {
         return '<li>' + esc(x.name) + (en && x.ar ? ' <bdi class="ar" lang="ar" dir="rtl">' + esc(x.ar) + '</bdi>' : '') + (x.amt ? ' · ' + esc(x.amt) : '') + '</li>';
@@ -5892,7 +5980,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       else h += '<p class="note">' + esc(t.altAllIn) + '</p>';
       h += '<p class="note">' + esc(t.altKeep) + ' ' + esc(t.altMade) + '</p>';
     } else h += '<p class="note">' + esc(t.altMade) + '</p>';
-    if (!ctx.old && altOpen(ctx.k, ctx.d, ctx.bi)) h += '<div class="row"><button type="button" class="btn sm" data-act="alt-x" data-w="' + ctx.k + '" data-d="' + ctx.d + '" data-bi="' + ctx.bi + '"' + (decided ? '' : ' disabled') + '>' + esc(t.altBack) + '</button></div>';
+    if (!ctx.old && altCan(ctx.k, ctx.d, ctx.bi)) h += '<div class="row"><button type="button" class="btn sm" data-act="alt-x" data-w="' + ctx.k + '" data-d="' + ctx.d + '" data-bi="' + ctx.bi + '"' + (decided ? '' : ' disabled') + '>' + esc(t.altBack) + '</button></div>';
     return h + '</div>';
   }
   function cardHtml(b, mb, id, flags, ctx) {
@@ -5926,7 +6014,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       (b.gap && !ctx.shop ? '<span class="gap">' + ICON_CLOCK + '<span>' + b.gap.replace(/^<strong>[^<]*<\/strong>\s*/, '') + '</span></span>' : '') + side + '</summary>';
     var dis = decided ? '' : ' disabled';
     var swapB = b.slot && SWD.def[b.slot] && SWD.def[b.slot][ctx.d] && !ctx.past && !b.alt ? '<button type="button" class="btn sm" data-act="swap" data-slot="' + b.slot + '" data-d="' + ctx.d + '"' + dis + '>' + ICON_SWAP + '<span>' + esc(t.swapBtn) + '</span></button>' : '';
-    var altB = mb.cat === 'meal' && ENG.altSlot(ctx.d, ctx.bi) && !ctx.old && altOpen(ctx.k, ctx.d, ctx.bi) && (b.alt || altAny(ctx.k, ctx.d, ctx.bi)) ?
+    var altB = mb.cat === 'meal' && ENG.altSlot(ctx.d, ctx.bi) && !ctx.old && altCan(ctx.k, ctx.d, ctx.bi) && (b.alt || altAny(ctx.k, ctx.d, ctx.bi)) ?
       '<button type="button" class="btn sm" data-act="alt" data-w="' + ctx.k + '" data-d="' + ctx.d + '" data-bi="' + ctx.bi + '"' + dis + '>' + ICON_MEAL + '<span>' + esc(b.alt ? t.altChange : t.altBtn) + '</span></button>' : '';
     var tools = swapB || altB ? '<div class="card-tools">' + swapB + altB + '</div>' : '';
     var isToday = !!ctx.today, tick = '', mealRow = '';
@@ -6085,7 +6173,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
     h += '<div class="dayhead"><h2>' + esc(t.day(day.n)) + ' · ' + day.name + '</h2><div class="row"><span class="chip">' + day.kind + '</span><span class="chip">' + esc(fmtDate(date)) + '</span>' +
       (viewWk ? '<span class="chip wk">' + esc(t.week(viewWk)) + '</span>' : '') +
       (isToday ? '<span class="chip">' + esc(t.today) + '</span>' : '<button type="button" class="btn quiet" style="padding:4px 10px;font-size:13px" data-act="today">' + esc(t.backToday) + '</button>') + '</div></div>';
-    if (past) h += '<p class="past-note">' + ICON_CHECK + '<span>' + esc(k < weekKeys().cur ? t.pastOld : t.pastNote) + '</span></p>';
+    if (past) h += '<p class="past-note">' + ICON_CHECK + '<span>' + esc(k < addK(weekKeys().cur, -7) ? t.pastOld : t.pastNote) + '</span></p>';
     var isOff = offOn(dateK);
     if (!notStartedYet()) h += offHtml(dateK, isToday);
     if (!notStartedYet() && (isToday || past) && !offOn(dateK) && (!state || !state.start || dateK >= state.start)) h += dayLogHtml(dateK, selDay, isToday);
@@ -6118,7 +6206,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
     orderOf(selDay).forEach(function (bi) {
       var b = blocks[bi], mb = M.blocks[bi];
       if (!visible(mb, k, selDay, bi)) return;
-      h += cardHtml(b, mb, selDay + '-' + bi, { now: flags.now === bi, next: flags.next === bi }, { wk: viewWk, shop: !!mb.shop, k: k, d: selDay, bi: bi, date: date, dateK: dateK, today: isToday, past: past, old: k < weekKeys().cur });
+      h += cardHtml(b, mb, selDay + '-' + bi, { now: flags.now === bi, next: flags.next === bi }, { wk: viewWk, shop: !!mb.shop, k: k, d: selDay, bi: bi, date: date, dateK: dateK, today: isToday, past: past, old: k < addK(weekKeys().cur, -7) });
     });
     h += '</ol>';
     return h;
@@ -6509,8 +6597,8 @@ if (typeof module !== 'undefined') module.exports = ENG;
     return h + '</div><p class="note">' + esc(t.exNote) + '</p>';
   }
   function altSheetHtml() {
-    var t = T_(), lang = prefs.lang, en = lang === 'en', s = sheet, k = s.k, d = s.d, bi = s.bi, slot = ENG.altSlot(d, bi), rk = altRanked(k, d, bi);
-    var cur = altRaw(k, d, bi) || '', plan = blockAt(lang, k, d, bi, null, ''), pk = parseInt(stripTags(plan.kcal || ''), 10) || 0, P = altNeedMap(k, d, bi, '');
+    var t = T_(), lang = prefs.lang, en = lang === 'en', s = sheet, k = s.k, d = s.d, bi = s.bi, slot = ENG.altSlot(d, bi), rk = altRanked(k, d, bi, !altOpen(k, d, bi));
+    var cur = altRaw(k, d, bi) || '', past = !altOpen(k, d, bi), plan = blockAt(lang, k, d, bi, null, ''), pk = parseInt(stripTags(plan.kcal || ''), 10) || 0, P = altNeedMap(k, d, bi, '');
     var h = '<div class="sh-head"><h2 id="shT">' + esc(t.altTitle(slot, d)) + '</h2>' + closeBtnHtml() + '</div>';
     h += '<p class="note">' + esc(fmtDate(addDays(parseYmd(k), d), true)) + '</p><div class="opts" role="radiogroup" aria-labelledby="shT">';
     function opt(id, b, sub, extra) {
@@ -6521,8 +6609,8 @@ if (typeof module !== 'undefined') module.exports = ENG;
     }
     h += opt('', plan, t.altPlan + (plan.kcal ? ' · ' + stripTags(plan.kcal) : ''), '');
     rk.ok.forEach(function (A) {
-      var b = blockAt(lang, k, d, bi, null, A.id), bk = parseInt(stripTags(b.kcal || ''), 10) || 0, ex = altExtra(k, d, bi, A.id, P);
-      h += opt(A.id, b, stripTags(b.kcal || '') + (bk && pk && bk !== pk ? ' · ' + t.altKcal(bk - pk) : ''), ex.length ? t.altNeeds(altExtraText(ex)) : t.altAllIn);
+      var b = blockAt(lang, k, d, bi, null, A.id), bk = parseInt(stripTags(b.kcal || ''), 10) || 0, ex = past ? [] : altExtra(k, d, bi, A.id, P);
+      h += opt(A.id, b, stripTags(b.kcal || '') + (bk && pk && bk !== pk ? ' · ' + t.altKcal(bk - pk) : ''), past ? '' : ex.length ? t.altNeeds(altExtraText(ex)) : t.altAllIn);
     });
     h += '</div>';
     if (rk.held.length) {
@@ -6535,18 +6623,18 @@ if (typeof module !== 'undefined') module.exports = ENG;
       });
       h += '<p class="note alt-held">' + esc(t.altHeld(order.map(function (n) { return joinList(byWhy[n]) + ' (' + t.altWhy(n, rk.caps[n]) + ')'; }))) + '</p>';
     }
-    return h + '<p class="note mk-why">' + esc(t.altLede) + '</p>';
+    return h + '<p class="note mk-why">' + esc(past ? t.altLedePast : t.altLede) + '</p>';
   }
   // pick another meal for that lunch or dinner ('' = the plan's again)
   function pickAlt(k, d, bi, id) {
     var sl = ENG.altSlot(d, bi), t = T_();
-    if (!YMD.test(k) || !sl || (id && !ENG.altDef(sl, id)) || !altOpen(k, d, bi)) return;
+    if (!YMD.test(k) || !sl || (id && !ENG.altDef(sl, id)) || !altCan(k, d, bi)) return;
     if (!state) state = blankState();
     if (!state.alt) state.alt = {};
     if ((altRaw(k, d, bi) || '') === id) { if (sheet) closeSheet(); return; }
     var bf = clone(state);
     state.alt[k + '|' + d + '-' + bi] = { id: id, r: recipeKey(d, bi, arrFor(k)) };
-    anchorMk(bf, k === weekKeys().cur ? [d + '-' + bi] : null);
+    anchorMk(bf, [d + '-' + bi], k);
     buyCache = null;
     commit();
     var skip = {}; skip[d + '-' + bi] = 1; if ((d === 0 || d === 2) && bi === SWD.block.D[d]) skip[d + '-3'] = 1;
@@ -6782,7 +6870,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       // a box on Progress (Dec 3): opens Done / Partly done / Didn't do it for it under the grid; again: closes them
       var ck2 = b.getAttribute('data-date'), ckd = b.getAttribute('data-kind');
       exPickSel = exPickSel && exPickSel.k === ck2 && exPickSel.kind === ckd ? null : { k: ck2, kind: ckd };
-      pendingFocus = exPickSel ? '[data-act="ex"][data-in="pick"]' : retSel(b); render();
+      pendingFocus = exPickSel ? (ckd === 'd' ? '.diet-pick [data-act="meal"]' : '[data-act="ex"][data-in="pick"]') : retSel(b); render();
     }
     else if (a === 'diet') {
       if (!state) state = blankState();
@@ -6942,16 +7030,17 @@ if (typeof module !== 'undefined') module.exports = ENG;
     else if (a === 'skip') {
       if (!state) state = blankState();
       var bfS = clone(state), sk = b.getAttribute('data-w'), sd = +b.getAttribute('data-d'), sbi = +b.getAttribute('data-bi'), skey = b.getAttribute('data-key');
+      if (!YMD.test(sk || '') || sk < addK(weekKeys().cur, -7)) return;   // Dec 4: too far back to be made up
       var sal = altAt(sk, sd, sbi), mkey = sk + '|' + sd + '-' + sbi, rk = sal ? 'A' + sal : recipeKey(sd, sbi, arrFor(sk)), cur = state.skip[mkey] && state.skip[mkey].r === rk ? state.skip[mkey].x.slice() : [];
       var at = cur.indexOf(skey), on = at < 0;
       if (on) cur.push(skey); else cur.splice(at, 1);
       state.skip[mkey] = { r: rk, x: cur };
-      anchorMk(bfS, sk === weekKeys().cur ? [sd + '-' + sbi] : null);
+      anchorMk(bfS, [sd + '-' + sbi], sk);
       commit();
       var res = afterChange(bfS, null), nm = b.getAttribute('data-name') || '';
       pendingFocus = '#tl-' + sd + '-' + sbi + ' [data-act="skip"][data-key="' + skey + '"]';
       render();
-      toast(on ? t.skipDone(nm, Math.max(0, res.n - 1)) : t.skipUndone(nm));
+      toast(on ? t.skipDone(nm, Object.keys(updatedSet).filter(function (u) { return u !== sk + '|' + sd + '|' + sbi; }).length) : t.skipUndone(nm));
     }
     else if (a === 'mk-hold') {
       if (!state) return;
@@ -6970,7 +7059,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
     }
     else if (a === 'reset-oneoff') confirmTap('reset-oneoff', b, t.confirm, function () {
       var before = clone(state);
-      state.sub.wk = {}; state.sub.meal = {};
+      ['wk', 'meal'].forEach(function (s) { Object.keys(state.sub[s]).forEach(function (k) { if (oneOffLive(s, k)) delete state.sub[s][k]; }); });
       anchorMk(before); commit(); afterChange(before, null); render();
     });
     else if (a === 'w-ok') { commit(); render(); toast(t.day1Set(fmtDate(parseYmd(state.start), true))); }

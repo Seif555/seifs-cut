@@ -636,6 +636,8 @@ li.is-done .bnote, li.is-done .bwhen { display: none; }
 .meal-log .card-tools { margin: 0; }
 /* Dec 4: the same meal on the day already over (this week's, or yesterday), marked from next week's card */
 .meal-log.prev-log { padding: 8px 10px; border: 1px dashed var(--line); border-radius: 10px; }
+.prev-log .ex-why .card-tools, .prev-log > .card-tools { margin: 0; }
+.prev-log .note { margin: 0; }
 .meal-b svg { width: 14px; height: 14px; }
 .meal-b[aria-pressed="true"] { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); color: var(--warn); font-weight: 600; }
 .meal-hint, .log-hint { margin: 0; font-size: 12px; }
@@ -4766,7 +4768,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       return '<button type="button" class="btn sm ' + cls + '" data-act="' + act + '" data-date="' + k + '" data-kind="' + kind + '" data-in="' + where + '" aria-pressed="' + on + '"' + dis + '>' + icon + '<span>' + esc(lbl) + '</span></button>';
     }
     var h = '<div class="card-tools">' + btn('ex', st === 'done', ICON_CHECK, t.exDoneT, 'ex-b') + btn('ex-part', st === 'part', ICON_PART, t.exPartBtn, 'ex-p') + btn('ex-no', st === 'no', ICON_X, t.exNoBtn, 'ex-n') + '</div>';
-    if (where === 'pick' && !st && exAuto(k)) h += '<p class="note">' + esc(t.exAutoNote) + '</p>';
+    if ((where === 'pick' || where === 'prev') && !st && exAuto(k)) h += '<p class="note">' + esc(t.exAutoNote) + '</p>';
     if (st === 'part') {
       var why0 = exPart(k, kind) || [];
       h += '<div class="ex-why"><span class="log-t">' + esc(t.exWhyH) + '</span><div class="card-tools">' + EXWHY[kind].map(function (r) {
@@ -6060,6 +6062,13 @@ if (typeof module !== 'undefined') module.exports = ENG;
       else if (no) sum = sum.replace('<span class="cat">', '<span class="dn no">' + ICON_X + esc(t.exNoT) + '</span><span class="cat">');
       else if (ctx.past && exAuto(dk)) sum = sum.replace('<span class="cat">', '<span class="dn auto">' + ICON_CHECK + esc(t.exAutoT) + '</span><span class="cat">');
     }
+    // Dec 4: next week's workout on a tab whose day this week (or yesterday) is over: that day's session, marked from here
+    else if (mb.cat === 'exercise' && ctx.prevK) {
+      var xk0 = ctx.prevK;
+      mealRow = '<div class="meal-log prev-log"><span class="log-t">' + esc(t.prevMealH(fmtDate(parseYmd(xk0)), xk0 === ymd(addDays(clock().day, -1)), '')) + '</span>' +
+        exChoiceHtml(xk0, exKind(ctx.d, ctx.bi), 'prev') +
+        '<div class="card-tools"><button type="button" class="btn quiet sm" data-act="goto-day" data-k="' + xk0 + '" data-bi="' + ctx.bi + '">' + esc(t.openDay) + '</button></div></div>';
+    }
     var weigh = ctx.d === 0 && ctx.bi === 0 && (isToday || ctx.past) ? weighFormHtml(true, ctx.dateK) + (isToday ? weighCheckHtml() : '') : '';
     var wd = (mb.cat === 'meal' || mb.cat === 'prep') && !ctx.shop && !ctx.past ? weighDay(ctx.date) : null;
     if (wd) {
@@ -6799,7 +6808,13 @@ if (typeof module !== 'undefined') module.exports = ENG;
       if (!gd || !navOk(gw)) return;
       navWk = gw; selDay = gd.getDay(); selDayManual = true; prefs.view = 'plan'; savePrefs();
       var gbi = b.getAttribute('data-bi');
-      if (gbi != null && /^\d+$/.test(gbi)) { openSet[selDay + '-' + gbi] = true; pendingFocus = '#tl-' + selDay + '-' + gbi + ' .meal-log [data-act="meal"]'; render(); scrollToBlock(+gbi); }
+      if (gbi != null && /^\d+$/.test(gbi)) {
+        openSet[selDay + '-' + gbi] = true; render();
+        // its own marks, in view: a meal's are at the top of its card, a workout's at the end
+        var gEl = $('#tl-' + selDay + '-' + gbi + ' .meal-log [data-act="meal"]') || $('#tl-' + selDay + '-' + gbi + ' [data-act="ex"]');
+        if (gEl) { try { gEl.focus({ preventScroll: true }); } catch (e) { } try { gEl.scrollIntoView({ block: 'center' }); } catch (e) { gEl.scrollIntoView(); } }
+        else scrollToBlock(+gbi);
+      }
       else { render(); window.scrollTo(0, 0); }
     }
     else if (a === 'today') { selDay = c.dow; selDayManual = false; navWk = null; render(); }

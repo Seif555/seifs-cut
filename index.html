@@ -634,6 +634,8 @@ li.is-done .bnote, li.is-done .bwhen { display: none; }
 .meal-log { display: grid; gap: 6px; margin: 0 0 12px; }
 .meal-log .log-t { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
 .meal-log .card-tools { margin: 0; }
+/* Dec 4: the same meal on the day already over (this week's, or yesterday), marked from next week's card */
+.meal-log.prev-log { padding: 8px 10px; border: 1px dashed var(--line); border-radius: 10px; }
 .meal-b svg { width: 14px; height: 14px; }
 .meal-b[aria-pressed="true"] { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); color: var(--warn); font-weight: 600; }
 .meal-hint, .log-hint { margin: 0; font-size: 12px; }
@@ -2600,6 +2602,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       nMiss: function (n) { return n + (n === 1 ? ' workout' : ' workouts') + ' not done'; },
       nMealOff: function (n) { return n + (n === 1 ? ' meal' : ' meals') + ' not followed'; },
       nMealPart: function (n) { return n + (n === 1 ? ' meal' : ' meals') + ' partly followed'; },
+      prevMealH: function (date, yest, title) { return (yest ? 'Yesterday, ' : '') + date + (title ? ' (' + title + ')' : '') + ': how it went'; }, nextWkChip: 'next week',
       mealH: 'How this meal went', mealPart: 'Partly followed', mealOff: "Didn't follow", mealPartT: 'Partly followed', mealOffT: "Didn't follow",
       dpGo: 'Left part of a meal out, or had another meal? Open the day and change it on its card; the meals still ahead make up the difference.',
       mealHint: "Partly followed: you ate it with other food that isn't one of its swaps. Didn't follow: you ate something else.",
@@ -2957,6 +2960,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
       nMiss: function (n) { return arN(n, 'تمرين متعملش', 'تمرينين متعملوش', 'تمارين متعملتش', 'تمرين متعملش'); },
       nMealOff: function (n) { return arN(n, 'وجبة ممشيتش عليها', 'وجبتين ممشيتش عليهم', 'وجبات ممشيتش عليها', 'وجبة ممشيتش عليها'); },
       nMealPart: function (n) { return arN(n, 'وجبة نص نص', 'وجبتين نص نص', 'وجبات نص نص', 'وجبة نص نص'); },
+      prevMealH: function (date, yest, title) { return (yest ? 'امبارح، ' : '') + date + (title ? ' (' + title + ')' : '') + ': مشيت إزاي'; }, nextWkChip: 'الأسبوع الجاي',
       mealH: 'الوجبة دي مشيت إزاي', mealPart: 'مشيت عليها نص نص', mealOff: 'ممشيتش عليها', mealPartT: 'نص نص', mealOffT: 'ممشيتش عليها',
       dpGo: 'سبت حاجة من وجبة، أو أكلت وجبة تانية؟ افتح اليوم وغيّرها في الكارت بتاعها؛ والوجبات اللي لسه جاية بتعوّض الفرق.',
       mealHint: 'نص نص: كلتها بأكل تاني مش من بدايلها. ممشيتش عليها: كلت حاجة تانية خالص.',
@@ -6027,6 +6031,16 @@ if (typeof module !== 'undefined') module.exports = ENG;
       mealRow = '<div class="meal-log"><span class="log-t">' + esc(t.mealH) + '</span><div class="card-tools">' + mbtn(1, t.mealPart) + mbtn(2, t.mealOff) + '</div><p class="note meal-hint">' + esc(t.mealHint) + '</p></div>';
       if (mv) sum = sum.replace('<span class="cat">', '<span class="dn ' + (mv === 2 ? 'no' : 'part') + '">' + (mv === 2 ? ICON_X : ICON_PART) + esc(mv === 2 ? t.mealOffT : t.mealPartT) + '</span><span class="cat">');
     }
+    // Dec 4: next week's meal on a tab whose day this week (or yesterday) is over: that day's meal, marked from here
+    else if (mb.cat === 'meal' && ctx.prevK) {
+      var pk = ctx.prevK, pd = parseYmd(pk), pv = mealIs(pk, ctx.bi), dis5 = decided ? '' : ' disabled', pt = '';
+      try { pt = stripTags(blockAt(prefs.lang, ymd(sundayOf(pd)), ctx.d, ctx.bi).title); } catch (e) { pt = ''; }
+      var pbtn = function (v, lbl) {
+        return '<button type="button" class="btn sm meal-b" data-act="meal" data-k="' + pk + '" data-bi="' + ctx.bi + '" data-v="' + v + '" aria-pressed="' + (pv === v) + '"' + dis5 + '>' + (v === 2 ? ICON_X : ICON_PART) + '<span>' + esc(lbl) + '</span></button>';
+      };
+      mealRow = '<div class="meal-log prev-log"><span class="log-t">' + esc(t.prevMealH(fmtDate(pd), pk === ymd(addDays(clock().day, -1)), pt && pt !== stripTags(b.title) ? shortTitle(pt) : '')) + '</span>' +
+        '<div class="card-tools">' + pbtn(1, t.mealPart) + pbtn(2, t.mealOff) + '<button type="button" class="btn quiet sm" data-act="goto-day" data-k="' + pk + '" data-bi="' + ctx.bi + '">' + esc(t.openDay) + '</button></div></div>';
+    }
     // exercise can be ticked today and on any past day (a day typed in afterwards)
     if (mb.cat === 'exercise' && ctx.dateK && offOn(ctx.dateK)) tick = '<p class="wgh">' + esc(t.exOffCard) + '</p>';
     if (mb.cat === 'exercise' && (isToday || ctx.past)) {
@@ -6170,10 +6184,13 @@ if (typeof module !== 'undefined') module.exports = ENG;
         ' aria-label="' + esc(t.day(i + 1) + ', ' + fmtDate(parseYmd(di), true) + (it ? ', ' + t.today : ip ? ', ' + t.pastDay : '')) + '"><span class="day-n">' + (i + 1) + '</span><span class="day-w">' + esc(t.wk[i]) + '</span></button>';
     }
     h += '</div>';
-    h += '<div class="dayhead"><h2>' + esc(t.day(day.n)) + ' · ' + day.name + '</h2><div class="row"><span class="chip">' + day.kind + '</span><span class="chip">' + esc(fmtDate(date)) + '</span>' +
+    h += '<div class="dayhead"><h2>' + esc(t.day(day.n)) + ' · ' + day.name + '</h2><div class="row"><span class="chip">' + day.kind + '</span><span class="chip">' + esc(fmtDate(date) + (k > weekKeys().cur ? ' · ' + t.nextWkChip : '')) + '</span>' +
       (viewWk ? '<span class="chip wk">' + esc(t.week(viewWk)) + '</span>' : '') +
       (isToday ? '<span class="chip">' + esc(t.today) + '</span>' : '<button type="button" class="btn quiet" style="padding:4px 10px;font-size:13px" data-act="today">' + esc(t.backToday) + '</button>') + '</div></div>';
     if (past) h += '<p class="past-note">' + ICON_CHECK + '<span>' + esc(k < addK(weekKeys().cur, -7) ? t.pastOld : t.pastNote) + '</span></p>';
+    // Dec 4: a tab showing next week's day when this week's (or yesterday) is over: its meals' marks come here too
+    var prevK = null, pk0 = ymd(addDays(date, -7));
+    if (!navWk && !notStartedYet() && pk0 < todayK && (pk0 >= ymd(sundayOf(c.day)) || pk0 === ymd(addDays(c.day, -1))) && !(state && state.start && pk0 < state.start) && !offOn(pk0)) prevK = pk0;
     var isOff = offOn(dateK);
     if (!notStartedYet()) h += offHtml(dateK, isToday);
     if (!notStartedYet() && (isToday || past) && !offOn(dateK) && (!state || !state.start || dateK >= state.start)) h += dayLogHtml(dateK, selDay, isToday);
@@ -6206,7 +6223,7 @@ if (typeof module !== 'undefined') module.exports = ENG;
     orderOf(selDay).forEach(function (bi) {
       var b = blocks[bi], mb = M.blocks[bi];
       if (!visible(mb, k, selDay, bi)) return;
-      h += cardHtml(b, mb, selDay + '-' + bi, { now: flags.now === bi, next: flags.next === bi }, { wk: viewWk, shop: !!mb.shop, k: k, d: selDay, bi: bi, date: date, dateK: dateK, today: isToday, past: past, old: k < addK(weekKeys().cur, -7) });
+      h += cardHtml(b, mb, selDay + '-' + bi, { now: flags.now === bi, next: flags.next === bi }, { wk: viewWk, shop: !!mb.shop, k: k, d: selDay, bi: bi, date: date, dateK: dateK, today: isToday, past: past, old: k < addK(weekKeys().cur, -7), prevK: prevK });
     });
     h += '</ol>';
     return h;
@@ -6780,7 +6797,10 @@ if (typeof module !== 'undefined') module.exports = ENG;
       // Nov 27: from Progress to that day's cards in the Plan (to mark which meals)
       var gk = b.getAttribute('data-k'), gd = YMD.test(gk || '') ? parseYmd(gk) : null, gw = gd ? ymd(sundayOf(gd)) : '';
       if (!gd || !navOk(gw)) return;
-      navWk = gw; selDay = gd.getDay(); selDayManual = true; prefs.view = 'plan'; savePrefs(); render(); window.scrollTo(0, 0);
+      navWk = gw; selDay = gd.getDay(); selDayManual = true; prefs.view = 'plan'; savePrefs();
+      var gbi = b.getAttribute('data-bi');
+      if (gbi != null && /^\d+$/.test(gbi)) { openSet[selDay + '-' + gbi] = true; pendingFocus = '#tl-' + selDay + '-' + gbi + ' .meal-log [data-act="meal"]'; render(); scrollToBlock(+gbi); }
+      else { render(); window.scrollTo(0, 0); }
     }
     else if (a === 'today') { selDay = c.dow; selDayManual = false; navWk = null; render(); }
     else if (a === 'wk-prev' || a === 'wk-next') {

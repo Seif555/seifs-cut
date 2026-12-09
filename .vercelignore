@@ -1,0 +1,8 @@
+# Only the page (index.html) and api/ belong on the website. If this branch is ever merged into main, these stay off it.
+src/
+data/
+tests/
+history/
+dist/
+build.py
+BUILD.md

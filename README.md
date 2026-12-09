@@ -17,6 +17,7 @@ and paste it.
 
 ## Files
 
-- `index.html`: the page. It is built from the plan, so it isn't edited by hand.
+- `index.html`: the page. It is built from `src/` and `data/` by `build.py`, so it isn't edited by hand: see
+  [BUILD.md](BUILD.md).
 - `api/state.js`: reads and saves the progress (Upstash Redis through its REST API, no packages). A save that crosses
   another device's save is refused, read again, merged and saved again, so a tick is never lost.

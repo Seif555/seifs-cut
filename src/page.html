@@ -1,0 +1,46 @@
+{{doc-start}}
+<meta charset="utf-8">
+{{viewport}}<title>Seif's Cut</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+{{include styles.css}}
+</style>
+<script>{{include theme.js}}</script>
+{{head-end}}
+<div id="app" lang="en" dir="ltr">
+  <header class="top">
+    <div class="wrap">
+      <div class="top-row">
+        <div class="brand"><div class="brand-name" id="brandName">Seif's Cut</div><div class="brand-sub" id="brandSub">&nbsp;</div></div>
+        <div class="top-actions">
+          <div class="seg" role="group" aria-label="Language">
+            <button type="button" data-act="lang" data-l="en" id="langEn" aria-pressed="true">EN</button>
+            <button type="button" data-act="lang" data-l="ar" id="langAr" aria-pressed="false" lang="ar">عربي</button>
+          </div>
+          <button type="button" class="icon-btn" data-act="theme" id="btnTheme" aria-label="Switch to dark mode"></button>
+          <button type="button" class="icon-btn" data-act="settings" id="btnSettings" aria-label="Settings" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.86a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.26.6.85 1 1.51 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs" role="tablist" aria-label="Views"></nav>
+    </div>
+  </header>
+  <main class="wrap" id="view"></main>
+  <div id="sheet" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+
+{{web-host}}<script type="application/json" id="plan-data">{{include plan.json}}</script>
+<script>
+{{include engine.js}}
+
+</script>
+<script>
+{{include app.js}}
+</script>
+
+{{doc-end}}

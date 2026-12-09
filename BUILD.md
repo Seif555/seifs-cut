@@ -1,0 +1,131 @@
+# Building Seif's Cut
+
+`index.html` (the website), the offline file and the Claude copy are all the same page, built by `build.py` from the
+files in `src/` and `data/`. A fresh copy of this branch builds an `index.html` byte for byte identical to the one on
+`main`, and a Claude copy identical to the one published as the "Seif's Cut" artifact (Dec 4, 2026).
+
+**How this came about:** until Dec 9, 2026 there was no separate source. The page was one file, and every change was a
+script that edited that file directly (see `history/`). On Dec 9 it was cut into the parts below; from now on change the
+parts and build.
+
+## What to install
+
+- **To build:** Python 3.8 or later. Nothing else.
+- **To run the tests:** Node.js 18 or later, and Playwright 1.63 with its Chromium (installed by the commands under
+  [Tests](#tests)).
+- Git: nothing to set. `.gitattributes` makes every text file check out with LF line endings, also on Windows, so the
+  build gives the same bytes everywhere.
+
+## The files
+
+| File | What it is |
+| --- | --- |
+| `build.py` | Puts the page together and writes the three copies |
+| `src/page.html` | The HTML shell: the `<head>` links, the header and the empty containers the app fills in, with a `{{marker}}` where each file below goes and where the copies differ |
+| `src/styles.css` | The stylesheet |
+| `src/theme.js` | One line that applies the saved light/dark choice before the page is drawn |
+| `src/engine.js` | The engine: builds a day's cards from the plan (swaps, replacements, other meals, the week's make-up) |
+| `src/app.js` | The app: the views, saving and syncing progress, everything the buttons do |
+| `data/plan.json` | The plan in English and Egyptian Arabic, and everything the engine works from (see below) |
+| `index.html` | The website's page: built, not edited by hand |
+| `api/` | The website's server side: reads and saves the progress (unchanged by this branch) |
+| `tests/` | Browser tests, their runner and their data |
+| `history/` | How the page was changed before it had a source. Not needed to build |
+
+`data/plan.json`, top level:
+
+- `en`, `ar`: the plan's words. `days` (7 days, each a list of `blocks`: the cards, with their tables and steps),
+  `first` and `weekly` (the shopping lists), `before`, `ahead`, `altmeals` (the other meals), `out` (eating out).
+  `⟦chk.T⟧`-style tokens in the text stand for an ingredient's name or amount; the engine fills them in for the
+  replacement in use.
+- `meta`: each card's kind (`meal`, `exercise`, `prep`, `wake`, `sleep`) and its time window, in minutes from midnight.
+- `ing`: the ingredients that can be replaced, and their replacements.
+- `sw`: swapping meals between days, the other meals, the weekly limits on fish, tuna and red meat.
+- `nut`: the nutrition table (calories and 20 nutrients per 100 g of each food) the make-up balances.
+
+The plan data is the master copy: nothing generates it. The written plan (the Claude doc "Seif's Cut: 1,300 kcal + Bike
+Plan") is kept in step with it by hand, and the build doesn't read it.
+
+## Build
+
+```
+python3 build.py
+```
+
+(On Windows: `py build.py` or `python build.py`.) It writes:
+
+- `index.html`: **the website copy.** The offline copy plus the line `window.SEIF_HOST = 'web'`, which makes the page save
+  progress through `/api/state`.
+- `dist/seifs-cut-artifact.html`: **the Claude copy.** Claude adds `<!doctype>`, `<head>` and `<body>` around an
+  artifact itself, so this copy leaves them out. It saves progress in the artifact's own storage.
+- `dist/Seifs-Cut-Plan.html`: the offline copy. Open it in any browser; progress stays in that browser.
+
+`python3 build.py --check` builds in memory and says whether `index.html` matches what `src/` and `data/` build (exit
+code 1 if not).
+
+### Putting a build live
+
+- **Website:** `index.html` on `main` is what Vercel serves; pushing `main` deploys it. This branch itself never deploys:
+  `vercel.json` here turns deployments off for the branch named `source`, so pushing it doesn't put a second copy of
+  the site online on the same progress. `.vercelignore` keeps `src/`, `data/`, `tests/`, `history/` and the build files
+  off the website if this branch is ever merged into `main` (merging changes nothing on the page).
+- **Claude copy:** in a claude.ai chat, attach `dist/seifs-cut-artifact.html` and ask Claude to publish it as an update to
+  your existing "Seif's Cut" artifact, keeping its link and its runtime capabilities (`db` and `user`) as they are. A new
+  artifact would start with none of your saved progress.
+- **Offline copy:** send or open `dist/Seifs-Cut-Plan.html` as it is.
+
+## Tests
+
+```
+python3 build.py
+cd tests
+npm install
+npx playwright install chromium
+node run.js
+```
+
+`node run.js` (or `npm test`) runs every test one after another; `node run.js t_back t_prev` runs just those. Each test
+opens `dist/Seifs-Cut-Plan.html` in Chromium with a fixed date, time and time zone (Cairo), in English and Arabic,
+clicks through it, and checks what it shows and what it saves. What each test printed goes to `tests/out/<name>.log`, its
+screenshots to `tests/out/`. They take about 3 minutes in all. They run one at a time because several browsers at once
+slow the page enough for a wait to time out.
+
+| Test | What it checks |
+| --- | --- |
+| `smoke.js` | Every view, in both languages, at four dates (including next week and a Sunday), with no page errors |
+| `t_alt.js`, `t_alt_ar.js` | "Another meal": the choices, their order, the weekly limits, what follows a pick, the groceries |
+| `t_back.js` | Going back: a day's meals from Progress; changing this week's and last week's cards afterwards; meals already eaten keep what they had |
+| `t_chk.js` | Chicken in place of the shrimp: every cut, the steps, the omega-3 capsule |
+| `t_cu.js` | No "Yesterday's workouts" card; past workouts changed on Progress |
+| `t_dill.js` | Dill's replacements and the "didn't have it" X |
+| `t_ex3.js` | Workouts getting harder by the sessions done, bike and strength apart |
+| `t_mk.js`, `t_mk2.js` | The week's make-up: extra food on its own line; the cards it changes |
+| `t_prev.js`, `t_prevex.js` | Yesterday's meal and workout marks on the tab that shows next week's same day |
+
+## Changing the page
+
+- Change `src/` or `data/`, run `python3 build.py`, then the tests.
+- Keep the `{{markers}}` in `src/page.html` exactly once each. `{{include …}}` is where a file goes; `{{doc-start}}`,
+  `{{viewport}}`, `{{head-end}}` and `{{doc-end}}` are where the website and offline copies add the document skeleton (the
+  Claude copy has none); `{{web-host}}` is where the website copy adds its one line.
+- Saved progress outlives every version of the page: the website's, the Claude copy's and the browser's copy are all read
+  through `normState` and `prune` in `src/app.js`. A change to what is saved has to keep reading what older pages saved.
+
+## Left out of this branch
+
+The repository is public, so these are not here:
+
+- **Medical notes.** No blood test results are in any file here. Also left out: the plan made for a family member,
+  the files you uploaded at the start of the chat (the plan's Word and PDF files, images, notes), and the plan
+  write-up. The build reads none of them.
+- **Passwords, tokens, keys:** none were in any of these files. The database's address and token live only in Vercel's
+  environment variables, which `api/_db.js` reads when the site runs; the Claude copy's progress lives in Claude.
+- **Your weigh-ins in the tests:** the tests use made-up weights, except Day 1's 105.6 kg, which the page itself already
+  has. `tests/fixtures/real_state.json` is the website's saved progress as of Dec 4, 2026 (meal and workout marks,
+  replacements, no weigh-ins); anyone with the site's link can already read that through `/api/state`.
+- Old working copies of the page, screenshots, debugging scripts and test logs from the chat.
+
+What stays because the live page (already public on `main`) has it, and the page can't be rebuilt identically without
+it: the vitamin D3 dose reminders ("if today is a dose day on your prescription"), the line at 89 kg that says to book
+a blood test and which tests to ask for (no results), when to see a doctor, the first weigh-ins the page starts with
+(Nov 15 to 22, in `src/app.js`), and a comment in `src/app.js` that quotes three weigh-ins from Nov 28 to 30.

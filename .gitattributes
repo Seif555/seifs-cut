@@ -1,0 +1,4 @@
+# Every text file is stored and checked out with LF line endings (also on Windows), so the page builds byte for byte
+# the same on any computer.
+* text=auto eol=lf
+*.png binary

@@ -1,0 +1,5 @@
+# what build.py writes besides index.html, and what the tests write
+dist/
+tests/out/
+node_modules/
+__pycache__/

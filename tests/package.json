@@ -1,0 +1,12 @@
+{
+  "name": "seifs-cut-tests",
+  "private": true,
+  "description": "Browser tests for Seif's Cut. Build the page first (python3 build.py in the folder above).",
+  "scripts": {
+    "test": "node run.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -5,6 +5,8 @@
   var META = DATA.meta, SWD = DATA.sw, ING = DATA.ing;
   var LS_STATE = 'seifcut.state.v1', LS_PREFS = 'seifcut.prefs.v1';
   var DAYMS = 86400000, YMD = /^\d{4}-\d{2}-\d{2}$/;
+  // food eaten on top of the plan (Dec 9): how one is named in the saved state, and the most calories one can have
+  var XT_ID = /^x[a-z0-9]{4,14}$/, XT_MAX = 5000;
 
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -19,6 +21,7 @@
 
   var ICON_SWAP = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 20 4-4-4-4"/><path d="M21 16H8"/></svg>';
   var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  var ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   function halfN(x) { return x % 1 ? (Math.floor(x) || '') + '½' : String(x); }
   function arWeeks(n) { return n === 1 ? 'أسبوع' : n === 2 ? 'أسبوعين' : n <= 10 ? n + ' أسابيع' : n + ' أسبوع'; }
   // times, halves included: مرة، مرتين، 3 مرات، نص مرة، مرة ونص، مرتين ونص
@@ -33,7 +36,7 @@
 
   var T = {
     en: {
-      brand: "Seif's Cut",
+      brand: "Seif's Cut", madeBy: 'Built by',
       tabs: { start: 'Start here', plan: 'Plan', groc: 'Groceries', out: 'Eating out', prog: 'Progress' },
       settings: 'Settings', views: 'Views', days: 'Days', language: 'Language', setGen: 'Plan and page',
       theme: 'Dark or light', themeSub: 'Auto follows your device or app setting.', themeOpt: { auto: 'Auto', light: 'Light', dark: 'Dark' }, toDark: 'Switch to dark mode', toLight: 'Switch to light mode',
@@ -363,7 +366,7 @@
       logMeals: function (off, part) { return 'Marked on the cards: ' + [off ? T.en.nMealOff(off) : '', part ? T.en.nMealPart(part) : ''].filter(Boolean).join(', ') + '.'; },
       dietAriaM: function (date, off, part) { return 'Diet, ' + date + ': ' + [off ? T.en.nMealOff(off) : '', part ? T.en.nMealPart(part) : ''].filter(Boolean).join(', '); },
       mealPartToast: 'Marked: this meal partly followed.', mealOffToast: "Marked: you didn't follow this meal.", mealClearToast: 'Mark taken off.',
-      stick: function (from, parts) { return parts.length ? 'Since ' + from + ': ' + parts.join(', ') + '. The shaded days on the chart are those.' : 'Since ' + from + ': every day on the plan and no workout marked as missed.'; },
+      stick: function (from, parts) { return parts.length ? 'Since ' + from + ': ' + parts.join(', ') + '. The marked days on the chart are those.' : 'Since ' + from + ': every day on the plan and no workout marked as missed.'; },
       exBike: 'Bike', exStr: 'Strength', exThis: 'This week', exLast: 'Last week', exEarlier: 'Earlier weeks',
       exMark: 'Mark as done', exDoneToday: 'Done today', exOffDay: 'Off the plan: no workout that day',
       exOffCard: "You're not following the plan today, so there's no bike or strength circuit to do. If you do move, a walk counts.",
@@ -397,10 +400,41 @@
         return 'week ' + tr.tw + "'s numbers" + (tr.back ? ', brought back ' + tr.back + (tr.back === 1 ? ' week' : ' weeks') + ' after ' + tr.run + ' weeks without ' + (tr.kind === 'b' ? 'a ride' : 'a circuit') : '') +
           (tr.top ? ', the last step up.' : '. ' + halfN(n) + ' more ' + what + ' to week ' + (tr.tw + 1) + "'s.");
       },
+      // (Dec 9) food eaten on top of the plan
+      xtBtn: 'Extra food', xtTitle: 'Something extra', xtNoName: 'Extra food',
+      xtLede: function (day, today) { return (today ? 'Today' : day) + ': food or drink that is on none of the cards.'; },
+      xtKcalL: 'Its calories (kcal)', xtNameL: 'What it is (if you want)', xtSave: 'Add it', xtSee: 'See what it changes',
+      xtHow: 'Next you see what it would change in the plan. Nothing is saved until you choose. No meal gets marked as not followed, and Progress shows it next to your weigh-ins.',
+      // the step before it is added: the meals that would change for it, and the choice (with them, without them, not at all)
+      xtPvTitle: 'What it would change', xtPvHead: 'Meals that would change', xtPvNone: 'No meal would change.', xtPvNext: 'Next week',
+      xtPvCut: function (l) { return 'No longer: ' + l; }, xtPvDay: / today\b/g, xtOkPv: 'That makes up for all of it.',
+      xtDelta: function (n) { return (n > 0 ? '+' : '−') + Math.abs(n) + ' kcal'; },
+      xtGo: 'Add it and adjust the meals', xtHoldBtn: 'Add it, leave the meals as they are', xtNo: 'Not eating it', xtNoPast: "Don't add it", xtBack: 'Change the number',
+      xtNoDone: 'Nothing added. The plan stays as it is.',
+      xtHeld: function (n, part) { return part ? 'For another ' + n + ' kcal you chose to leave the meals as they are, so those stay on top.' : 'You chose to leave the meals as they are, so these ' + n + ' kcal stay on top.'; },
+      xtBad: function (max) { return 'Enter its calories: a number from 1 to ' + max + '.'; },
+      xtKcal: function (n) { return '+' + n + ' kcal'; },
+      xtDel: 'Remove', xtDelAria: function (n, k) { return 'Remove ' + n + ', ' + k + ' kcal'; },
+      xtDone: function (n, today) { return 'Added: ' + n + ' kcal on top of ' + (today ? "today's" : "that day's") + ' plan.'; },
+      xtGone: function (n) { return 'Removed: those ' + n + ' kcal no longer count.'; },
+      xtWeekTot: function (n, last) { return (last ? "Last week's" : "This week's") + ' extra food comes to ' + n + ' kcal.'; },
+      xtSmall: 'Too little to change a meal: the week stays within a few dozen calories of the plan.',
+      xtOk: function (last) { return last ? 'Made up within last week.' : 'Made up: the meals still ahead this week give that much less (their cards say Adjusted).'; },
+      // none: nothing of it could come out of its own week (no meal left that can give less)
+      xtNext: function (n, last, none) { return last ? 'Last week could not take all of it: about ' + n + ' kcal came over, and this week’s meals give that much less.' : (none ? 'No meal left this week can give less for it' : 'The meals left this week can’t take all of it') + ': about ' + n + ' kcal goes to next week, whose meals give that much less.'; },
+      // last: what last week passed on meets only the meals left this week, so too few meals may be the reason (not said why)
+      xtPart: function (n, r, last, none) { return last ? 'Last week could not take all of it, and the meals left this week can take only part of the ' + n + ' kcal that came over: about ' + r + ' kcal stays on top.' : (none ? 'No meal left this week can give less for it' : 'The meals left this week can’t take all of it') + ', and next week can take only part of the ' + n + ' kcal that goes over: about ' + r + ' kcal stays. Taking more out would cut into the protein, vitamins and minerals you need.'; },
+      xtNone: function (n, last) { return last ? 'Neither last week nor the meals left this week can give less for it, so about ' + n + ' kcal stays on top.' : 'Neither the meals left this week nor next week’s can give less without cutting into the protein, vitamins and minerals you need, so about ' + n + ' kcal stays on top.'; },
+      xtRoom: 'Your replacements already use most of the room the plan has for giving less.',
+      xtStay: function (n) { return 'The meals can’t give less for it without cutting into the protein, vitamins and minerals you need, so about ' + n + ' kcal stays on top.'; },
+      xtLine: function (name, k) { return 'Extra food: ' + (name ? name + ', ' : '') + k + ' kcal'; },
+      nXtra: function (k) { return k + ' kcal of extra food'; }, lgXtra: 'Extra food',
+      becauseXtra: function (k, day, last) { return k + ' kcal extra on ' + (last ? 'last ' : '') + day; },
+      mkHeadX: 'Adjusted to make up for extra food',
       close: 'Close'
     },
     ar: {
-      brand: 'خطة سيف',
+      brand: 'خطة سيف', madeBy: 'تطوير',
       tabs: { start: 'ابدأ من هنا', plan: 'الخطة', groc: 'المشتريات', out: 'برة البيت', prog: 'التقدّم' },
       settings: 'الإعدادات', views: 'الصفحات', days: 'الأيام', language: 'اللغة', setGen: 'الخطة والصفحة',
       theme: 'غامق ولا فاتح', themeSub: 'تلقائي يعني زي إعدادات جهازك أو التطبيق.', themeOpt: { auto: 'تلقائي', light: 'فاتح', dark: 'غامق' }, toDark: 'حوّل للوضع الغامق', toLight: 'حوّل للوضع الفاتح',
@@ -721,7 +755,7 @@
       logMeals: function (off, part) { return 'متعلّم في الكروت: ' + [off ? T.ar.nMealOff(off) : '', part ? T.ar.nMealPart(part) : ''].filter(Boolean).join('، ') + '.'; },
       dietAriaM: function (date, off, part) { return 'الأكل، ' + date + ': ' + [off ? T.ar.nMealOff(off) : '', part ? T.ar.nMealPart(part) : ''].filter(Boolean).join('، '); },
       mealPartToast: 'اتعلّمت: الوجبة دي نص نص.', mealOffToast: 'اتعلّمت: ممشيتش على الوجبة دي.', mealClearToast: 'العلامة اتشالت.',
-      stick: function (from, parts) { return parts.length ? 'من ' + from + ': ' + parts.join('، ') + '. الأيام المضللة في الرسم هي دي.' : 'من ' + from + ': كل يوم على الخطة ومفيش تمرين متعلّم إنه فات.'; },
+      stick: function (from, parts) { return parts.length ? 'من ' + from + ': ' + parts.join('، ') + '. الأيام المتعلّمة في الرسم هي دي.' : 'من ' + from + ': كل يوم على الخطة ومفيش تمرين متعلّم إنه فات.'; },
       exBike: 'العجلة', exStr: 'القوة', exThis: 'الأسبوع ده', exLast: 'الأسبوع اللي فات', exEarlier: 'الأسابيع اللي قبل كده',
       exMark: 'علّم إنه خلص', exDoneToday: 'خلصته النهارده', exOffDay: 'برة الخطة: من غير تمرين اليوم ده',
       exOffCard: 'انت مش ماشي على الخطة النهارده، فمفيش عجلة ولا تمارين قوة. ولو اتحركت، المشي بيتحسب.',
@@ -753,6 +787,35 @@
           (tr.top ? '، وده آخر مستوى.' : '. فاضل ' + arTimes(tr.more) + ' وتوصل لأرقام الأسبوع ' + (tr.tw + 1) + '.');
       },
       trainBack: function (n, run, kind) { return 'رجعت ' + arWeeks(n) + ' لورا بعد ' + arWeeks(run) + ' من غير ' + (kind === 'b' ? 'عجلة.' : 'تمرين قوة.'); },
+      // (Dec 9) food eaten on top of the plan
+      xtBtn: 'أكل زيادة', xtTitle: 'حاجة زيادة', xtNoName: 'أكل زيادة',
+      xtLede: function (day, today) { return (today ? 'النهارده' : day) + ': أكل أو شرب مش مكتوب في أي كارت.'; },
+      xtKcalL: 'سعراتها (سعر حراري)', xtNameL: 'هي إيه (لو حابب)', xtSave: 'ضيفها', xtSee: 'شوف هتغيّر إيه',
+      xtHow: 'الخطوة الجاية هتوريك هتغيّر إيه في الخطة، ومفيش حاجة بتتحفظ غير لما تختار. مفيش وجبة هتتعلّم إنك ممشيتش عليها، وصفحة التقدم بتبيّنها جنب الوزن.',
+      xtPvTitle: 'هتغيّر إيه', xtPvHead: 'الوجبات اللي هتتغيّر', xtPvNone: 'مفيش وجبة هتتغيّر.', xtPvNext: 'الأسبوع الجاي',
+      xtPvCut: function (l) { return 'هيتلغى: ' + l; }, xtPvDay: / النهارده/g, xtOkPv: 'وكده تبقى اتعوّضت كلها.',
+      // the sign stays in front of its number (as in xtKcal)
+      xtDelta: function (n) { return '⁦' + (n > 0 ? '+' : '−') + Math.abs(n) + '⁩ سعر'; },
+      xtGo: 'ضيفها وعدّل الوجبات', xtHoldBtn: 'ضيفها وسيب الوجبات زي ما هي', xtNo: 'مش هاكلها', xtNoPast: 'متضيفهاش', xtBack: 'غيّر الرقم',
+      xtNoDone: 'متضافش حاجة. الخطة زي ما هي.',
+      xtHeld: function (n, part) { return part ? 'وفيه ' + n + ' سعر كمان اخترت تسيب الوجبات زي ما هي عشانهم، فهيفضلوا زيادة.' : 'اخترت تسيب الوجبات زي ما هي، فالـ' + n + ' سعر دول هيفضلوا زيادة.'; },
+      xtBad: function (max) { return 'اكتب سعراتها: رقم من 1 لـ' + max + '.'; },
+      xtKcal: function (n) { return '⁦+' + n + '⁩ سعر'; },
+      xtDel: 'شيلها', xtDelAria: function (n, k) { return 'شيل ' + n + '، ' + k + ' سعر'; },
+      xtDone: function (n, today) { return 'اتضافت: ' + n + ' سعر زيادة على خطة ' + (today ? 'النهارده' : 'اليوم ده') + '.'; },
+      xtGone: function (n) { return 'اتشالت: الـ' + n + ' سعر مبقوش محسوبين.'; },
+      xtWeekTot: function (n, last) { return 'الأكل الزيادة في ' + (last ? 'الأسبوع اللي فات' : 'الأسبوع ده') + ' كله: ' + n + ' سعر.'; },
+      xtSmall: 'قليلة ومش محتاجة تغيّر أي وجبة: الأسبوع لسه في حدود كام سعر من الخطة.',
+      xtOk: function (last) { return last ? 'اتعوّضت جوه الأسبوع اللي فات.' : 'اتعوّضت: الوجبات اللي لسه جاية الأسبوع ده قلّت بنفس القدر (مكتوب على كروتها متعدّل).'; },
+      xtNext: function (n, last, none) { return last ? 'الأسبوع اللي فات مقدرش يشيلها كلها: حوالي ' + n + ' سعر اترحّلوا، ووجبات الأسبوع ده قلّت بنفس القدر.' : (none ? 'مفيش وجبة باقية الأسبوع ده تقدر تقل عشانها' : 'الوجبات الباقية الأسبوع ده مش هتقدر تشيلها كلها') + ': حوالي ' + n + ' سعر هيروحوا للأسبوع الجاي، ووجباته هتقل بنفس القدر.'; },
+      xtPart: function (n, r, last, none) { return last ? 'الأسبوع اللي فات مقدرش يشيلها كلها، والوجبات الباقية الأسبوع ده هتشيل جزء بس من الـ' + n + ' سعر اللي اترحّلوا: حوالي ' + r + ' سعر هيفضلوا زيادة.' : (none ? 'مفيش وجبة باقية الأسبوع ده تقدر تقل عشانها' : 'الوجبات الباقية الأسبوع ده مش هتقدر تشيلها كلها') + '، والأسبوع الجاي هيشيل جزء بس من الـ' + n + ' سعر اللي هيترحّلوا: حوالي ' + r + ' سعر هيفضلوا. لو شلنا أكتر من كده هننقص من البروتين والفيتامينات والمعادن اللي محتاجها.'; },
+      xtNone: function (n, last) { return last ? 'لا الأسبوع اللي فات ولا الوجبات الباقية الأسبوع ده تقدر تقل عشانها، فحوالي ' + n + ' سعر هيفضلوا زيادة.' : 'لا الوجبات الباقية الأسبوع ده ولا وجبات الأسبوع الجاي تقدر تقل من غير ما تنقص من البروتين والفيتامينات والمعادن اللي محتاجها، فحوالي ' + n + ' سعر هيفضلوا زيادة.'; },
+      xtRoom: 'البدايل اللي اخترتها واخدة أغلب المساحة اللي الخطة تقدر تقلّل فيها.',
+      xtStay: function (n) { return 'الوجبات متقدرش تقل عشانها من غير ما تنقص من البروتين والفيتامينات والمعادن اللي محتاجها، فحوالي ' + n + ' سعر هيفضلوا زيادة.'; },
+      xtLine: function (name, k) { return 'أكل زيادة: ' + (name ? name + '، ' : '') + k + ' سعر'; },
+      nXtra: function (k) { return k + ' سعر أكل زيادة'; }, lgXtra: 'أكل زيادة',
+      becauseXtra: function (k, day, last) { return k + ' سعر زيادة يوم ' + day + (last ? ' اللي فات' : ''); },
+      mkHeadX: 'اتعدّل عشان يعوّض الأكل الزيادة',
       close: 'إغلاق'
     }
   };
@@ -948,7 +1011,7 @@
           ar: 'بيرد دوج (Bird Dog): على إيديك وركبك على السجادة، إيديك تحت كتافك وركبك تحت وسطك، وضهرك مفرود. افرد دراع قدامك والرجل العكسية ورا لحد ما يبقوا في مستوى ضهرك، اثبت ثانيتين، وبعدين رجّعهم وبدّل الناحية. خلّي وسطك مستوي، كأن فيه كوباية مية على ضهرك. أصعب، لما يبقى سهل: اثبت 5 ثواني.' } }
     ]
   };
-  function blankState() { return { v: 1, mode: null, start: null, first: {}, prep: {}, weekly: { key: null, items: {} }, sw: blankSw(), sub: blankSub(), wt: {}, wtAt: {}, ex: {}, ack: {}, bk: { adj: 0 }, buy: { mode: 'week', lead: 120, got: {}, beach: {}, wkb: {}, rest: {} }, mk: {}, skip: {}, mkHold: {}, off: {}, exAlt: {}, cook: { def: 'same', x: {} }, alt: {}, nobuy: {}, diet: {}, meal: {}, exP: {}, seedV: 0, updated: 0 }; }
+  function blankState() { return { v: 1, mode: null, start: null, first: {}, prep: {}, weekly: { key: null, items: {} }, sw: blankSw(), sub: blankSub(), wt: {}, wtAt: {}, ex: {}, ack: {}, bk: { adj: 0 }, buy: { mode: 'week', lead: 120, got: {}, beach: {}, wkb: {}, rest: {} }, mk: {}, skip: {}, mkHold: {}, off: {}, exAlt: {}, cook: { def: 'same', x: {} }, alt: {}, nobuy: {}, diet: {}, meal: {}, exP: {}, xtra: {}, seedV: 0, updated: 0 }; }
   function isPlace(x) { return x === 'fridge' || x === 'freezer'; }
   function normStore(s) {
     var o = {};
@@ -1061,6 +1124,20 @@
       });
       if (Object.keys(r).length) b.exP[k] = r;
     });
+    // food eaten on top of the plan (Dec 9): day -> {id: {n: what it was (may be empty), k: its calories, h: 1 when the
+    // meals were left as they are for it}}; 0 = taken off again, kept for merging. It marks no meal: the week's meals
+    // still ahead give less for it, unless h (see the week's make-up).
+    if (s.xtra && typeof s.xtra === 'object') Object.keys(s.xtra).forEach(function (k) {
+      var o = s.xtra[k], r = {};
+      if (!YMD.test(k) || !o || typeof o !== 'object') return;
+      Object.keys(o).forEach(function (id) {
+        var x = o[id], kc = x && typeof x === 'object' ? Math.round(+x.k) : 0;
+        if (!XT_ID.test(id)) return;
+        if (x === 0) r[id] = 0;
+        else if (kc >= 1 && kc <= XT_MAX) { r[id] = { n: typeof x.n === 'string' ? x.n.replace(/\s+/g, ' ').trim().slice(0, 60) : '', k: kc }; if (x.h === 1) r[id].h = 1; }
+      });
+      if (Object.keys(r).length) b.xtra[k] = r;
+    });
     b.seedV = Math.max(0, Math.min(9, Math.round(+s.seedV) || 0));
     if (s.ack && typeof s.ack === 'object') Object.keys(s.ack).forEach(function (k) { if (/^(L\d{2,3}|P[12]\|\d{4}-\d{2}-\d{2})$/.test(k) && s.ack[k]) b.ack[k] = 1; });
     if (s.bk && typeof s.bk === 'object') b.bk.adj = Math.max(-7, Math.min(7, Math.round(+s.bk.adj) || 0));
@@ -1150,6 +1227,8 @@
     if (s.diet) Object.keys(s.diet).forEach(function (k) { if (k < oldEx || (!s.diet[k] && k < oldP)) delete s.diet[k]; });
     if (s.meal) Object.keys(s.meal).forEach(function (k) { if (k < oldEx) delete s.meal[k]; });
     if (s.exP) Object.keys(s.exP).forEach(function (k) { if (k < oldEx || (k < oldP && s.exP[k].b !== undefined && !s.exP[k].b && !s.exP[k].s)) delete s.exP[k]; });
+    // extra food stays on Progress as long as the workouts; a day with only taken-off ones goes after 60 days
+    if (s.xtra) Object.keys(s.xtra).forEach(function (k) { if (k < oldEx || (k < oldP && !Object.keys(s.xtra[k]).some(function (id) { return s.xtra[k][id]; }))) delete s.xtra[k]; });
     if (s.cook && s.cook.x) Object.keys(s.cook.x).forEach(function (k) { if (k < prevW) delete s.cook.x[k]; });
     if (s.alt) Object.keys(s.alt).forEach(function (k) { if (k.slice(0, 10) < prevW) delete s.alt[k]; });
     if (s.nobuy) Object.keys(s.nobuy).forEach(function (k) { if (k < prevW) delete s.nobuy[k]; });
@@ -1348,6 +1427,8 @@
     Object.keys(older.meal || {}).forEach(function (k) { if (!m.meal[k]) m.meal[k] = clone(older.meal[k]); else uni(m.meal[k], older.meal[k]); });
     if (!m.exP) m.exP = {};
     Object.keys(older.exP || {}).forEach(function (k) { if (!m.exP[k]) m.exP[k] = clone(older.exP[k]); else uni(m.exP[k], older.exP[k]); });
+    if (!m.xtra) m.xtra = {};
+    Object.keys(older.xtra || {}).forEach(function (k) { if (!m.xtra[k]) m.xtra[k] = clone(older.xtra[k]); else uni(m.xtra[k], older.xtra[k]); });
     m.seedV = Math.max(m.seedV || 0, older.seedV || 0);
     if (!m.cook) m.cook = { def: 'same', x: {} };
     uni(m.cook.x, (older.cook && older.cook.x) || {});
@@ -1837,13 +1918,39 @@
   // A pure function of the saved state (never of the clock), so it stays the same as the week goes by. After a change in
   // the middle of a week, the meals already eaten keep what they had (state.mk[week].fx) and only later meals change;
   // what that week can't make up any more is made up the week after.
+  // Food eaten on top of the plan (Dec 9): something that is on no card, with its calories (state.xtra[day][id]). It
+  // marks no meal as not followed. Its calories count against its week: the meals still ahead give less for them, what
+  // those can't take goes on to the week after, and Progress shows it next to the weigh-ins. One added with "leave the
+  // meals as they are" (h) changes no meal: it only shows, on the day and on Progress.
+  function xtList(dateK) {
+    var o = state && state.xtra && state.xtra[dateK], out = [];
+    if (o) Object.keys(o).sort().forEach(function (id) { var x = o[id]; if (x && x.k > 0) out.push({ id: id, n: x.n || '', k: x.k, h: x.h === 1 }); });
+    return out;
+  }
+  function xtDay(dateK) { return xtList(dateK).reduce(function (a, x) { return a + x.k; }, 0); }
+  // the part of a day's extra food that the meals are to make up for
+  function xtDayMk(dateK) { return xtList(dateK).reduce(function (a, x) { return a + (x.h ? 0 : x.k); }, 0); }
+  // does a day's extra food count in its week: not on a day off the plan (nothing of that day is made up), nor before Day 1
+  function xtCounts(dateK) { return !offOn(dateK) && !(state && state.start && dateK < state.start); }
+  // week k's extra food that its meals are to make up for, a day at a time: [{k: the day, d: its day of the week, kcal}]
+  function xtWeek(k) {
+    var out = [];
+    for (var d = 0; d < 7; d++) { var dk = addK(k, d), n = xtCounts(dk) ? xtDayMk(dk) : 0; if (n) out.push({ k: dk, d: d, kcal: n }); }
+    return out;
+  }
+  // week k's extra food that the meals were left as they are for: its calories
+  function xtHeldK(k) {
+    var n = 0;
+    for (var d = 0; d < 7; d++) { var dk = addK(k, d); if (xtCounts(dk)) n += xtDay(dk) - xtDayMk(dk); }
+    return n;
+  }
   var mkCache = {}, mkCacheN = 0;
   function mkSig(k) {
     var s = state || {}, sk = {};
     if (s.skip) Object.keys(s.skip).forEach(function (key) { if (key.slice(0, 10) === k) sk[key] = s.skip[key]; });
     var nb = s.nobuy && s.nobuy[k] ? s.nobuy[k] : null;
     var off = [0, 1, 2, 3, 4, 5, 6].filter(function (d) { return offDay(k, d); }).join('');
-    return JSON.stringify([k, arrFor(k), arrFor(addK(k, 7)), storeFor(k), s.sub || null, s.mk && s.mk[k] || null, sk, !!(s.mkHold && s.mkHold[k]), off, cookSig(k), cookSig(addK(k, 7)), altSig(k), nb]);
+    return JSON.stringify([k, arrFor(k), arrFor(addK(k, 7)), storeFor(k), s.sub || null, s.mk && s.mk[k] || null, sk, !!(s.mkHold && s.mkHold[k]), off, cookSig(k), cookSig(addK(k, 7)), altSig(k), nb, xtWeek(k).map(function (x) { return x.d + ':' + x.kcal; }).join()]);
   }
   function holdOn(k) { return !!(state && state.mkHold && state.mkHold[k]); }
   // Dec 4: a week that is over and was changed afterwards is shut: every meal of it keeps what it was shown with
@@ -1856,6 +1963,7 @@
     var sig = mkSig(k) + (carryOn ? mkSig(prev) : '') + (noCarry ? '#' : '');
     if (mkCache[sig]) return mkCache[sig];
     var A = state && state.mk ? state.mk[k] || null : null, arr = arrFor(k), meals = [], alts = {}, altMeals = [];
+    var xt = xtWeek(k), xk = xt.reduce(function (a, x) { return a + x.kcal; }, 0);
     for (var d = 0; d < 7; d++) META.days[d].blocks.forEach(function (mb, bi) {
       if (mb.cat !== 'meal') return;
       var id = d + '-' + bi, start = d * 1440 + mb.win[0], x = ctxFor(k, d, bi, arr), subs = ENG.resolve(x.map), past = !!(A && start <= A.at);
@@ -1881,11 +1989,12 @@
     var carry = null;
     if (carryOn) {
       var P = mkWeek(prev, true), cv = mkCarryV(k);
-      if (Math.abs(cv[0]) >= 1 || cv.some(function (x, i) { return i > 0 && x > 1e-6; })) { carry = { need: cv, kcal: cv[0] }; P.alts.forEach(function (a) { alts[a] = 1; }); skips = P.skips.concat(skips); altMeals = P.altMeals.concat(altMeals); Object.keys(P.drops || {}).forEach(function (g) { if (!drops[g]) drops[g] = P.drops[g]; }); }
+      if (Math.abs(cv[0]) >= 1 || cv.some(function (x, i) { return i > 0 && x > 1e-6; })) { carry = { need: cv, kcal: cv[0], xk: P.xtra.length && cv[0] > 0 ? cv[0] : 0 }; P.alts.forEach(function (a) { alts[a] = 1; }); skips = P.skips.concat(skips); altMeals = P.altMeals.concat(altMeals); Object.keys(P.drops || {}).forEach(function (g) { if (!drops[g]) drops[g] = P.drops[g]; }); if (cv[0] > 0) xt = P.xtra.concat(xt); }
     }
-    var r = ENG.balanceWeek(meals, 7, carry);
+    // (Dec 9) what was eaten on top of the plan this week: the meals still ahead give that much less, as far as they can
+    var r = ENG.balanceWeek(meals, 7, carry, xk);
     meals.forEach(function (m) { if (m.fixed) r.byMeal[m.id] = m.fixed; });
-    r.meals = meals; r.alts = Object.keys(alts); r.carried = !!carry; r.skips = skips; r.altMeals = altMeals; r.drops = drops; r.k = k;
+    r.meals = meals; r.alts = Object.keys(alts); r.carried = !!carry; r.skips = skips; r.altMeals = altMeals; r.drops = drops; r.k = k; r.xtra = xt;
     if (++mkCacheN > 60) { mkCache = {}; mkCacheN = 1; }
     return (mkCache[sig] = r);
   }
@@ -2233,6 +2342,8 @@
       var v = o[bi];
       if (v === 1 || v === 2) out.push(mealLbl(k, dow, bi, slipsOnly) + ': ' + low(v === 2 ? t.mealOffT : t.mealPartT));
     });
+    // (Dec 9) food eaten on top of the plan that day: what it was and its calories
+    xtList(k).forEach(function (x) { out.push(t.xtLine(x.n, x.k)); });
     dayKinds(dow).forEach(function (kind) {
       var st = exSt(k, kind), why = st === 'part' ? exWhyText(exPart(k, kind)) : '';
       if (st && !(slipsOnly && st === 'done')) out.push((kind === 'b' ? t.exBike : t.exStr) + ': ' + t.exSt[st] + (why ? ' (' + why + ')' : ''));
@@ -2292,12 +2403,13 @@
   function dietFlag(k) { return !!(state && state.diet && state.diet[k] === 1); }
   // days off the plan, days the diet wasn't quite followed and workouts not done, from a to b (dates, both included)
   function slips(a, b) {
-    var o = { off: 0, part: 0, miss: 0, mOff: 0, mPart: 0, half: 0, bPart: 0, bNo: 0 }, st = state && state.start ? state.start : null;
+    var o = { off: 0, part: 0, miss: 0, mOff: 0, mPart: 0, half: 0, bPart: 0, bNo: 0, xk: 0 }, st = state && state.start ? state.start : null;
     for (var d = parseYmd(a); ymd(d) <= b; d = addDays(d, 1)) {
       var k = ymd(d), ds;
       if (st && k < st) continue;
       ds = dietIs(k);
       if (ds === 'off') { o.off++; o.miss += dayKinds(d.getDay()).length; continue; }
+      o.xk += xtDay(k);   // (Dec 9) the calories eaten on top of the plan
       if (ds === 'part') { o.part++; var mc = mealCount(k); o.mOff += mc.off; o.mPart += mc.part; if (mc.off) o.bNo++; else o.bPart++; }
       dayKinds(d.getDay()).forEach(function (kind) { var es = exSt(k, kind); if (es === 'no') o.miss++; else if (es === 'part') o.half++; });
     }
@@ -2309,6 +2421,7 @@
     if (o.part) p.push(t.nPart(o.part) + (o.mOff || o.mPart ? ' (' + [o.mOff ? t.nMealOff(o.mOff) : '', o.mPart ? t.nMealPart(o.mPart) : ''].filter(Boolean).join(prefs.lang === 'en' ? ', ' : '، ') + ')' : ''));
     if (o.miss) p.push(t.nMiss(o.miss));
     if (o.half) p.push(t.nHalf(o.half));
+    if (o.xk) p.push(t.nXtra(o.xk));
     return p;
   }
   function exSet(k, kind, on) {
@@ -2630,6 +2743,7 @@
     if (sl.bNo) it.push('<span><i class="sw-no"></i>' + esc(t.lgNo) + '</span>');
     if (sl.miss) it.push('<span><i class="sw-miss"></i>' + esc(t.lgMiss) + '</span>');
     if (sl.half) it.push('<span><i class="sw-half"></i>' + esc(t.lgHalf) + '</span>');
+    if (sl.xk) it.push('<span><i class="sw-xt"></i>' + esc(t.lgXtra) + '</span>');
     return it.length ? '<div class="chart-lg" aria-hidden="true">' + it.join('') + '</div>' : '';
   }
   function drawChart() {
@@ -2658,6 +2772,12 @@
       if (ds) s += '<rect class="band-' + ds + '" x="' + Math.max(m.l, bx).toFixed(1) + '" y="' + m.t + '" width="' + Math.min(dayW, m.l + pw - Math.max(m.l, bx)).toFixed(1) + '" height="' + ph + '"/>';
       if (ds !== 'off') dayKinds(bd.getDay()).forEach(function (kind) { var es = exSt(bk, kind); if (es === 'no') miss++; else if (es === 'part') half++; });
       if (miss || half) s += '<line class="' + (miss ? 'miss' : 'half') + '" x1="' + (bx + dayW / 2).toFixed(1) + '" x2="' + (bx + dayW / 2).toFixed(1) + '" y1="' + (m.t + ph - 7) + '" y2="' + (m.t + ph) + '"/>';
+      // (Dec 9) food eaten on top of the plan: a bar down from the top of the day, longer the more calories it was
+      var ek = ds !== 'off' ? xtDay(bk) : 0;
+      if (ek) {
+        var eh = Math.round(7 + 23 * Math.min(1, ek / 1000)), ew = Math.max(2, Math.min(5, dayW * 0.6));
+        s += '<rect class="xt" x="' + (bx + dayW / 2 - ew / 2).toFixed(1) + '" y="' + m.t + '" width="' + ew.toFixed(1) + '" height="' + eh + '" rx="' + (ew / 2).toFixed(1) + '"/>';
+      }
     }
     ticks.forEach(function (tv) {
       var y = Y(tv).toFixed(1);
@@ -3719,7 +3839,10 @@
     W.skips.forEach(function (s) { s.keys.forEach(function (key) { names.push(t.becauseSkip(skipName(key, s.map), t.wkLong[s.d])); }); });
     Object.keys(W.drops || {}).forEach(function (g) { names.push(t.becauseDrop(skipName(g, W.drops[g]))); });
     (W.altMeals || []).forEach(function (a) { names.push(t.becauseAlt(a.slot, a.d)); });
-    return '<div class="chg mk"><div class="sub">' + esc(t.mkHead) + (b.mk.kcal ? ' · ' + esc(t.kcalDelta(b.mk.kcal)) : '') + '</div><ul>' +
+    // (Dec 9) food eaten on top of the plan, this week's or what last week's left: each day's calories
+    var others = names.length;
+    (W.xtra || []).forEach(function (x) { names.push(t.becauseXtra(x.kcal, t.wkLong[x.d], x.k < W.k)); });
+    return '<div class="chg mk"><div class="sub">' + esc(names.length && !others ? t.mkHeadX : t.mkHead) + (b.mk.kcal ? ' · ' + esc(t.kcalDelta(b.mk.kcal)) : '') + '</div><ul>' +
       b.mk.items.map(function (x) { return '<li>' + esc(stripTags(x)) + '</li>'; }).join('') + '</ul>' +
       (names.length ? '<p class="note">' + esc(t.mkBecause(names.join(prefs.lang === 'en' ? ', ' : '، '))) + '</p>' : '') + '</div>';
   }
@@ -4142,9 +4265,53 @@
       h += b('ex-none', kinds.every(function (k) { return exIs(dateK, k) === 'no'; }), t.exNoAll, ' data-d="' + d + '"');
       if (kinds.length > 1) kinds.forEach(function (k) { h += b('ex-no', exIs(dateK, k) === 'no', k === 'b' ? t.exNoBike : t.exNoStr, ' data-date="' + dateK + '" data-kind="' + k + '"'); });
     }
+    // (Dec 9) something eaten on top of the plan, with its calories: asked for as long as its week can still be made up
+    if (xtOpen(dateK)) h += '<button type="button" class="log-b add" data-act="xt-add" data-k="' + dateK + '"' + dis + '>' + ICON_PLUS + '<span>' + esc(t.xtBtn) + '</span></button>';
     return '<section class="day-log" aria-label="' + esc(isToday ? t.logH : t.logHDay) + '"><span class="log-t">' + esc(isToday ? t.logH : t.logHDay) + '</span><div class="log-btns">' + h + '</div>' +
-      '<p class="note log-hint">' + esc(mc.off || mc.part ? t.logMeals(mc.off, mc.part) : t.logMealHint) + '</p></section>';
+      '<p class="note log-hint">' + esc(mc.off || mc.part ? t.logMeals(mc.off, mc.part) : t.logMealHint) + '</p>' + xtDayHtml(dateK) + '</section>';
   }
+  // can extra food be added on that day: today or before, and no further back than last week (older can't be made up)
+  function xtOpen(dateK) { return dateK <= ymd(clock().day) && dateK >= addK(weekKeys().cur, -7) && xtCounts(dateK); }
+  // a day's extra food under "How today went": each one with its calories and a way to take it off again, then what the
+  // plan does about its week's
+  function xtDayHtml(dateK) {
+    var t = T_(), list = xtList(dateK), dis = decided ? '' : ' disabled';
+    if (!list.length) return '';
+    return '<ul class="xt-list">' + list.map(function (x) {
+      var nm = x.n || t.xtNoName;
+      return '<li><span class="xt-n">' + esc(nm) + '</span><span class="xt-k">' + esc(t.xtKcal(x.k)) + '</span>' +
+        '<button type="button" class="btn quiet sm" data-act="xt-del" data-k="' + dateK + '" data-id="' + x.id + '" aria-label="' + esc(t.xtDelAria(nm, x.k)) + '"' + dis + '>' + esc(t.xtDel) + '</button></li>';
+    }).join('') + '</ul>' + xtSumHtml(ymd(sundayOf(parseYmd(dateK))), xtDay(dateK));
+  }
+  // What the plan does about week k's extra food (this week's or last week's): made up in that week's meals still ahead,
+  // in the week after it, or (what neither can take without cutting into what the body needs) not at all.
+  // dayKcal: the calories listed just above it (the week's total is said when it is more than those)
+  // pv: said before it is added, under the meals that would change for it
+  function xtSumText(k, dayKcal, pv) {
+    var t = T_(), cur = weekKeys().cur, last = k === addK(cur, -7);
+    if (k !== cur && !last) return '';
+    // X: what the meals are to make up for; H: what they were left as they are for (chosen when it was added)
+    var X = xtWeek(k).reduce(function (a, x) { return a + x.kcal; }, 0), H = xtHeldK(k), msg = '';
+    if (!X && !H) return '';
+    function ab(n) { return Math.max(10, Math.round(n / 10) * 10); }
+    if (X) {
+      // left: what that week passes on (or, when it passes nothing on, what its own meals could not take out); 70 kcal
+      // or less either way is within what the plan lets be
+      var W = mkWeek(k), nx = addK(k, 7), cv = mkCarries(k) ? mkCarryV(nx) : null, left = cv ? cv[0] : (W.xleft > 70 ? W.xleft : 0), stays = false, reps = W.alts.length > 0;
+      if (!(left > 0)) msg = X <= 70 && (last || !Object.keys(W.byMeal).length) ? t.xtSmall : pv && !last ? t.xtOkPv : t.xtOk(last);
+      else if (!cv) { msg = t.xtStay(ab(left)); stays = true; }
+      else {
+        // R: what the week after it can't take out either
+        var N = mkWeek(nx), R = Math.min(left, N.xleft || 0), none = X - left < 35;
+        stays = R > 70; reps = reps || N.alts.length > 0;
+        msg = R > left - 35 ? t.xtNone(ab(left), last) : stays ? t.xtPart(ab(left), ab(R), last, none) : t.xtNext(ab(left), last, none);
+      }
+      // when some of it stays and replacements are in play: they are what took the room (the plan already gives less for them)
+      if (stays && reps) msg += ' ' + t.xtRoom;
+    }
+    return (X + H > dayKcal ? t.xtWeekTot(X + H, last) + ' ' : '') + msg + (H ? (msg ? ' ' : '') + t.xtHeld(H, !!X) : '');
+  }
+  function xtSumHtml(k, dayKcal) { var s = xtSumText(k, dayKcal); return s ? '<p class="note xt-sum">' + esc(s) + '</p>' : ''; }
   function offHtml(dateK, isToday) {
     var t = T_(), dis = decided ? '' : ' disabled';
     if (!offOn(dateK)) return '<div class="off-sw"><button type="button" class="btn quiet sm" data-act="off" data-k="' + dateK + '" data-v="1"' + dis + '>' + esc(isToday ? t.offBtnToday : t.offBtnDay) + '</button></div>';
@@ -4164,6 +4331,7 @@
     var t = T_(), c = clock(), wk = weekNo(c.day), app = $('#app');
     app.setAttribute('lang', prefs.lang); app.setAttribute('dir', prefs.lang === 'ar' ? 'rtl' : 'ltr');
     $('#brandName').textContent = t.brand;
+    var mb = $('#madeBy'); if (mb) mb.textContent = t.madeBy;
     var sub = fmtDate(c.day, true);
     if (notStartedYet()) sub = t.day1 + ': ' + fmtDate(parseYmd(state.start), true);
     else if (wk) sub = t.week(wk) + ' · ' + sub;
@@ -4420,20 +4588,111 @@
     if (sheet) { sheet.ret = '#tl-' + d + '-' + bi + ' [data-act="alt"]'; finish(msg); }
     else { pendingFocus = '#tl-' + d + '-' + bi + ' [data-act="alt"]'; render(); toast(msg); }
   }
+  // (Dec 9) something eaten on top of the plan: its calories, and what it is for whoever cares to say. Then, before
+  // anything is saved, what it would change (sheet.pv)
+  function xtSheetHtml() {
+    var t = T_(), s = sheet, dis = decided ? '' : ' disabled', today = s.k === ymd(clock().day);
+    if (s.pv) return xtPvHtml(s, today, dis);
+    return '<div class="sh-head"><h2 id="shT">' + esc(t.xtTitle) + '</h2>' + closeBtnHtml() + '</div>' +
+      '<p class="note">' + esc(t.xtLede(fmtDate(parseYmd(s.k), true), today)) + '</p>' +
+      '<form class="xt-form" data-form="xt" novalidate>' +
+      '<label class="fld">' + esc(t.xtKcalL) + '<input type="number" id="xtKcal" data-x="kc" data-autofocus inputmode="numeric" enterkeyhint="done" step="1" min="1" max="' + XT_MAX + '" value="' + esc(s.kc || '') + '"' + dis + '></label>' +
+      '<label class="fld xt-what">' + esc(t.xtNameL) + '<input type="text" id="xtName" data-x="n" maxlength="60" autocomplete="off" enterkeyhint="done" value="' + esc(s.n || '') + '"' + dis + '></label>' +
+      '<button type="submit" class="btn primary"' + dis + '>' + esc(t.xtSee) + '</button></form>' +
+      '<p class="note">' + esc(t.xtHow) + '</p>';
+  }
+  // The step before it is added: what it is, the meals that would change for it (this week's, then next week's), what
+  // the plan would say about it, and the choice: with those changes, with the meals left as they are, or not at all.
+  function xtPvHtml(s, today, dis) {
+    var t = T_(), p = s.pv, nm = String(s.n || '').replace(/\s+/g, ' ').trim(), tot = p.rows.reduce(function (a, r) { return a + r.kcal; }, 0), nx = false;
+    var h = '<div class="sh-head"><h2 id="shT" tabindex="-1" data-pvfocus>' + esc(t.xtPvTitle) + '</h2>' + closeBtnHtml() + '</div>' +
+      '<p class="xt-pv-what"><b>' + esc(nm || t.xtNoName) + '</b> · ' + esc(t.xtKcal(p.kc)) + ' · ' + esc(today ? t.today : fmtDate(parseYmd(s.k), true)) + '</p>';
+    if (p.rows.length) h += '<div class="chg mk xt-pv"><div class="sub">' + esc(t.xtPvHead) + (tot ? ' · ' + esc(t.xtDelta(tot)) : '') + '</div><ul>' + p.rows.map(function (r) {
+      var wk = r.next && !nx ? '<li class="pv-wk">' + esc(t.xtPvNext) + '</li>' : '';
+      if (r.next) nx = true;
+      return wk + '<li class="pv-r" data-dk="' + r.kcal + '"' + (r.next ? ' data-next="1"' : '') + '><span class="pv-m"><span>' + esc(r.label) + '</span>' + (r.kcal ? '<span class="pv-k">' + esc(t.xtDelta(r.kcal)) + '</span>' : '') + '</span>' +
+        r.add.map(function (l) { return '<span class="pv-l">' + esc(l) + '</span>'; }).join('') + r.cut.map(function (l) { return '<span class="pv-l">' + esc(t.xtPvCut(l)) + '</span>'; }).join('') + '</li>';
+    }).join('') + '</ul></div>';
+    else h += '<p class="xt-pv-none">' + esc(t.xtPvNone) + '</p>';
+    if (p.sum) h += '<p class="note xt-pv-sum">' + esc(p.sum) + '</p>';
+    return h + '<div class="xt-pv-btns">' +
+      '<button type="button" class="btn primary" data-act="xt-go"' + dis + '>' + esc(p.rows.length ? t.xtGo : t.xtSave) + '</button>' +
+      (p.rows.length ? '<button type="button" class="btn" data-act="xt-go" data-hold="1"' + dis + '>' + esc(t.xtHoldBtn) + '</button>' : '') +
+      '<button type="button" class="btn" data-act="xt-no">' + esc(today ? t.xtNo : t.xtNoPast) + '</button>' +
+      '<button type="button" class="btn quiet sm" data-act="xt-back">' + esc(t.xtBack) + '</button></div>';
+  }
+  // What adding it would change, worked out on a copy of the saved progress with the same steps as xtAdd (nothing is
+  // saved). rows: the meal cards from now to the end of next week whose changes would differ: the lines that would be
+  // new on each, the lines it would lose, and its calories against now. sum: what the plan would then say about it.
+  function xtPreview(dateK, kcal) {
+    var cur = state || blankState(), x = clone(cur), t = T_(), lang = prefs.lang, c = clock(), wk = weekKeys().cur, rows = [];
+    if (!x.xtra) x.xtra = {};
+    (x.xtra[dateK] || (x.xtra[dateK] = {})).xpreview = { n: '', k: Math.round(kcal) };
+    withState(x, function () { xtAnchor(cur, dateK); });
+    // a card's lines as they read under its day's name: without "today"
+    function lines(b) { return b.mk ? b.mk.items.map(function (s) { return stripTags(s).replace(t.xtPvDay, ''); }) : []; }
+    function head(s) { var i = s.indexOf(':'); return i > 0 ? s.slice(0, i) : ''; }
+    for (var i = 0; i < 14; i++) (function (date) {
+      var d = date.getDay(), k = ymd(sundayOf(date));
+      META.days[d].blocks.forEach(function (mb, bi) {
+        if (mb.cat !== 'meal') return;
+        var ob = withState(cur, function () { return blockAt(lang, k, d, bi); }), nb = withState(x, function () { return blockAt(lang, k, d, bi); });
+        var a = lines(ob), b = lines(nb), dk = (nb.mk ? nb.mk.kcal : 0) - (ob.mk ? ob.mk.kcal : 0);
+        var add = b.filter(function (s) { return a.indexOf(s) < 0; });
+        // a line whose amount only moves ("75 g instead of 100 g", now 50 g) shows once, as the new line
+        var cut = a.filter(function (s) { return b.indexOf(s) < 0 && !(head(s) && add.some(function (y) { return head(y) === head(s); })); });
+        if (!add.length && !cut.length && !dk) return;
+        rows.push({ next: k !== wk, label: fmtDate(date, true) + ' · ' + (nb.label || shortTitle(stripTags(nb.title))), add: add, cut: cut, kcal: dk });
+      });
+    })(addDays(c.day, i));
+    return { kc: Math.round(kcal), rows: rows, sum: withState(x, function () { return xtSumText(ymd(sundayOf(parseYmd(dateK))), Math.round(kcal), true); }) };
+  }
+  // After extra food is added or taken off: where meals of its week change for it, the ones already eaten keep what
+  // they had and the week passes on what it can't take (anchorMk). Where no meal can give less for it, nothing moves
+  // and the day's list says that it stays on top.
+  function xtAnchor(bf, dateK) { anchorMk(bf, null, ymd(sundayOf(parseYmd(dateK)))); }
+  // hold: the meals stay as they are for it (the choice on the step before): it only shows, on the day and on Progress
+  function xtAdd(dateK, name, kcal, hold) {
+    if (!YMD.test(dateK || '') || !xtOpen(dateK) || !(kcal >= 1 && kcal <= XT_MAX)) return;
+    if (!state) state = blankState();
+    if (!state.xtra) state.xtra = {};
+    var bf = clone(state), day = state.xtra[dateK] || (state.xtra[dateK] = {}), id = 'x' + Date.now().toString(36), t = T_();
+    while (day[id] !== undefined) id += '0';
+    day[id] = { n: String(name || '').replace(/\s+/g, ' ').trim().slice(0, 60), k: Math.round(kcal) };
+    if (hold) day[id].h = 1;
+    xtAnchor(bf, dateK);
+    buyCache = null;
+    commit();
+    var r = afterChange(bf, null);
+    finish(t.xtDone(Math.round(kcal), dateK === ymd(clock().day)) + (r.list ? ' ' + t.alsoUpdated(r.list) : ''));
+  }
+  function xtRemove(dateK, id) {
+    var o = state && state.xtra && state.xtra[dateK], was = o && o[id], t = T_();
+    if (!was) return;
+    var bf = clone(state);
+    o[id] = 0;   // kept, so a merge with an older copy can't bring it back
+    xtAnchor(bf, dateK);
+    buyCache = null;
+    commit();
+    var r = afterChange(bf, null);
+    pendingFocus = '[data-act="xt-add"][data-k="' + dateK + '"]';
+    render();
+    toast(t.xtGone(was.k) + (r.list ? ' ' + t.alsoUpdated(r.list) : ''));
+  }
   function renderSheet(first) {
     var host = $('#sheet');
     if (first) { clearTimeout(toastTimer); $('#toast').textContent = ''; }
     if (!sheet) { host.innerHTML = ''; host.hidden = true; document.documentElement.classList.remove('sheet-open'); return; }
     var old = host.querySelector('.sheet'), top = old ? old.scrollTop : 0;
     var keep = !first && document.activeElement && host.contains(document.activeElement) ? retSel(document.activeElement) : null;
-    host.innerHTML = '<div class="sheet-bg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">' + (sheet.type === 'swap' ? swapSheetHtml() : sheet.type === 'ex' ? exSheetHtml() : sheet.type === 'alt' ? altSheetHtml() : sheet.type === 'nb' ? nbSheetHtml() : repSheetHtml()) + '</div></div>';
+    host.innerHTML = '<div class="sheet-bg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">' + (sheet.type === 'swap' ? swapSheetHtml() : sheet.type === 'ex' ? exSheetHtml() : sheet.type === 'alt' ? altSheetHtml() : sheet.type === 'nb' ? nbSheetHtml() : sheet.type === 'xt' ? xtSheetHtml() : repSheetHtml()) + '</div></div>';
     host.hidden = false;
     document.documentElement.classList.add('sheet-open');
     var sc = host.querySelector('.sheet');
     if (!first) sc.scrollTop = top;
     var f = null;
     try { f = keep ? host.querySelector(keep) : null; } catch (e) { f = null; }
-    if (!f && first) f = host.querySelector('.opt[aria-checked="true"]') || host.querySelector('.opt') || host.querySelector('.sh-x');
+    if (!f && first) f = host.querySelector('[data-autofocus]:not([disabled])') || host.querySelector('.opt[aria-checked="true"]') || host.querySelector('.opt') || host.querySelector('.sh-x');
     if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }
   }
   function revealScopes() {
@@ -4828,6 +5087,24 @@
       render();
       toast(on ? t.skipDone(nm, Object.keys(updatedSet).filter(function (u) { return u !== sk + '|' + sd + '|' + sbi; }).length) : t.skipUndone(nm));
     }
+    // (Dec 9) food eaten on top of the plan: the sheet that asks for its calories, and taking one off again
+    else if (a === 'xt-add') {
+      var xa = b.getAttribute('data-k');
+      if (!YMD.test(xa || '') || !xtOpen(xa)) return;
+      sheet = { type: 'xt', k: xa, kc: '', n: '', pv: null, ret: retSel(b) }; renderSheet(true);
+    }
+    // the choice on the step that shows what it would change: with the meals adjusted for it, with the meals left as
+    // they are (data-hold), not at all, or back to the number
+    else if (a === 'xt-go') {
+      if (!sheet || sheet.type !== 'xt' || !sheet.pv) return;
+      xtAdd(sheet.k, sheet.n, sheet.pv.kc, b.getAttribute('data-hold') === '1');
+    }
+    else if (a === 'xt-no') { if (sheet && sheet.type === 'xt') { closeSheet(); toast(t.xtNoDone); } }
+    else if (a === 'xt-back') { if (sheet && sheet.type === 'xt') { sheet.pv = null; renderSheet(true); } }
+    else if (a === 'xt-del') {
+      var xdk = b.getAttribute('data-k'), xid = b.getAttribute('data-id');
+      confirmTap('xt-del-' + xid, b, t.confirm, function () { xtRemove(xdk, xid); });
+    }
     else if (a === 'mk-hold') {
       if (!state) return;
       var bfH = clone(state), hk = b.getAttribute('data-k'), hon = b.getAttribute('data-on') === '1';
@@ -4889,8 +5166,29 @@
     else if (el.id === 'swWater') { prefs.water = el.checked; savePrefs(); render(); }
     else if (el.id === 'cbSimple') { prefs.simple = el.checked; savePrefs(); $('#view').classList.toggle('simple', prefs.simple); }
   });
+  // what is being typed in the extra-food sheet is kept, so the sheet can be drawn again without losing it
+  document.addEventListener('input', function (e) {
+    var el = e.target, key = el && el.getAttribute ? el.getAttribute('data-x') : null;
+    if (sheet && sheet.type === 'xt' && (key === 'kc' || key === 'n')) sheet[key] = el.value;
+  });
   document.addEventListener('submit', function (e) {
     var f = e.target;
+    if (f && f.matches && f.matches('form[data-form="xt"]')) {
+      e.preventDefault();
+      if (!sheet || sheet.type !== 'xt') return;
+      var xkEl = f.querySelector('[data-x="kc"]'), xnEl = f.querySelector('[data-x="n"]');
+      var xkc = Math.round(parseFloat(String(xkEl.value).replace(',', '.')));
+      if (!(xkc >= 1 && xkc <= XT_MAX)) { toast(T_().xtBad(XT_MAX)); xkEl.focus(); return; }
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      // nothing is saved yet: first what it would change, and the choice
+      sheet.kc = String(xkc); sheet.n = xnEl ? xnEl.value : '';
+      sheet.pv = xtPreview(sheet.k, xkc);
+      renderSheet();
+      var xsc = $('#sheet .sheet'), xpf = $('#sheet [data-pvfocus]');
+      if (xsc) xsc.scrollTop = 0;
+      if (xpf) { try { xpf.focus({ preventScroll: true }); } catch (err) { xpf.focus(); } }
+      return;
+    }
     if (!f || !f.matches || !f.matches('form[data-form="wt"]')) return;
     e.preventDefault();
     var t = T_(), kgEl = f.querySelector('input[type="number"]'), dEl = f.querySelector('input[type="date"]');

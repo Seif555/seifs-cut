@@ -1,39 +1,39 @@
 /* Layout: a one-column kitchen companion. Sticky header with the view tabs, a 7-day strip, then each day as a timeline of tap-to-open cards. */
 :root {
-  --bg: #F1F4EE;
+  --bg: #F3F6F8;
   --surface: #FFFFFF;
-  --surface-2: #E6EBE2;
-  --ink: #17201A;
-  --muted: #59665C;
-  --line: #D6DDD2;
-  --accent: #2B6843;
+  --surface-2: #E4EAEF;
+  --ink: #0A0C0F;
+  --muted: #56616B;
+  --line: #D5DCE2;
+  --accent: #006F8F;
   --accent-ink: #FFFFFF;
-  --accent-soft: #DDEBDF;
+  --accent-soft: #D9F1F8;
   --now: #E0A228;
   --now-ink: #241A02;
   --now-soft: #FBF0D0;
-  --meal: #2B6843;
-  --prep: #6B5A90;
-  --exercise: #2D6197;
+  --meal: #006F8F;
+  --prep: #5F6F80;
+  --exercise: #2B55C8;
   --wake: #A3621A;
-  --warn: #B4471E;
-  --shadow: 0 1px 2px rgba(20, 30, 22, .07), 0 4px 14px rgba(20, 30, 22, .05);
+  --warn: #C81F35;
+  --shadow: 0 1px 2px rgba(10, 12, 15, .07), 0 4px 14px rgba(10, 12, 15, .05);
   --font-display: "Alexandria", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
   --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
   --r: 14px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0E1310; --surface: #161D18; --surface-2: #212A23; --ink: #E4EBE3; --muted: #98A69B; --line: #29342C;
-    --accent: #72C291; --accent-ink: #0B120D; --accent-soft: #1C3124; --now: #EEBC4C; --now-ink: #1C1402; --now-soft: #2B2513;
-    --meal: #72C291; --prep: #B5A5DE; --exercise: #86B3E6; --wake: #E3A458; --warn: #F08A5D;
+    --bg: #0A0C0F; --surface: #14181D; --surface-2: #1F252C; --ink: #EEF3F6; --muted: #9AA8B4; --line: #2A313A;
+    --accent: #1CCBF0; --accent-ink: #0A0C0F; --accent-soft: #0E2A35; --now: #EEBC4C; --now-ink: #1C1402; --now-soft: #2B2513;
+    --meal: #1CCBF0; --prep: #9AA8B4; --exercise: #5A84F6; --wake: #E3A458; --warn: #F5566A;
     --shadow: 0 1px 2px rgba(0, 0, 0, .35); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0E1310; --surface: #161D18; --surface-2: #212A23; --ink: #E4EBE3; --muted: #98A69B; --line: #29342C;
-  --accent: #72C291; --accent-ink: #0B120D; --accent-soft: #1C3124; --now: #EEBC4C; --now-ink: #1C1402; --now-soft: #2B2513;
-  --meal: #72C291; --prep: #B5A5DE; --exercise: #86B3E6; --wake: #E3A458; --warn: #F08A5D;
+  --bg: #0A0C0F; --surface: #14181D; --surface-2: #1F252C; --ink: #EEF3F6; --muted: #9AA8B4; --line: #2A313A;
+  --accent: #1CCBF0; --accent-ink: #0A0C0F; --accent-soft: #0E2A35; --now: #EEBC4C; --now-ink: #1C1402; --now-soft: #2B2513;
+  --meal: #1CCBF0; --prep: #9AA8B4; --exercise: #5A84F6; --wake: #E3A458; --warn: #F5566A;
   --shadow: 0 1px 2px rgba(0, 0, 0, .35); color-scheme: dark;
 }
 body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
@@ -66,6 +66,10 @@ bdi.ar { unicode-bidi: isolate; }
 .tab { flex: 0 0 auto; border: 0; background: transparent; padding: 7px 13px; border-radius: 999px; font-weight: 600; font-size: 14px; color: var(--muted); }
 .tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
 .tab .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--now); margin-inline-start: 6px; vertical-align: middle; }
+
+/* The maker's line under every view: "Built by" and the AutomatiX logo (outlines, so it needs no font) */
+.made { display: flex; align-items: baseline; justify-content: center; gap: 8px; padding-block: 6px 26px; font-size: 12.5px; color: var(--muted); }
+.made-logo { height: 16px; width: auto; flex: none; fill: var(--ink); }
 
 /* Page */
 main.wrap { padding-block: 16px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
@@ -296,9 +300,9 @@ html.sheet-open { overflow: hidden; }
 .set-h { font-family: var(--font-display); font-size: 17px; font-weight: 600; margin: 8px 0 0; }
 
 /* Progress: weight and exercise record */
-:root { --chart-1: #2A7D4F; --sleep: #46508C; --water: #1C6B91; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --chart-1: #45A876; --sleep: #A5ADE3; --water: #7EC4E8; } }
-:root[data-theme="dark"] { --chart-1: #45A876; --sleep: #A5ADE3; --water: #7EC4E8; }
+:root { --chart-1: #007B9E; --sleep: #46508C; --water: #1C6B91; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --chart-1: #1CCBF0; --sleep: #A5ADE3; --water: #7EC4E8; } }
+:root[data-theme="dark"] { --chart-1: #1CCBF0; --sleep: #A5ADE3; --water: #7EC4E8; }
 .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .chart-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; }
 .sec-t { font-family: var(--font-display); font-size: 17px; font-weight: 600; margin: 0; }
@@ -656,7 +660,38 @@ li.is-done .bnote, li.is-done .bwhen { display: none; }
 .wk-slips { margin: 10px 0 0; }
 .wk-none { margin: 8px 0 0; font-size: 12.5px; }
 .wk-slips { list-style: none; padding: 0; display: grid; gap: 10px; }
+/* Dec 9: food eaten on top of the plan. The button under "How today went", the day's list, the sheet that asks for the
+   calories, and the bar on the chart (down from the top of the day, longer the more it was) */
+.log-b.add { border-style: solid; color: var(--ink); }
+.log-b.add svg { color: var(--accent); }
+.xt-list { list-style: none; padding: 0; margin: 4px 0 0; display: grid; gap: 6px; }
+.xt-list li { display: flex; align-items: center; gap: 10px; padding: 7px 8px 7px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; }
+[dir="rtl"] .xt-list li { padding: 7px 12px 7px 8px; }
+.xt-list .xt-n { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.xt-list .xt-k { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.xt-list .btn { flex: none; padding: 5px 10px; font-size: 12.5px; }
+.note.xt-sum { margin: 2px 0 0; font-size: 12.5px; max-width: 64ch; }
+.xt-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.xt-form .xt-what { flex: 1 1 180px; }
+.xt-form .xt-what input { width: 100%; }
+/* the step before it is added: what it is, the meals that would change (each with its calories against now), the choices */
+.sheet h2[tabindex="-1"]:focus { outline: none; }
+.xt-pv-what, .xt-pv-none { margin: 0; font-size: 15px; }
+.xt-pv-none { font-weight: 600; }
+.chg.xt-pv ul { list-style: none; padding: 0; gap: 9px; }
+.xt-pv .pv-r { display: grid; gap: 1px; }
+.xt-pv .pv-m { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 600; color: var(--ink); }
+.xt-pv .pv-k { flex: none; font-variant-numeric: tabular-nums; }
+.xt-pv .pv-l { color: var(--muted); }
+.xt-pv .pv-wk { margin-top: 4px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+[dir="rtl"] .xt-pv .pv-wk { letter-spacing: 0; text-transform: none; font-size: 12.5px; }
+.note.xt-pv-sum { max-width: 64ch; }
+.xt-pv-btns { display: grid; gap: 8px; }
+.xt-pv-btns .btn { width: 100%; text-align: center; }
+.xt-pv-btns .btn.quiet { width: auto; justify-self: center; border-color: transparent; color: var(--muted); }
+.chart .xt { fill: var(--ink); opacity: .8; }
+.chart-lg .sw-xt { width: 4px; border-radius: 2px; background: var(--ink); opacity: .8; }
 
 /* The viewer picked dark or light (sun/moon button, Settings): this wins over the device and the app. Generated by build_page2.py. */
-html:root[data-user-theme="light"] { --bg: #F1F4EE; --surface: #FFFFFF; --surface-2: #E6EBE2; --ink: #17201A; --muted: #59665C; --line: #D6DDD2; --accent: #2B6843; --accent-ink: #FFFFFF; --accent-soft: #DDEBDF; --now: #E0A228; --now-ink: #241A02; --now-soft: #FBF0D0; --meal: #2B6843; --prep: #6B5A90; --exercise: #2D6197; --wake: #A3621A; --warn: #B4471E; --shadow: 0 1px 2px rgba(20, 30, 22, .07), 0 4px 14px rgba(20, 30, 22, .05); --font-display: "Alexandria", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; --r: 14px; --chart-1: #2A7D4F; --sleep: #46508C; --water: #1C6B91; color-scheme: light; }
-html:root[data-user-theme="dark"] { --bg: #0E1310; --surface: #161D18; --surface-2: #212A23; --ink: #E4EBE3; --muted: #98A69B; --line: #29342C; --accent: #72C291; --accent-ink: #0B120D; --accent-soft: #1C3124; --now: #EEBC4C; --now-ink: #1C1402; --now-soft: #2B2513; --meal: #72C291; --prep: #B5A5DE; --exercise: #86B3E6; --wake: #E3A458; --warn: #F08A5D; --shadow: 0 1px 2px rgba(0, 0, 0, .35);  --chart-1: #45A876; --sleep: #A5ADE3; --water: #7EC4E8; color-scheme: dark; }
+html:root[data-user-theme="light"] { --bg: #F3F6F8; --surface: #FFFFFF; --surface-2: #E4EAEF; --ink: #0A0C0F; --muted: #56616B; --line: #D5DCE2; --accent: #006F8F; --accent-ink: #FFFFFF; --accent-soft: #D9F1F8; --now: #E0A228; --now-ink: #241A02; --now-soft: #FBF0D0; --meal: #006F8F; --prep: #5F6F80; --exercise: #2B55C8; --wake: #A3621A; --warn: #C81F35; --shadow: 0 1px 2px rgba(10, 12, 15, .07), 0 4px 14px rgba(10, 12, 15, .05); --font-display: "Alexandria", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; --r: 14px; --chart-1: #007B9E; --sleep: #46508C; --water: #1C6B91; color-scheme: light; }
+html:root[data-user-theme="dark"] { --bg: #0A0C0F; --surface: #14181D; --surface-2: #1F252C; --ink: #EEF3F6; --muted: #9AA8B4; --line: #2A313A; --accent: #1CCBF0; --accent-ink: #0A0C0F; --accent-soft: #0E2A35; --now: #EEBC4C; --now-ink: #1C1402; --now-soft: #2B2513; --meal: #1CCBF0; --prep: #9AA8B4; --exercise: #5A84F6; --wake: #E3A458; --warn: #F5566A; --shadow: 0 1px 2px rgba(0, 0, 0, .35);  --chart-1: #1CCBF0; --sleep: #A5ADE3; --water: #7EC4E8; color-scheme: dark; }

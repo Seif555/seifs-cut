@@ -1147,7 +1147,10 @@ var ENG = (function () {
   }
   // Pick whole steps of the levers: LP relaxation (simplex with Bland's rule), then rounding and a local search.
   // e: kcal over the plan now; tol: kcal allowed either way; kpen: cost per kcal beyond tol.
-  function solveMk(levers, need, pen, e, tol, kpen) {
+  // seed (Dec 9): the steps the same levers had before something came on top (extra food). The search also starts from
+  // them, and what it finds that way is kept unless starting afresh is clearly better: the cards then change only where
+  // a change pays, not because the search happened to end somewhere else.
+  function solveMk(levers, need, pen, e, tol, kpen, seed) {
     var J = levers.length;
     if (!J) return [];
     var NI = []; for (var i0 = 1; i0 < need.length; i0++) NI.push(i0);
@@ -1218,36 +1221,47 @@ var ENG = (function () {
       var dev = Math.abs(e + tot[0]); if (dev > tol) fsum += kpen * (dev - tol);
       return fsum;
     }
-    var xi = x.map(function (v, j) { return Math.max(0, Math.min(levers[j].cap, Math.round(v))); }), now = objective(xi);
-    // local search: one step up or down, or one step moved from one lever to another
-    for (var k = 0; k < 200; k++) {
-      var best2 = now, mv = null;
-      for (var j = 0; j < J; j++) for (var dd = -1; dd <= 1; dd += 2) {
-        var nv = xi[j] + dd;
-        if (nv < 0 || nv > levers[j].cap) continue;
-        xi[j] = nv; var fv = objective(xi); xi[j] -= dd;
-        if (fv < best2 - 1e-9) { best2 = fv; mv = [j, dd]; }
-      }
-      if (!mv) {
-        for (var p = 0; p < J && !mv; p++) {
-          if (!xi[p]) continue;
-          for (var q2 = 0; q2 < J; q2++) {
-            if (q2 === p || xi[q2] >= levers[q2].cap) continue;
-            xi[p]--; xi[q2]++; var fv2 = objective(xi); xi[p]++; xi[q2]--;
-            if (fv2 < best2 - 1e-9) { best2 = fv2; mv = [p, -1, q2]; }
+    function whole(v, j) { return Math.max(0, Math.min(levers[j].cap, Math.round(v))); }
+    // local search: one step up or down, or one step moved from one lever to another (changes xi; returns what it costs)
+    function search(xi) {
+      var now = objective(xi);
+      for (var k = 0; k < 200; k++) {
+        var best2 = now, mv = null;
+        for (var j = 0; j < J; j++) for (var dd = -1; dd <= 1; dd += 2) {
+          var nv = xi[j] + dd;
+          if (nv < 0 || nv > levers[j].cap) continue;
+          xi[j] = nv; var fv = objective(xi); xi[j] -= dd;
+          if (fv < best2 - 1e-9) { best2 = fv; mv = [j, dd]; }
+        }
+        if (!mv) {
+          for (var p = 0; p < J && !mv; p++) {
+            if (!xi[p]) continue;
+            for (var q2 = 0; q2 < J; q2++) {
+              if (q2 === p || xi[q2] >= levers[q2].cap) continue;
+              xi[p]--; xi[q2]++; var fv2 = objective(xi); xi[p]++; xi[q2]--;
+              if (fv2 < best2 - 1e-9) { best2 = fv2; mv = [p, -1, q2]; }
+            }
           }
         }
+        if (!mv) break;
+        xi[mv[0]] += mv[1]; if (mv.length > 2) xi[mv[2]] += 1; now = best2;
       }
-      if (!mv) break;
-      xi[mv[0]] += mv[1]; if (mv.length > 2) xi[mv[2]] += 1; now = best2;
+      return now;
+    }
+    var xi = x.map(whole), fa = search(xi);
+    if (seed && seed.length === J) {
+      var xs = seed.map(whole), fb = search(xs);
+      if (fb <= fa + 3) return xs;
     }
     return xi;
   }
   // meals: [{id, d, base (nutrients of the plan's card), cur (with the replacements), levers}], days: how many days the meals
   // cover. carry: what an earlier week could not make up ({need: [...], kcal}).
+  // extra (Dec 9): calories eaten on top of the plan that week (food that is on no card); the meals still ahead give less
+  // for them, as far as the protein, vitamins and minerals allow.
   // Returns {byMeal: {id: {q, r, t, f, b, y, a, kcal}}, addV: {id: nutrients the changes add}, short: [columns still short],
   // kcal: calories over the plan after the changes, resid: what is left for the next week}.
-  function balanceWeek(meals, days, carry) {
+  function balanceWeek(meals, days, carry, extra) {
     var base = nzero(), cur = nzero(), levers = [], owner = [];
     meals.forEach(function (m) {
       for (var i = 0; i < base.length; i++) { base[i] += m.base[i]; cur[i] += m.cur[i]; }
@@ -1256,9 +1270,12 @@ var ENG = (function () {
         levers.push({ t: l.t, s: l.s, cap: l.cap, cost: l.cost + 0.002 * (6 - m.d), vec: l.vec, g: m.id }); owner.push(m.id);
       });
     });
-    var nd = needOf(base, cur, days), e = cur[0] - base[0] + (carry && carry.kcal || 0);
+    var xk = Math.max(0, +extra || 0), nd = needOf(base, cur, days), e = cur[0] - base[0] + (carry && carry.kcal || 0) + xk;
     if (carry && carry.need) for (var c = 1; c < nd.need.length; c++) if (carry.need[c] > 0) nd.need[c] += carry.need[c];
-    var x = solveMk(levers, nd.need, nd.pen, e, KTOL, 1), byMeal = {}, addV = {}, got = nzero();
+    // (Dec 9) What came on top: this week's extra food, and the calories of an earlier week's that it passed on. The week
+    // is solved without it first, and with it from there, so only what pays for it changes.
+    var xin = xk + Math.max(0, carry && carry.xk || 0), x0 = xin > 0 ? solveMk(levers, nd.need, nd.pen, e - xin, KTOL, 1) : null;
+    var x = solveMk(levers, nd.need, nd.pen, e, KTOL, 1, x0), byMeal = {}, addV = {}, got = nzero();
     levers.forEach(function (l, j) {
       if (!x[j]) return;
       var o = byMeal[owner[j]] || (byMeal[owner[j]] = { q: 0, Q: 0, r: 0, t: 0, f: 0, b: 0, o: 0, y: 0, a: 0, e: 0, k: 0, kcal: 0 });
@@ -1277,9 +1294,18 @@ var ENG = (function () {
       if (left > 0.01 * nd.floor[i]) { short.push(cols[i]); rest[i] = left; }
     }
     var kc = e + got[0], P = cols.indexOf('prot');
+    // (Dec 9) How much of what came on top the changes could not take out: the difference to the week without it
+    var xleft = 0;
+    if (x0) {
+      var g0 = 0;
+      levers.forEach(function (l, j) { g0 += l.vec[0] * x0[j]; });
+      xleft = Math.max(0, Math.min(xin, kc - (e - xin + g0)));
+    }
     // a few dozen calories over is not worth moving into next week; nor are calories that came with putting protein back
-    rest[0] = Math.abs(kc) > 2 * KTOL && !(kc > 0 && nd.need[P] > 0) ? kc : 0;
-    return { byMeal: byMeal, addV: addV, short: short, kcal: Math.round(kc), resid: { need: rest, kcal: rest[0] }, floor: nd.floor, base: base, cur: cur, got: got };
+    // (Dec 9: of those, only what is left of the food eaten on top of the plan moves on)
+    var mv = kc > 0 && nd.need[P] > 0 ? Math.min(xleft, xk) : kc;
+    rest[0] = Math.abs(mv) > 2 * KTOL ? mv : 0;
+    return { byMeal: byMeal, addV: addV, short: short, kcal: Math.round(kc), resid: { need: rest, kcal: rest[0] }, floor: nd.floor, base: base, cur: cur, got: got, extra: xk, xleft: xleft };
   }
   // the phrases for a card's changes; F fills the ingredient names for the language
   var MKT = {

@@ -101,6 +101,7 @@ slow the page enough for a wait to time out.
 | `t_ex3.js` | Workouts getting harder by the sessions done, bike and strength apart |
 | `t_mk.js`, `t_mk2.js` | The week's make-up: extra food on its own line; the cards it changes |
 | `t_prev.js`, `t_prevex.js` | Yesterday's meal and workout marks on the tab that shows next week's same day |
+| `t_xtra.js` | "Extra food": the sheet, the step that shows what it would change before anything is saved (add it and adjust the meals, add it and leave them, or not at all), what is saved, the meals that give less for it, next week taking the rest, Progress, a day off the plan, a day of last week |
 
 ## Changing the page
 

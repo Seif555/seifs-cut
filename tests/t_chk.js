@@ -37,7 +37,7 @@ async function lunch(page) {
   const opts = await sheet.locator('[data-act="rep-pick"]').evaluateAll(els => els.map(e => e.getAttribute('data-id') + ': ' + e.textContent.replace(/\s+/g, ' ').trim()));
   opts.forEach(x => console.log('  option', x));
   const ids = await sheet.locator('[data-act="rep-pick"]').evaluateAll(els => els.map(e => e.getAttribute('data-id')));
-  assert.deepStrictEqual(ids.filter(x => x !== 'orig'), ['chicken', 'chkbone', 'chkthigh', 'chkleg', 'calamari', 'tilapia']);
+  assert.deepStrictEqual(ids.filter(x => x !== 'orig'), ['chicken', 'chkbone', 'chkthigh', 'chkleg', 'calamari', 'tilapia', 'beef', 'half']);
   const sheetTxt = (await sheet.locator('[data-act="rep-pick"]').evaluateAll(els => els.filter(e => /^(chicken|chk)/.test(e.getAttribute('data-id'))).map(e => e.textContent))).join(' ');
   assert.ok(!/cube|before you freeze|spread them flat|freezer/i.test(sheetTxt), 'no cubes or freezing in the chicken notes');
   assert.ok(/omega-3 capsule/.test(sheetTxt));

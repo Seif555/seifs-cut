@@ -80,12 +80,20 @@ var ENG = (function () {
     return alt && alt.mode === 'kcal' ? rnd(ing, g * factor(ing, alt)) : g;
   }
   function cooked(ing, alt, c) {
+    // Dec 10: part of the piece ("part": half the chicken, lean beef for the other half): the piece is cooked whole and
+    // the plate gets its share of it
+    if (alt && alt.mode === 'part') return r5(c * alt.share);
     if (alt && alt.mode === 'unit') return alt.g;
     if (alt && alt.mode === 'cups') return wholeCups(ing, alt, c);
     if (!alt || alt.mode !== 'kcal') return c;
     var y0 = ING[ing].y || 1, y1 = alt.y || y0;
     return r5(c * factor(ing, alt) * y1 / y0);
   }
+  // Dec 10: what shares the plate with a food only partly eaten (alt.plus: lean beef for the other half, by calories):
+  // grams of it, raw and cooked, for the plan's amount of that food
+  function plusRate(ing, alt) { return alt && alt.plus ? (1 - alt.share) * ING[ing].k / alt.plus.k : 0; }
+  function plusRaw(ing, alt, base) { return r5(base * plusRate(ing, alt)); }
+  function plusCooked(ing, alt, base) { return r5(base * plusRate(ing, alt) * alt.plus.y); }
   // "#150+150", "@150+150": each part scaled on its own (a meal's whole cups), then added up
   function partsOf(ing, alt, rest) { return rest.split('+').reduce(function (a, x) { return a + scaled(ing, alt, +x); }, 0); }
   // how many, for nuts and seeds: "about 12" (almonds), "about 7 halves" (walnuts), "about 1½ tablespoons" (seeds)
@@ -156,7 +164,7 @@ var ENG = (function () {
     // Nov 25: the rest, so every choice in a replacement sheet says it in things you can count or scoop
     var id = alt ? alt.id : '';
     if (ing === 'chk' || (ing === 'shr' && id === 'chicken')) {
-      if (id === 'turkey') return '';   // sold as one piece of any size: weighed
+      if (id === 'turkey' || id === 'beef') return '';   // sold as one piece of any size: weighed
       if (id === 'thigh') return approx(g / 100, lang, ['thigh', 'thighs', 'ورك', 'وركين', 'وراك']);
       // a breast or a leg is cut to the plan's piece: about how much of one
       n = g / (id === 'bone' ? 250 : id === 'leg' ? 255 : 200);
@@ -239,7 +247,9 @@ var ENG = (function () {
     var x = field('tom', p[0], a) + p[1] + field('cuc', p[0], b);
     return p[3] ? x.charAt(0).toUpperCase() + x.slice(1) : x;
   }
-  function fill(s, lang, subs, sw, add) {
+  // title (Dec 10): a card's title or Arabic name, where a replacement can name itself its own way ("C^": "Chicken and
+  // beef" in the title, "Chicken" in the steps)
+  function fill(s, lang, subs, sw, add, title) {
     if (typeof s !== 'string' || s.indexOf('⟦') < 0) return s;
     for (var pass = 0; pass < 5 && s.indexOf('⟦') >= 0; pass++) {
       s = s.replace(SLOT, function (m, ing, f) {
@@ -247,6 +257,14 @@ var ENG = (function () {
         if (ing === 'tc') return pairOf(f, subs);
         if (!ING[ing]) return m;
         var alt = subs ? subs[ing] : null, c = f.charAt(0), rest = f.slice(1), ad = add && add[ing] || 0;
+        // Dec 10: "+180", after a food's cooked weight: the cooked weight of what shares the plate with it (" · beef
+        // about 85 g"); nothing when nothing does
+        if (c === '+') {
+          if (!alt || !alt.plus) return '';
+          var pc = plusCooked(ing, alt, +rest / (ING[ing].y || 1));
+          return lang === 'en' ? ' · ' + alt.plus.c.en + ' about ' + pc + ' g' : ' · ' + alt.plus.c.ar + ' حوالي ' + pc + ' جرام';
+        }
+        if (title && alt && alt.f && alt.f[f + '^'] != null) return alt.f[f + '^'];
         if (c === '#') return String(partsOf(ing, alt, rest) + ad);
         if (c === '%') return String(cooked(ing, alt, +rest));
         if (c === '@') return isGreek(ing, alt) ? cups(partsOf(ing, alt, rest) + ad, lang, alt.mode === 'cups') : tbsp(partsOf(ing, alt, rest) + ad, lang, !!(alt && alt.mode === 'kcal'));
@@ -262,7 +280,7 @@ var ENG = (function () {
   }
   function fillBlock(b, lang, subs, sw, add) {
     var o = clone(b);
-    ['when', 'label', 'title', 'arName', 'kcal', 'kcalNote', 'note', 'gap'].forEach(function (k) { if (o[k]) o[k] = fill(o[k], lang, subs, sw, add); });
+    ['when', 'label', 'title', 'arName', 'kcal', 'kcalNote', 'note', 'gap'].forEach(function (k) { if (o[k]) o[k] = fill(o[k], lang, subs, sw, add, k === 'title' || k === 'arName'); });
     o.body.forEach(function (e) {
       if (e.t === 'p') e.html = fill(e.html, lang, subs, sw, add);
       else if (e.t === 'ol' || e.t === 'ul') e.items = e.items.map(function (x) { return fill(x, lang, subs, sw, add); });
@@ -301,6 +319,18 @@ var ENG = (function () {
           else if (alt.mode === 'cups' || alt.mode === 'piece') delta += (alt.k * scaled(t, alt, amt) - ING[t].k * amt) / 100;
         });
         keep.push(r); tags.push(e.tags[ri]); amts.push(e.amts ? e.amts[ri] : null); chg.push(changed); kinds.push(e.kinds ? e.kinds[ri] : null);
+        // Dec 10: a food only partly eaten (half the chicken, lean beef for the other half): its line says so in place of
+        // "instead of …" (a last cell after the usual ones), and what shares the plate gets a line of its own under it
+        if (!orRow) tl.forEach(function (t) {
+          var a = subs[t], amt = e.amts ? e.amts[ri] : null;
+          if (amt && typeof amt === 'object') amt = amt[t];
+          if (!a || !a.plus || !amt) return;
+          var en = lang === 'en', g = plusRaw(t, a, amt), n = Math.max(1, Math.round(g / 25));
+          var how = en ? 'about ' + n + ' small piece' + (n > 1 ? 's' : '') : 'حوالي ' + (n === 1 ? 'حتة صغيرة' : n === 2 ? 'حتتين صغيرين' : n + ' حتت صغيرة');
+          if (a.was) r.push(a.was[lang]);
+          keep.push(en ? [a.plus.n.en, '<bdi lang="ar" dir="rtl">' + a.plus.n.ar + '</bdi>', how, g + ' g', a.plus.was.en] : [a.plus.n.ar, how, g + ' جرام', a.plus.was.ar]);
+          tags.push(null); amts.push(null); chg.push([]); kinds.push(null);
+        });
       });
       e.rows = keep; e.tags = tags; e.amts = amts; e.chg = chg;
       if (e.kinds) e.kinds = kinds;
@@ -1561,7 +1591,8 @@ var ENG = (function () {
     swapArr: swapArr, swCtx: swCtx, slotOf: slotOf, altSlot: altSlot, recipeInfo: recipeInfo, daysOf: daysOf, HOME: HOME,
     POSS: POSS, DAY_EN: DAY_EN, DAY_AR: DAY_AR, cups: cups, isGreek: isGreek, ING: function () { return ING; }, needsOf: needsOf, BUY: BUY,
     nutOf: nutOf, leversOf: leversOf, balanceWeek: balanceWeek, solveMk: solveMk, nzero: nzero, mkLever: mkLever, mkExtras: mkExtras,
-    altDef: altDef, altList: altList, altSubs: altSubs, freshen: freshen, measure: measure, countOf: countOf, glass: glass, tbsp: tbsp, partsOfKind: partsOfKind
+    altDef: altDef, altList: altList, altSubs: altSubs, freshen: freshen, measure: measure, countOf: countOf, glass: glass, tbsp: tbsp, partsOfKind: partsOfKind,
+    plusRaw: plusRaw
   };
 })();
 if (typeof module !== 'undefined') module.exports = ENG;

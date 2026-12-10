@@ -247,6 +247,8 @@
       kcalDelta: function (n) { return (n > 0 ? '+' : '−') + Math.abs(n) + ' kcal'; },
       amtHere: function (a, b) { return a + ' g becomes ' + b + ' g in this meal'; },
       useHere: function (a) { return 'This meal: ' + a; }, weekNeed: function (a) { return "The week's list: " + a; }, restNeed: function (a) { return 'The rest of this week: ' + a; },
+      partHere: function (a) { return a + ', half of it yours'; }, plusHere: function (g) { return ' · lean beef ' + g + ' g'; },
+      scopeOne: 'Red meat is picked one meal at a time: a couple of red-meat meals a week is plenty.',
       kcalHere: function (n) { return (n > 0 ? '+' : '−') + Math.abs(n) + ' kcal in this meal'; },
       repHint: "Couldn't find something? Tap the arrows next to it and pick what you got instead. The amounts in the plan adjust to it.",
       repDone: function (what, scope, n) { return what + ' · ' + scope + '.' + (n ? ' Updated in ' + n + (n === 1 ? ' place.' : ' places.') : ''); },
@@ -641,6 +643,8 @@
       kcalDelta: function (n) { return (n > 0 ? '+' : '−') + Math.abs(n) + ' سعر'; },
       amtHere: function (a, b) { return a + ' جرام هتبقى ' + b + ' جرام في الوجبة دي'; },
       useHere: function (a) { return 'الوجبة دي: ' + a; }, weekNeed: function (a) { return 'لستة الأسبوع: ' + a; }, restNeed: function (a) { return 'باقي الأسبوع: ' + a; },
+      partHere: function (a) { return a + '، نصها ليك'; }, plusHere: function (g) { return ' · لحمة حمرا ' + g + ' جرام'; },
+      scopeOne: 'اللحمة الحمرا بتتختار لوجبة واحدة في المرة: وجبتين لحمة حمرا في الأسبوع كفاية.',
       kcalHere: function (n) { return (n > 0 ? '+' : '−') + Math.abs(n) + ' سعر في الوجبة دي'; },
       repHint: 'ملقتش حاجة؟ دوس على الأسهم اللي جنبها واختار اللي جبته بدالها، والكميات في الخطة هتتظبط عليها.',
       repDone: function (what, scope, n) { return what + ' · ' + scope + '.' + (n ? ' اتعدّلت في ' + arN(n, 'مكان واحد', 'مكانين', 'أماكن', 'مكان') + '.' : ''); },
@@ -1035,9 +1039,13 @@
     });
     return o;
   }
-  function cleanMap(m, allowOrig) {
+  // meal: a map for one meal; a replacement picked one meal at a time (Dec 10: red meat) is kept only there
+  function cleanMap(m, allowOrig, meal) {
     var o = {};
-    if (m && typeof m === 'object') Object.keys(m).forEach(function (k) { if (ING[k] && (ENG.altOf(k, m[k]) || (allowOrig && m[k] === 'orig'))) o[k] = m[k]; });
+    if (m && typeof m === 'object') Object.keys(m).forEach(function (k) {
+      var a = ING[k] ? ENG.altOf(k, m[k]) : null;
+      if (ING[k] && ((a && (meal || !a.one)) || (allowOrig && m[k] === 'orig'))) o[k] = m[k];
+    });
     return o;
   }
   function normSub(x) {
@@ -1047,7 +1055,7 @@
     ['wk', 'meal'].forEach(function (s) {
       if (x[s] && typeof x[s] === 'object') Object.keys(x[s]).forEach(function (k) {
         if (!YMD.test(k.slice(0, 10))) return;
-        var m = cleanMap(x[s][k], true);
+        var m = cleanMap(x[s][k], true, s === 'meal');
         if (Object.keys(m).length) o[s][k] = m;
       });
     });
@@ -1767,7 +1775,7 @@
   }
   // Dec 3: what a meal is made of that a week can have too much of: fish (more fish meals than the plan's week has),
   // tuna (cans) and red meat
-  var GROUP_FISH = { sar: 1, mac: 1, tun: 1, shr: 1, til: 1 }, NOT_FISH = { 'shr.chicken': 1, 'shr.chkbone': 1, 'shr.chkthigh': 1, 'shr.chkleg': 1 };
+  var GROUP_FISH = { sar: 1, mac: 1, tun: 1, shr: 1, til: 1 }, NOT_FISH = { 'shr.chicken': 1, 'shr.chkbone': 1, 'shr.chkthigh': 1, 'shr.chkleg': 1, 'shr.beef': 1 };
   function mealGroups(b, map, A) {
     var g = { fish: 0, tun: 0, red: 0 }, subs = Object.assign({}, map || {}, (A && A.subs) || {});
     (b.body || []).forEach(function (e) {
@@ -1776,7 +1784,8 @@
         tagList(tg).forEach(function (t) {
           if (GROUP_FISH[t] && !NOT_FISH[subs[t] ? t + '.' + subs[t] : t]) g.fish = 1;
           if (t === 'tun') g.tun = 1;
-          if (t === 'bef') g.red = 1;
+          // (Dec 10: lean beef in place of the chicken or the shrimp, or of half of it, is red meat too)
+          if (t === 'bef' || (subs[t] && (ENG.altOf(t, subs[t]) || {}).red)) g.red = 1;
         });
       });
     });
@@ -2080,6 +2089,7 @@
   var repShortCache = {};
   function repEffect(g, id) {
     if (!state || id === 'orig') return { short: [], kcal: 0 };
+    if ((ENG.altOf(g, id) || {}).one) return { short: [], kcal: 0 };   // one meal at a time: never every week
     var key = JSON.stringify([g, id, state.sub, state.sw]);
     if (repShortCache[key]) return repShortCache[key];
     var k = weekKeys().next;
@@ -2263,6 +2273,8 @@
     finish(t.repList(what, rng, r.n), perm === id ? null : { label: t.repEvery, act: 'rep-every', attrs: { 'data-ing': g, 'data-id': id } });
   }
   function repApply(g, id, scope, x) {
+    var A1 = ENG.altOf(g, id);
+    if (A1 && A1.one && scope !== 'meal') return { n: 0, list: '' };   // one meal at a time (red meat)
     if (!state) state = blankState();
     var before = clone(state), sb = state.sub;
     if (scope === 'all') {
@@ -3496,9 +3508,12 @@
       // (Nov 27: the sardines in place of the mackerel: their button picks the fish, or the kind of sardines)
       var tg0 = tb.repFish && tagList(tb.tags[ri]).join() === 'sar' ? ['mac', 'sar'] : tagList(tb.tags[ri]);
       var chg = tb.chg && tb.chg[ri] ? tb.chg[ri] : [], tags = reps ? tg0.filter(function (g) { return !(rc.own && rc.own[g]) && !(ING[g] && ING[g].noRep); }) : [];
+      // Dec 10: a line that says what it is itself ("half of it is yours", "in place of half the chicken"), in a cell
+      // after the usual ones, in place of "instead of …"
+      var lab = kind === 'ing' ? r[prefs.lang === 'en' ? 4 : 3] : '', was = lab ? '<span class="was">' + esc(lab) + '</span>' : wasHtml(chg);
       var btn = reps || skips ? '<span class="ing-btns">' + (tags.length && !sk ? repBtn(tags, rc, ri, p.name, chg.length) : '') +
         (skips && tb.kinds[ri] && !dk ? (sk && skipOpen(rc.k, rc.d) ? hadBtn(rc, tb.kinds[ri], p.name) : skipBtn(rc, tb.kinds[ri], p.name, sk)) : '') + '</span>' : '';
-      return '<li' + (sk ? ' class="is-skip"' : '') + '><span class="ing-name"><span>' + p.name + '</span>' + (p.ar ? '<bdi class="ar" lang="ar" dir="rtl">' + p.ar + '</bdi>' : '') + wasHtml(chg) +
+      return '<li' + (sk ? ' class="is-skip"' : '') + '><span class="ing-name"><span>' + p.name + '</span>' + (p.ar ? '<bdi class="ar" lang="ar" dir="rtl">' + p.ar + '</bdi>' : '') + was +
         (sk ? '<span class="skp">' + esc(dk ? t.nbRowCard : t.skipRow) + '</span>' : '') + (part ? '<span class="skp">' + esc(t.nbPart(part)) + '</span>' : '') + '</span>' +
         '<span class="ing-amt"><b>' + main + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</span>' + btn + '</li>';
     }).join('');
@@ -4467,6 +4482,8 @@
     var n = ENG.scaled(g, a, amt), dk = 0;
     if (a.mode === 'unit' || a.mode === 'cups' || a.mode === 'piece') dk = Math.round((a.k * n - I.k * amt) / 100);
     else if (a.mode !== 'kcal') { dk = Math.round((a.k - I.k) * amt / 100); if (a.dropOil) dk -= 40; } // the olive oil it replaces
+    // Dec 10: part of it, and lean beef for the rest (the same calories)
+    if (a.plus) return t.useHere((a.mode === 'part' ? t.partHere(amtTxt(n)) : amtTxt(n)) + t.plusHere(ENG.plusRaw(g, a, amt)));
     return t.useHere(amtTxt(n)) + (dk ? ' · ' + t.kcalHere(dk) : '');
   }
   // from a shopping list: what the week's list says for it
@@ -4501,7 +4518,8 @@
       var I = ING[g], curId = cur[g] || 'orig';
       if (s.ings.length > 1) h += '<div class="sub">' + esc(baseName(g)) + '</div>';
       h += '<div class="opts" role="radiogroup" aria-label="' + esc(baseName(g)) + '">';
-      [{ id: 'orig', en: I.en, ar: I.ar }].concat(I.alts).forEach(function (a) {
+      // (Dec 10: what is picked one meal at a time only from a meal's own card)
+      [{ id: 'orig', en: I.en, ar: I.ar }].concat(I.alts.filter(function (a) { return !a.one || x.mk; })).forEach(function (a) {
         var picked = !!(s.pick && s.pick.ing === g && s.pick.id === a.id);
         var note = a.id === 'orig' ? t.planChoice : a.note ? a.note[lang] : '';
         var eff = x.rest ? effectRest(g, a, x) : x.shop || (x.line && ENG.BUY[g] && !ENG.BUY[g].each) ? effectWeek(g, a, x) : x.line ? '' : effectHere(g, a, x), fx = repEffect(g, a.id), sh = fx.short;
@@ -4524,8 +4542,9 @@
     var sLine = x.line ? '<button type="button" class="opt scope" data-act="rep-do" data-scope="line"' + dis + '><span class="o-t">' + esc(x.line.label) + '</span><span class="o-s">' + esc(x.line.meals) + '</span>' + only + '</button>' : '';
     var sWeek = '<button type="button" class="opt scope" data-act="rep-do" data-scope="week"' + dis + '><span class="o-t">' + esc(x.shop ? t.scopeShop : t.scopeWeek) + '</span><span class="o-s">' + esc(x.shop ? t.mealsOf(rng) : rng + ' · ' + t.scopeWeekNote) + '</span></button>';
     var sAll = '<button type="button" class="opt scope" data-act="rep-do" data-scope="all"' + dis + '><span class="o-t">' + esc(t.scopeAll) + '</span><span class="o-s">' + esc(t.fromNowOn) + '</span></button>';
-    h += x.shop ? sAll + sWeek : x.line ? sAll + sWeek + sLine : sMeal + sWeek + sAll;
-    h += '</div>' + (s.pick ? '' : '<p class="note">' + esc(t.pickFirst) + '</p>');
+    var one = !!(s.pick && (ENG.altOf(s.pick.ing, s.pick.id) || {}).one);
+    h += one ? sMeal : x.shop ? sAll + sWeek : x.line ? sAll + sWeek + sLine : sMeal + sWeek + sAll;
+    h += '</div>' + (s.pick ? one ? '<p class="note">' + esc(t.scopeOne) + '</p>' : '' : '<p class="note">' + esc(t.pickFirst) + '</p>');
     return h;
   }
   function exSheetHtml() {

@@ -743,7 +743,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%145⟧ g · ⟦mus.m⟧ and onion about 190 g."
+                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦mus.m⟧ and onion about 190 g."
               },
               {
                 "t": "p",
@@ -1581,7 +1581,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g · ⟦ric.n⟧ ⟦ric.boxg⟧ g · ⟦mus.m⟧ about 100 g."
+                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g⟦chk.+180⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g · ⟦mus.m⟧ about 100 g."
               },
               {
                 "t": "p",
@@ -1970,7 +1970,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%110⟧ g · ⟦chp.adj⟧ and ⟦mus.adj⟧ stew about 760 g."
+                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%110⟧ g⟦chk.+110⟧ · ⟦chp.adj⟧ and ⟦mus.adj⟧ stew about 760 g."
               },
               {
                 "t": "p",
@@ -2837,7 +2837,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g · ⟦ric.n⟧ ⟦ric.boxg⟧ g · ⟦mus.m⟧ about 100 g."
+                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g⟦chk.+180⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g · ⟦mus.m⟧ about 100 g."
               },
               {
                 "t": "p",
@@ -3226,7 +3226,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> ⟦shr.n⟧ about ⟦shr.%130⟧ g · ⟦mol.n⟧ about ⟦mol.cooked⟧ g · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
+                "html": "<strong>Your portion, cooked:</strong> ⟦shr.n⟧ about ⟦shr.%130⟧ g⟦shr.+130⟧ · ⟦mol.n⟧ about ⟦mol.cooked⟧ g · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
               },
               {
                 "t": "p",
@@ -4723,7 +4723,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> ⟦shr.n⟧ about ⟦shr.%130⟧ g · ⟦mol.n⟧ about ⟦mol.cooked⟧ g · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
+                "html": "<strong>Your portion, cooked:</strong> ⟦shr.n⟧ about ⟦shr.%130⟧ g⟦shr.+130⟧ · ⟦mol.n⟧ about ⟦mol.cooked⟧ g · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
               },
               {
                 "t": "p",
@@ -6469,7 +6469,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام · ⟦mus.ANA⟧ والبصل حوالي 190 جرام."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦mus.ANA⟧ والبصل حوالي 190 جرام."
               },
               {
                 "t": "p",
@@ -7262,7 +7262,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام · ⟦mus.ANA⟧ حوالي 100 جرام."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام⟦chk.+180⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام · ⟦mus.ANA⟧ حوالي 100 جرام."
               },
               {
                 "t": "p",
@@ -7622,7 +7622,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%110⟧ جرام · ⟦chp.ANA⟧ و⟦mus.ANA⟧⟦tom.inTA⟧ حوالي 760 جرام."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%110⟧ جرام⟦chk.+110⟧ · ⟦chp.ANA⟧ و⟦mus.ANA⟧⟦tom.inTA⟧ حوالي 760 جرام."
               },
               {
                 "t": "p",
@@ -8437,7 +8437,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام · ⟦mus.ANA⟧ حوالي 100 جرام."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام⟦chk.+180⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام · ⟦mus.ANA⟧ حوالي 100 جرام."
               },
               {
                 "t": "p",
@@ -8797,7 +8797,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦shr.ANA⟧ حوالي ⟦shr.%130⟧ جرام · ⟦mol.ANA⟧ حوالي ⟦mol.cooked⟧ جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦shr.ANA⟧ حوالي ⟦shr.%130⟧ جرام⟦shr.+130⟧ · ⟦mol.ANA⟧ حوالي ⟦mol.cooked⟧ جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
               },
               {
                 "t": "p",
@@ -10176,7 +10176,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦shr.ANA⟧ حوالي ⟦shr.%130⟧ جرام · ⟦mol.ANA⟧ حوالي ⟦mol.cooked⟧ جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦shr.ANA⟧ حوالي ⟦shr.%130⟧ جرام⟦shr.+130⟧ · ⟦mol.ANA⟧ حوالي ⟦mol.cooked⟧ جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
               },
               {
                 "t": "p",
@@ -11651,7 +11651,11 @@
         "sliceA": "سيبها ترتاح 3 دقايق، وبعدين قطّعها شرايح.",
         "slice2A": "سيبهم يرتاحوا 3 دقايق، وبعدين قطّعهم شرايح.",
         "wkCnt": ", about 4½ breasts",
-        "wkCntA": "، حوالي 4 صدور ونص"
+        "wkCntA": "، حوالي 4 صدور ونص",
+        "whole": " whole",
+        "wholeA": " زي ما هي",
+        "shred": "Take the ⟦chk.c⟧ out, pull the meat into shreds with 2 forks (off the bone, if it has one), and put it back.",
+        "shredA": "طلّع ⟦chk.AFA⟧، وقطّع اللحم فتافيت بشوكتين (وشيله من على العضم لو فيها عضم)، ورجّعه."
       },
       "alts": [
         {
@@ -11816,6 +11820,109 @@
             "slice2A": "سيبهم يرتاحوا 3 دقايق، وبعدين شيل اللحم من على العضم وقطّعه شرايح.",
             "wkCnt": ", about 4½ legs",
             "wkCntA": "، حوالي 4 وراك ونص"
+          }
+        },
+        {
+          "id": "beef",
+          "en": "Lean beef",
+          "ar": "لحمة حمرا قليلة الدهن",
+          "k": 130,
+          "y": 0.75,
+          "mode": "kcal",
+          "one": 1,
+          "red": 1,
+          "note": {
+            "en": "Topside (وش فخدة) or another lean cut, with the fat cut off; veal works too. Cooked like the chicken, a few minutes shorter: a little pink inside is fine. Already cooked at home? Skip the thawing and the seasoning: take the cooked weight on the \"Your portion\" line and heat it 4–5 minutes in the air fryer.",
+            "ar": "وش فخدة أو أي حتة لحمة قليلة الدهن، والدهن متشال منها؛ والبتلو ينفع كمان. بتتطبخ زي الفراخ بدقايق أقل، ولو فضل فيها لون وردي خفيف من جوه عادي. مطبوخة في البيت؟ متسيّحهاش ومتتبّلهاش: خد الوزن اللي في سطر \"نصيبك بعد الطبخ\" وسخّنه 4–5 دقايق في الإير فراير."
+          },
+          "f": {
+            "CBF": "Lean beef (topside), fat cut off",
+            "CB": "Lean beef",
+            "C": "Beef",
+            "c": "beef",
+            "both": "Both beef pieces",
+            "tA": "12–14 minutes; flip it at 7 minutes",
+            "tB": "13–15 minutes; flip it at 7 minutes",
+            "tC": "11–13",
+            "tD": "13–15",
+            "tE": "11–13 minutes; flip it at 6 minutes",
+            "done": "It's done when the middle is no longer red: cut into the thickest part to check. A little pink is fine; it's beef, not chicken.",
+            "done2": "No red in the middle; a little pink is fine.",
+            "slice": "Let it rest 5 minutes, then slice it thin, across the grain.",
+            "slice2": "Let them rest 5 minutes, then slice them thin, across the grain.",
+            "whole": " (in 2 cm cubes)",
+            "shred": "The beef cubes stay in the soup.",
+            "wkCnt": "",
+            "SFA": "لحمة حمرا قليلة الدهن (وش فخدة)، من غير دهن",
+            "RFA": "لحمة حمرا قليلة الدهن (وش فخدة)، من غير دهن",
+            "SFbA": "لحمة حمرا قليلة الدهن (وش فخدة)",
+            "RFmA": "لحمة حمرا قليلة الدهن",
+            "RFsA": "لحمة",
+            "TFA": "حتتين اللحمة",
+            "AFA": "اللحمة",
+            "FA": "لحمة",
+            "tAA": "من 12 لـ 14 دقيقة؛ اقلبها عند الدقيقة 7",
+            "tBA": "من 13 لـ 15 دقيقة؛ اقلبها عند الدقيقة 7",
+            "tEA": "من 11 لـ 13 دقيقة؛ اقلبها عند الدقيقة 6",
+            "doneA": "تبقى استوت لما ميبقاش فيها أحمر في النص: افتح أتخن حتة واتأكد. الوردي الخفيف عادي؛ دي لحمة مش فراخ.",
+            "done2A": "من غير أحمر في النص؛ الوردي الخفيف عادي.",
+            "sliceA": "سيبها ترتاح 5 دقايق، وبعدين قطّعها شرايح رفيعة عكس الألياف.",
+            "slice2A": "سيبهم يرتاحوا 5 دقايق، وبعدين قطّعهم شرايح رفيعة عكس الألياف.",
+            "wholeA": " مكعبات 2 سم",
+            "shredA": "مكعبات اللحمة تفضل في الشوربة.",
+            "wkCntA": ""
+          }
+        },
+        {
+          "id": "half",
+          "en": "Half the chicken, lean beef for the other half",
+          "ar": "نص الفراخ، ولحمة حمرا بدل النص التاني",
+          "k": 120,
+          "mode": "part",
+          "share": 0.5,
+          "one": 1,
+          "red": 1,
+          "plus": {
+            "k": 130,
+            "y": 0.75,
+            "n": {
+              "en": "Lean beef (topside), fat cut off",
+              "ar": "لحمة حمرا قليلة الدهن (وش فخدة)، من غير دهن"
+            },
+            "c": {
+              "en": "beef",
+              "ar": "اللحمة"
+            },
+            "was": {
+              "en": "in place of half the chicken",
+              "ar": "بدل نص الفراخ"
+            }
+          },
+          "was": {
+            "en": "the whole piece is cooked; half of it is yours",
+            "ar": "الحتة كلها بتستوي، ونصها ليك"
+          },
+          "note": {
+            "en": "The chicken piece is cooked as usual and half of it is yours; lean beef makes up the other half, about 3–5 small pieces (topside or another lean cut, fat cut off). Raw beef goes in the air fryer in cubes beside the chicken for its last 10 minutes; beef already cooked at home, for the last 4.",
+            "ar": "حتة الفراخ بتستوي زي العادة ونصها ليك؛ والنص التاني لحمة حمرا قليلة الدهن، حوالي 3–5 حتت صغيرة (وش فخدة أو أي حتة من غير دهن). اللحمة النيّة تدخل الإير فراير مكعبات جنب الفراخ آخر 10 دقايق؛ والمطبوخة في البيت آخر 4 دقايق."
+          },
+          "f": {
+            "C^": "Chicken and beef",
+            "c^": "chicken and beef",
+            "FA^": "فراخ ولحمة",
+            "AFA^": "الفراخ واللحمة",
+            "done": "Cut the beef into 3 cm cubes: with a pinch of salt and pepper, they go in beside it for the last 10 minutes (beef already cooked at home: the last 4). It's done when there's no pink in the thickest part.",
+            "done2": "Cut the beef into 3 cm cubes: with a pinch of salt and pepper, they go in beside it for the last 10 minutes (already cooked at home: the last 4). No pink inside.",
+            "slice": "Let it rest 3 minutes, then slice it: half of it goes on this plate, with the beef. The other half isn't in today's plan: into a box in the fridge (it keeps 3 days); if you eat it another day, add it under Extra food.",
+            "slice2": "Let them rest 3 minutes, then slice them: half of each piece goes on its plate, with the beef. The other halves aren't in the plan: into a box in the fridge (they keep 3 days); if you eat them another day, add them under Extra food.",
+            "whole": " whole, the beef (in 2 cm cubes)",
+            "shred": "Take the chicken out, pull the meat into shreds with 2 forks (off the bone, if it has one), and put half of it back. The other half isn't in today's plan: into a box in the fridge; if you eat it another day, add it under Extra food.",
+            "doneA": "قطّع اللحمة مكعبات 3 سم: برشة ملح وفلفل، تدخل جنبها آخر 10 دقايق (ولو اللحمة مطبوخة في البيت: آخر 4). الفراخ تبقى استوت لما ميبقاش فيها أي لون وردي في أتخن حتة.",
+            "done2A": "قطّع اللحمة مكعبات 3 سم: برشة ملح وفلفل، تدخل جنبها آخر 10 دقايق (ولو مطبوخة في البيت: آخر 4). الفراخ من غير أي لون وردي جوه.",
+            "sliceA": "سيبها ترتاح 3 دقايق، وبعدين قطّعها شرايح: نصها للطبق ده، مع اللحمة. والنص التاني مش في خطة النهارده: في علبة في التلاجة (بيقعد 3 أيام)؛ ولو كلته يوم تاني، ضيفه في \"أكل زيادة\".",
+            "slice2A": "سيبهم يرتاحوا 3 دقايق، وبعدين قطّعهم شرايح: نص كل حتة لطبقها، مع اللحمة. والنص التاني مش في الخطة: في علبة في التلاجة (بيقعد 3 أيام)؛ ولو كلته يوم تاني، ضيفه في \"أكل زيادة\".",
+            "wholeA": " زي ما هي، واللحمة مكعبات 2 سم",
+            "shredA": "طلّع الفراخ، وقطّع اللحم فتافيت بشوكتين (وشيله من على العضم لو فيها عضم)، ورجّع نصه بس. والنص التاني مش في خطة النهارده: في علبة في التلاجة؛ ولو كلته يوم تاني، ضيفه في \"أكل زيادة\"."
           }
         }
       ]
@@ -12363,6 +12470,100 @@
             "timeA": "10–12 دقيقة؛ رجّ السلة عند الدقيقة 6. يبقى استوى لما السمك يتفتفت بسهولة.",
             "wkM": " (about 3 fillets)",
             "wkMA": " (حوالي 3 فيليه)"
+          }
+        },
+        {
+          "id": "beef",
+          "en": "Lean beef, with an omega-3 capsule",
+          "ar": "لحمة حمرا قليلة الدهن، مع كبسولة أوميجا 3",
+          "k": 130,
+          "y": 0.75,
+          "mode": "kcal",
+          "one": 1,
+          "red": 1,
+          "note": {
+            "en": "Molokhia with meat is a classic. Topside or another lean cut, fat cut off, in 3 cm cubes and seasoned the way the shrimp are: about 10 minutes in the air fryer, or 4–5 if it was already cooked at home. Take 1 omega-3 capsule with the meal, for the shrimp's omega-3.",
+            "ar": "الملوخية باللحمة دي الأصل. وش فخدة أو أي حتة لحمة قليلة الدهن، من غير الدهن، مكعبات 3 سم ومتتبلة زي الجمبري: حوالي 10 دقايق في الإير فراير، أو 4–5 لو مطبوخة في البيت. خد كبسولة أوميجا 3 مع الأكل، بدل الأوميجا 3 اللي في الجمبري."
+          },
+          "f": {
+            "T": "Beef",
+            "n": "beef",
+            "n0A": "لحمة",
+            "ANA": "اللحمة",
+            "hA": "ها",
+            "splitA": "مقسومة",
+            "pill": " Take 1 omega-3 capsule with this meal: it stands in for the shrimp's omega-3.",
+            "pillA": " خد كبسولة أوميجا 3 مع الأكل ده: بدل الأوميجا 3 اللي كانت في الجمبري.",
+            "NS": "Lean beef (topside), fat cut off (for the molokhia)",
+            "NSA": "لحمة حمرا قليلة الدهن (وش فخدة)، للملوخية",
+            "N": "Lean beef (topside), fat cut off",
+            "NA": "لحمة حمرا قليلة الدهن (وش فخدة)",
+            "prep": ": straight from the freezer into the microwave on the defrost setting for 3–4 minutes, turning it once; then cut it into 3 cm cubes and pat them dry",
+            "prepA": ": من الفريزر على طول في الميكروويف على وضع التسييح (الديفروست) من 3 لـ 4 دقايق، واقلبها مرة؛ وبعدين قطّعها مكعبات 3 سم ونشّفها",
+            "time": "9–11 minutes; shake the basket at 5 minutes. It's done when it's browned outside and no longer red in the middle; a little pink is fine. Beef already cooked at home: 4–5 minutes, just to heat it through.",
+            "timeA": "من 9 لـ 11 دقيقة؛ رجّ السلة عند الدقيقة 5. تبقى استوت لما تحمّر من برّه وميبقاش فيها أحمر في النص؛ الوردي الخفيف عادي. ولو اللحمة مطبوخة في البيت: 4–5 دقايق بس عشان تسخن.",
+            "wkM": "",
+            "wkMA": ""
+          },
+          "fresh": {
+            "prep": ": thawed first if it was frozen (3–4 minutes on the microwave's defrost setting), then cut into 3 cm cubes and patted dry",
+            "prepA": ": لو متلّجة، سيّحها الأول في الميكروويف على وضع التسييح 3–4 دقايق؛ وبعدين قطّعها مكعبات 3 سم ونشّفها",
+            "src": ", from home",
+            "srcA": "، من البيت",
+            "how": "about 5 cubes of 3 cm",
+            "howA": "حوالي 5 مكعبات 3 سم",
+            "satE": "Today's ⟦mol.n⟧ bag is the one from last week's freezer.",
+            "satEA": "كيس ⟦mol.ANA⟧ بتاع النهارده هو اللي من فريزر الأسبوع اللي فات."
+          }
+        },
+        {
+          "id": "half",
+          "en": "Half the shrimp, lean beef for the other half, with an omega-3 capsule",
+          "ar": "نص الجمبري، ولحمة حمرا بدل النص التاني، مع كبسولة أوميجا 3",
+          "k": 170,
+          "y": 0.65,
+          "mode": "kcal",
+          "share": 0.5,
+          "one": 1,
+          "red": 1,
+          "plus": {
+            "k": 130,
+            "y": 0.75,
+            "n": {
+              "en": "Lean beef (topside), fat cut off",
+              "ar": "لحمة حمرا قليلة الدهن (وش فخدة)، من غير دهن"
+            },
+            "c": {
+              "en": "beef",
+              "ar": "اللحمة"
+            },
+            "was": {
+              "en": "in place of half the shrimp",
+              "ar": "بدل نص الجمبري"
+            }
+          },
+          "was": {
+            "en": "half of it, with lean beef",
+            "ar": "نصه، مع لحمة"
+          },
+          "note": {
+            "en": "Half the bag of shrimp (the rest goes back in the freezer), and lean beef for the other half: about 3 small pieces, topside or another lean cut, fat cut off. Raw beef, in 3 cm cubes, cooks with the shrimp; beef already cooked at home goes in for the last 4 minutes. Take 1 omega-3 capsule with the meal.",
+            "ar": "نص كيس الجمبري (والباقي يرجع الفريزر)، ولحمة حمرا بدل النص التاني: حوالي 3 حتت صغيرة، وش فخدة أو أي حتة لحمة قليلة الدهن، من غير الدهن. اللحمة النيّة، مكعبات 3 سم، بتستوي مع الجمبري؛ والمطبوخة في البيت تدخل آخر 4 دقايق. خد كبسولة أوميجا 3 مع الأكل."
+          },
+          "f": {
+            "T^": "Shrimp and beef",
+            "n0A^": "جمبري ولحمة",
+            "how": "half the bag; the rest back in the freezer",
+            "howA": "نص الكيس؛ والباقي يرجع الفريزر",
+            "prep": " straight from the freezer, no thawing: rinse off the ice and pat them dry. Cut the beef into 3 cm cubes and pat it dry too",
+            "prepA": " من الفريزر على طول من غير تسييح: اغسل التلج من عليه ونشّفه. وقطّع اللحمة مكعبات 3 سم ونشّفها هي كمان",
+            "them": "both",
+            "hA": "هم",
+            "toss": "toss them with",
+            "time": "10 minutes, the beef cubes in with the shrimp (beef already cooked at home: in at 6 minutes); shake the basket at 5 minutes. The shrimp are done when pink and curled. Any longer and they go rubbery.",
+            "timeA": "10 دقايق، ومكعبات اللحمة مع الجمبري (ولو اللحمة مطبوخة في البيت: تدخل عند الدقيقة 6)؛ رجّ السلة عند الدقيقة 5. الجمبري يبقى استوى لما لونه يبقى وردي ويتكوّر. أكتر من كده ويبقى زي الكاوتش.",
+            "pill": " The beef goes on top too. Take 1 omega-3 capsule with this meal: it stands in for the shrimp's omega-3.",
+            "pillA": " واللحمة فوقها هي كمان. خد كبسولة أوميجا 3 مع الأكل ده: بدل الأوميجا 3 اللي كانت في الجمبري."
           }
         }
       ]
@@ -15154,7 +15355,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%110⟧ g · ⟦mus.m⟧ with onion and garlic about 160 g."
+              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%110⟧ g⟦chk.+110⟧ · ⟦mus.m⟧ with onion and garlic about 160 g."
             },
             {
               "t": "p",
@@ -15306,7 +15507,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%110⟧ جرام · ⟦mus.ANA⟧ بالبصل والتوم حوالي 160 جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%110⟧ جرام⟦chk.+110⟧ · ⟦mus.ANA⟧ بالبصل والتوم حوالي 160 جرام."
             },
             {
               "t": "p",
@@ -15446,7 +15647,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%145⟧ g · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
+              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
             },
             {
               "t": "p",
@@ -15599,7 +15800,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
             },
             {
               "t": "p",
@@ -16314,7 +16515,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g · ⟦ric.n⟧ ⟦ric.boxg⟧ g · ⟦mus.m⟧ about 100 g."
+              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g⟦chk.+180⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g · ⟦mus.m⟧ about 100 g."
             },
             {
               "t": "table",
@@ -16426,7 +16627,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام · ⟦mus.ANA⟧ حوالي 100 جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام⟦chk.+180⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام · ⟦mus.ANA⟧ حوالي 100 جرام."
             },
             {
               "t": "table",
@@ -16849,7 +17050,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g · ⟦ric.n⟧ ⟦ric.boxg⟧ g · ⟦mus.m⟧ about 100 g."
+              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g⟦chk.+180⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g · ⟦mus.m⟧ about 100 g."
             },
             {
               "t": "table",
@@ -16961,7 +17162,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام · ⟦mus.ANA⟧ حوالي 100 جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام⟦chk.+180⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام · ⟦mus.ANA⟧ حوالي 100 جرام."
             },
             {
               "t": "table",
@@ -17776,7 +17977,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> green beans in tomato about 350 g · ⟦chk.c⟧ about ⟦chk.%145⟧ g · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
+              "html": "<strong>Your portion, cooked:</strong> green beans in tomato about 350 g · ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
             },
             {
               "t": "p",
@@ -17943,7 +18144,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> الفاصوليا بالصلصة حوالي 350 جرام · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> الفاصوليا بالصلصة حوالي 350 جرام · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
             },
             {
               "t": "p",
@@ -18096,7 +18297,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> peas and carrots in tomato about 300 g · ⟦chk.c⟧ about ⟦chk.%145⟧ g · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
+              "html": "<strong>Your portion, cooked:</strong> peas and carrots in tomato about 300 g · ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
             },
             {
               "t": "p",
@@ -18263,7 +18464,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> البسلة بالجزر والصلصة حوالي 300 جرام · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> البسلة بالجزر والصلصة حوالي 300 جرام · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
             },
             {
               "t": "p",
@@ -18416,7 +18617,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> okra in tomato about 350 g · ⟦chk.c⟧ about ⟦chk.%145⟧ g · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
+              "html": "<strong>Your portion, cooked:</strong> okra in tomato about 350 g · ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
             },
             {
               "t": "p",
@@ -18583,7 +18784,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> البامية بالصلصة حوالي 350 جرام · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> البامية بالصلصة حوالي 350 جرام · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
             },
             {
               "t": "p",
@@ -18736,7 +18937,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> zucchini in tomato about 380 g · ⟦chk.c⟧ about ⟦chk.%145⟧ g · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
+              "html": "<strong>Your portion, cooked:</strong> zucchini in tomato about 380 g · ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
             },
             {
               "t": "p",
@@ -18903,7 +19104,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> الكوسة بالصلصة حوالي 380 جرام · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> الكوسة بالصلصة حوالي 380 جرام · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
             },
             {
               "t": "p",
@@ -19316,7 +19517,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%145⟧ g · salad about 250 g · 1 loaf of bread."
+              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · salad about 250 g · 1 loaf of bread."
             },
             {
               "t": "p",
@@ -19475,7 +19676,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام · السلطة حوالي 250 جرام · رغيف عيش."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · السلطة حوالي 250 جرام · رغيف عيش."
             },
             {
               "t": "p",
@@ -20226,9 +20427,9 @@
               "start": 1,
               "items": [
                 "Pot on medium with the ⟦oil.n⟧: the onion, 3 minutes.",
-                "In go the ⟦chk.c⟧ whole, the 500 g of water, the salt, pepper and cumin. Bring it to the boil, then lid on, low heat, 15 minutes.",
+                "In go the ⟦chk.c⟧⟦chk.whole⟧, the 500 g of water, the salt, pepper and cumin. Bring it to the boil, then lid on, low heat, 15 minutes.",
                 "Meanwhile, peel the carrot and dice it and the zucchini (1 cm). When the 15 minutes are up, in they go with the tomato paste: 12–15 minutes more, until the carrot is soft.",
-                "Take the ⟦chk.c⟧ out, pull the meat into shreds with 2 forks (off the bone, if it has one), and put it back.",
+                "⟦chk.shred⟧",
                 "Squeeze the lemon in and eat it hot."
               ]
             }
@@ -20347,9 +20548,9 @@
               "start": 1,
               "items": [
                 "حلة على نار متوسطة ب⟦oil.ANA⟧: البصل 3 دقايق.",
-                "ضيف ⟦chk.AFA⟧ زي ما هي، والـ500 جرام مية، والملح والفلفل والكمون. سيبها لحد ما تغلي، وبعدين غطّيها على نار هادية 15 دقيقة.",
+                "ضيف ⟦chk.AFA⟧⟦chk.wholeA⟧، والـ500 جرام مية، والملح والفلفل والكمون. سيبها لحد ما تغلي، وبعدين غطّيها على نار هادية 15 دقيقة.",
                 "وفي الوقت ده، قشّر الجزرة وقطّعها هي والكوسة مكعبات (1 سم). لما الـ15 دقيقة يخلصوا، ضيفهم مع الصلصة: 12–15 دقيقة كمان لحد ما الجزر يطرى.",
-                "طلّع ⟦chk.AFA⟧، وقطّع اللحم فتافيت بشوكتين (وشيله من على العضم لو فيها عضم)، ورجّعه.",
+                "⟦chk.shredA⟧",
                 "اعصر اللمونة عليها وكُلها سخنة."
               ]
             }
@@ -20368,7 +20569,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%110⟧ g · salad about 350 g."
+              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%110⟧ g⟦chk.+110⟧ · salad about 350 g."
             },
             {
               "t": "p",
@@ -20484,7 +20685,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%110⟧ جرام · السلطة حوالي 350 جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%110⟧ جرام⟦chk.+110⟧ · السلطة حوالي 350 جرام."
             },
             {
               "t": "p",
@@ -23637,6 +23838,98 @@
         0.16,
         42,
         1.4
+      ],
+      "chk.beef": [
+        130,
+        23.4,
+        4,
+        0,
+        13,
+        12,
+        308,
+        2.3,
+        3.8,
+        0,
+        0.2,
+        2,
+        4,
+        1.7,
+        0.02,
+        0.06,
+        0.23,
+        6.7,
+        0.64,
+        22,
+        1.5
+      ],
+      "chk.half": [
+        120,
+        22.05,
+        3.146,
+        0,
+        8.5,
+        19.538,
+        309.154,
+        1.262,
+        2.104,
+        0,
+        0.242,
+        5.423,
+        3.846,
+        0.885,
+        0.019,
+        0.063,
+        0.151,
+        8.292,
+        0.595,
+        21.654,
+        0.692
+      ],
+      "shr.beef": [
+        130,
+        23.4,
+        4,
+        0,
+        13,
+        12,
+        308,
+        2.3,
+        3.8,
+        0,
+        0.2,
+        2,
+        4,
+        1.7,
+        0.251,
+        0.06,
+        0.23,
+        6.7,
+        0.64,
+        22,
+        1.5
+      ],
+      "shr.half": [
+        170,
+        35.4,
+        3.115,
+        0,
+        72.5,
+        29.846,
+        314.385,
+        1.704,
+        3.485,
+        0,
+        1.431,
+        1.308,
+        21.615,
+        2.212,
+        0.513,
+        0.059,
+        0.17,
+        6.181,
+        0.578,
+        44.385,
+        0.981
       ]
     },
     "target": {

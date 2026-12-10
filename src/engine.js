@@ -96,15 +96,16 @@ var ENG = (function () {
   function plusCooked(ing, alt, base) { return r5(base * plusRate(ing, alt) * alt.plus.y); }
   // "#150+150", "@150+150": each part scaled on its own (a meal's whole cups), then added up
   function partsOf(ing, alt, rest) { return rest.split('+').reduce(function (a, x) { return a + scaled(ing, alt, +x); }, 0); }
-  // how many, for nuts and seeds: "about 12" (almonds), "about 7 halves" (walnuts), "about 1½ tablespoons" (seeds)
+  // how many, for nuts and seeds: "about 12" (almonds), "about 7 halves" (walnuts), "about 1½ level tablespoons" (seeds:
+  // Dec 10, level said out loud, as a heaped spoon of seeds is half as much again)
   function countOf(ing, alt, g, lang) {
     var en = lang === 'en', tbg = alt ? alt.tbg : ING[ing].tbg, pcw = alt ? alt.pcw : ING[ing].pcw;
     if (tbg) {
       var q = Math.max(0.5, Math.round(g / tbg * 2) / 2), w = Math.floor(q), h = q > w;
-      if (en) return 'about ' + (w || '') + (h ? '½' : '') + ' tablespoon' + (q > 1 ? 's' : '');
+      if (en) return 'about ' + (w || '') + (h ? '½' : '') + ' level tablespoon' + (q > 1 ? 's' : '');
       var hs = h ? ' ونص' : '';
-      if (!w) return 'حوالي نص معلقة كبيرة';
-      return 'حوالي ' + (w === 1 ? 'معلقة كبيرة' + hs : w === 2 ? 'معلقتين كبار' + hs : w + ' معالق كبيرة' + hs);
+      if (!w) return 'حوالي نص معلقة كبيرة مسطوحة';
+      return 'حوالي ' + (w === 1 ? 'معلقة كبيرة' + hs + '، مسطوحة' : w === 2 ? 'معلقتين كبار' + hs + '، مسطوحين' : w + ' معالق كبيرة' + hs + '، مسطوحة');
     }
     var n = Math.max(1, Math.round(g / (pcw || 1)));
     if (en) return 'about ' + n + field(ing, 'cntU', alt);
@@ -191,7 +192,8 @@ var ENG = (function () {
       return whole(g / 200, lang, ['pack of 200 g', 'packs of 200 g', 'علبة 200 جرام', 'علبتين 200 جرام', 'علب 200 جرام']);
     }
     if (ing === 'ric') {
-      if (g <= 70) { n = Math.max(1, Math.round(g / 13)); return en ? 'about ' + n + ' level tablespoons' : 'حوالي ' + n + ' معالق كبيرة مسطوحة'; }
+      // Dec 10: raw rice by the heaped tablespoon (about 20 g), not the level one
+      if (g <= 70) return heapedRice(g, lang, true);
       n = g / 185; return en ? 'about ' + frac(n, true) + ' measuring cup' : 'حوالي ' + frac(n, false) + ' كوباية قياس';
     }
     if (ing === 'oil') return tsp(g / 5, lang);
@@ -201,6 +203,14 @@ var ENG = (function () {
       return whole(g / pc, lang, [field(ing, 'u1', alt), field(ing, 'u2', alt), field(ing, 'u1A', alt), field(ing, 'u2A', alt), field(ing, 'u3A', alt)]);
     }
     return '';
+  }
+  // raw rice in heaped tablespoons (about 20 g each), to the half spoon: "about 2 heaped tablespoons"
+  function heapedRice(g, lang, about) {
+    var q = Math.max(0.5, Math.round(g / 20 * 2) / 2), w = Math.floor(q), h = q > w, ab = about ? (lang === 'en' ? 'about ' : 'حوالي ') : '';
+    if (lang === 'en') return ab + (w || '') + (h ? '½' : '') + ' heaped tablespoon' + (q > 1 ? 's' : '');
+    var hs = h ? ' ونص' : '';
+    if (!w) return ab + 'نص معلقة كبيرة مليانة';
+    return ab + (w === 1 ? 'معلقة كبيرة مليانة' + hs : w === 2 ? 'معلقتين كبار مليانين' + hs : w + ' معالق كبيرة مليانة' + hs);
   }
   // 0.75 -> "¾", 1.5 -> "1½"; Arabic "تلت ارباع", "واحدة ونص"
   function frac(x, en) {
@@ -640,9 +650,7 @@ var ENG = (function () {
     if (acc.chkK) row('⟦chk.CB⟧, the ⟦chk.#150⟧ g ⟦chk.pc⟧, from the freezer', '⟦chk.RFmA⟧', '1', '⟦chk.RFmA⟧، ⟦chk.pcA⟧ الـ⟦chk.#150⟧ جرام، من الفريزر', '1');
     var shg = acc.shr === 1 ? '⟦shr.#200⟧' : '⟦shr.#200+200⟧';
     if (acc.shr) row('⟦shr.N⟧, from the freezer', '⟦shr.NA⟧', n2(acc.shr, '1 bag', 'bags', 'كيس', 'كيسين') + ' (' + shg + ' g)', '⟦shr.NA⟧، من الفريزر', n2(acc.shr, '', '', 'كيس', 'كيسين') + ' (' + shg + ' جرام)');
-    var rt = Math.max(1, Math.round((acc.rdry || 0) / 13));
-    if (acc.rdry) row('⟦ric.Nd⟧', '⟦ric.nA⟧', acc.rdry + ' g (' + rt + (rt === 1 ? ' level tablespoon)' : ' level tablespoons)'), '⟦ric.NdA⟧',
-      acc.rdry + ' جرام (' + (rt === 1 ? 'معلقة كبيرة مسطوحة' : rt === 2 ? 'معلقتين كبار مسطوحين' : rt + ' معالق كبيرة مسطوحة') + ')');
+    if (acc.rdry) row('⟦ric.Nd⟧', '⟦ric.nA⟧', acc.rdry + ' g (' + heapedRice(acc.rdry, 'en') + ')', '⟦ric.NdA⟧', acc.rdry + ' جرام (' + heapedRice(acc.rdry, 'ar') + ')');
     if (acc.mol) row('⟦mol.N⟧, from the freezer', '⟦mol.NA⟧', n2(acc.mol, '1 bag', 'bags', 'كيس', 'كيسين') + (acc.mol === 1 ? ' (400 g)' : ' (400 g each)'), '⟦mol.NA⟧، من الفريزر', n2(acc.mol, '', '', 'كيس', 'كيسين') + (acc.mol === 1 ? ' (400 جرام)' : ' (400 جرام كل كيس)'));
     if (acc.chp === 'open') row('⟦chp.N⟧', '⟦chp.nA⟧ (علبة)', '1 can (about 400 g; 240 g drained)', '⟦chp.nA⟧ (علبة)', 'علبة (حوالي 400 جرام، 240 جرام بعد التصفية)');
     if (acc.chp === 'half') row(POSS[c.h1] + ' ⟦chp.n⟧, from the ' + c.hstore, '⟦chp.nA⟧', 'the small box (120 g)', '⟦chp.nA⟧ ' + DAY_AR[c.h1] + '، من ' + storeName(c.hstore, 'ar'), 'العلبة الصغيرة (120 جرام)');

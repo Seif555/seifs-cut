@@ -743,7 +743,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦mus.m⟧ and onion about 190 g."
+                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦mus.m⟧ and onion about 190 g (about 1¼ measuring cups)."
               },
               {
                 "t": "p",
@@ -1174,7 +1174,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> lentil soup about ⟦len.cooked⟧ g. From a family pot with oil, butter or samna cooked in: about 350 g."
+                "html": "<strong>Your portion, cooked:</strong> lentil soup about ⟦len.cooked⟧ g⟦len.cookedm⟧. From a family pot with oil, butter or samna cooked in: about 350 g (about 1½ measuring cups)."
               },
               {
                 "t": "table",
@@ -1581,7 +1581,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g⟦chk.+180⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g · ⟦mus.m⟧ about 100 g."
+                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g⟦chk.+180⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g⟦ric.boxm⟧ · ⟦mus.m⟧ about 100 g (about ⅔ measuring cup)."
               },
               {
                 "t": "p",
@@ -1755,7 +1755,7 @@
                   [
                     "⟦ric.Nd⟧",
                     "<bdi lang=\"ar\" dir=\"rtl\">⟦ric.nA⟧</bdi>",
-                    "40 g (3 level tablespoons, a little under ¼ measuring cup)",
+                    "40 g (2 heaped tablespoons, a little under ¼ measuring cup)",
                     "⟦ric.boxg⟧ g cooked"
                   ],
                   [
@@ -1840,7 +1840,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> ful 200 g, without its liquid."
+                "html": "<strong>Your portion, cooked:</strong> ful 200 g, without its liquid (about 1 measuring cup)."
               },
               {
                 "t": "table",
@@ -1970,7 +1970,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%110⟧ g⟦chk.+110⟧ · ⟦chp.adj⟧ and ⟦mus.adj⟧ stew about 760 g."
+                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%110⟧ g⟦chk.+110⟧ · ⟦chp.adj⟧ and ⟦mus.adj⟧ stew about 760 g (about 3 measuring cups)."
               },
               {
                 "t": "p",
@@ -2837,7 +2837,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g⟦chk.+180⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g · ⟦mus.m⟧ about 100 g."
+                "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g⟦chk.+180⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g⟦ric.boxm⟧ · ⟦mus.m⟧ about 100 g (about ⅔ measuring cup)."
               },
               {
                 "t": "p",
@@ -3011,7 +3011,7 @@
                   [
                     "⟦ric.Nd⟧",
                     "<bdi lang=\"ar\" dir=\"rtl\">⟦ric.nA⟧</bdi>",
-                    "40 g (3 level tablespoons, a little under ¼ measuring cup)",
+                    "40 g (2 heaped tablespoons, a little under ¼ measuring cup)",
                     "⟦ric.boxg⟧ g cooked"
                   ],
                   [
@@ -3096,7 +3096,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> ful 200 g, without its liquid."
+                "html": "<strong>Your portion, cooked:</strong> ful 200 g, without its liquid (about 1 measuring cup)."
               },
               {
                 "t": "table",
@@ -3226,7 +3226,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> ⟦shr.n⟧ about ⟦shr.%130⟧ g⟦shr.+130⟧ · ⟦mol.n⟧ about ⟦mol.cooked⟧ g · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
+                "html": "<strong>Your portion, cooked:</strong> ⟦shr.n⟧ about ⟦shr.%130⟧ g⟦shr.+130⟧ · ⟦mol.n⟧ about ⟦mol.cooked⟧ g⟦mol.cookedm⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g⟦ric.boxm⟧."
               },
               {
                 "t": "p",
@@ -3316,7 +3316,7 @@
                   [
                     "⟦ric.Nd⟧",
                     "<bdi lang=\"ar\" dir=\"rtl\">⟦ric.nA⟧</bdi>",
-                    "40 g (3 level tablespoons, a little under ¼ measuring cup)",
+                    "40 g (2 heaped tablespoons, a little under ¼ measuring cup)",
                     "⟦ric.boxg⟧ g cooked"
                   ],
                   [
@@ -3874,7 +3874,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> ⟦mac.n⟧ about ⟦mac.%90⟧ g, or ⟦sar.n2⟧ about ⟦sar.%110⟧ g · ⟦chp.adj⟧ and ⟦mus.adj⟧ stew about 600 g."
+                "html": "<strong>Your portion, cooked:</strong> ⟦mac.n⟧ about ⟦mac.%90⟧ g, or ⟦sar.n2⟧ about ⟦sar.%110⟧ g · ⟦chp.adj⟧ and ⟦mus.adj⟧ stew about 600 g (about 2½ measuring cups)."
               },
               {
                 "t": "p",
@@ -4723,7 +4723,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>Your portion, cooked:</strong> ⟦shr.n⟧ about ⟦shr.%130⟧ g⟦shr.+130⟧ · ⟦mol.n⟧ about ⟦mol.cooked⟧ g · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
+                "html": "<strong>Your portion, cooked:</strong> ⟦shr.n⟧ about ⟦shr.%130⟧ g⟦shr.+130⟧ · ⟦mol.n⟧ about ⟦mol.cooked⟧ g⟦mol.cookedm⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g⟦ric.boxm⟧."
               },
               {
                 "t": "p",
@@ -4813,7 +4813,7 @@
                   [
                     "⟦ric.Nd⟧",
                     "<bdi lang=\"ar\" dir=\"rtl\">⟦ric.nA⟧</bdi>",
-                    "40 g (3 level tablespoons, a little under ¼ measuring cup)",
+                    "40 g (2 heaped tablespoons, a little under ¼ measuring cup)",
                     "⟦ric.boxg⟧ g cooked"
                   ],
                   [
@@ -6469,7 +6469,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦mus.ANA⟧ والبصل حوالي 190 جرام."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦mus.ANA⟧ والبصل حوالي 190 جرام (حوالي كوباية قياس وربع)."
               },
               {
                 "t": "p",
@@ -6876,7 +6876,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> شوربة العدس حوالي ⟦len.cooked⟧ جرام. لو من حلة العيلة واتطبخ فيها زيت أو زبدة أو سمنة: حوالي 350 جرام."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> شوربة العدس حوالي ⟦len.cooked⟧ جرام⟦len.cookedmA⟧. لو من حلة العيلة واتطبخ فيها زيت أو زبدة أو سمنة: حوالي 350 جرام (حوالي كوباية قياس ونص)."
               },
               {
                 "t": "table",
@@ -7262,7 +7262,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام⟦chk.+180⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام · ⟦mus.ANA⟧ حوالي 100 جرام."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام⟦chk.+180⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام⟦ric.boxmA⟧ · ⟦mus.ANA⟧ حوالي 100 جرام (حوالي تلتين كوباية قياس)."
               },
               {
                 "t": "p",
@@ -7421,7 +7421,7 @@
                 "rows": [
                   [
                     "⟦ric.NdA⟧",
-                    "40 جرام (3 معالق كبيرة مسطوحة، أقل شوية من ربع كوباية قياس)",
+                    "40 جرام (معلقتين كبار مليانين، أقل شوية من ربع كوباية قياس)",
                     "⟦ric.boxg⟧ جرام مطبوخ"
                   ],
                   [
@@ -7504,7 +7504,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> الفول 200 جرام متصفّي."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> الفول 200 جرام متصفّي (حوالي كوباية قياس)."
               },
               {
                 "t": "table",
@@ -7622,7 +7622,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%110⟧ جرام⟦chk.+110⟧ · ⟦chp.ANA⟧ و⟦mus.ANA⟧⟦tom.inTA⟧ حوالي 760 جرام."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%110⟧ جرام⟦chk.+110⟧ · ⟦chp.ANA⟧ و⟦mus.ANA⟧⟦tom.inTA⟧ حوالي 760 جرام (حوالي 3 كوبايات قياس)."
               },
               {
                 "t": "p",
@@ -8437,7 +8437,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام⟦chk.+180⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام · ⟦mus.ANA⟧ حوالي 100 جرام."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام⟦chk.+180⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام⟦ric.boxmA⟧ · ⟦mus.ANA⟧ حوالي 100 جرام (حوالي تلتين كوباية قياس)."
               },
               {
                 "t": "p",
@@ -8596,7 +8596,7 @@
                 "rows": [
                   [
                     "⟦ric.NdA⟧",
-                    "40 جرام (3 معالق كبيرة مسطوحة، أقل شوية من ربع كوباية قياس)",
+                    "40 جرام (معلقتين كبار مليانين، أقل شوية من ربع كوباية قياس)",
                     "⟦ric.boxg⟧ جرام مطبوخ"
                   ],
                   [
@@ -8679,7 +8679,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> الفول 200 جرام متصفّي."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> الفول 200 جرام متصفّي (حوالي كوباية قياس)."
               },
               {
                 "t": "table",
@@ -8797,7 +8797,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦shr.ANA⟧ حوالي ⟦shr.%130⟧ جرام⟦shr.+130⟧ · ⟦mol.ANA⟧ حوالي ⟦mol.cooked⟧ جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦shr.ANA⟧ حوالي ⟦shr.%130⟧ جرام⟦shr.+130⟧ · ⟦mol.ANA⟧ حوالي ⟦mol.cooked⟧ جرام⟦mol.cookedmA⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام⟦ric.boxmA⟧."
               },
               {
                 "t": "p",
@@ -8873,7 +8873,7 @@
                   ],
                   [
                     "⟦ric.NdA⟧",
-                    "40 جرام (3 معالق كبيرة مسطوحة، أقل شوية من ربع كوباية قياس)",
+                    "40 جرام (معلقتين كبار مليانين، أقل شوية من ربع كوباية قياس)",
                     "⟦ric.boxg⟧ جرام مطبوخ"
                   ],
                   [
@@ -9391,7 +9391,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦mac.ANA⟧ حوالي ⟦mac.%90⟧ جرام، أو ⟦sar.ANA⟧ حوالي ⟦sar.%110⟧ جرام · ⟦chp.ANA⟧ و⟦mus.ANA⟧⟦tom.inTA⟧ حوالي 600 جرام."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦mac.ANA⟧ حوالي ⟦mac.%90⟧ جرام، أو ⟦sar.ANA⟧ حوالي ⟦sar.%110⟧ جرام · ⟦chp.ANA⟧ و⟦mus.ANA⟧⟦tom.inTA⟧ حوالي 600 جرام (حوالي كوبايتين قياس ونص)."
               },
               {
                 "t": "p",
@@ -10176,7 +10176,7 @@
             "body": [
               {
                 "t": "p",
-                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦shr.ANA⟧ حوالي ⟦shr.%130⟧ جرام⟦shr.+130⟧ · ⟦mol.ANA⟧ حوالي ⟦mol.cooked⟧ جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
+                "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦shr.ANA⟧ حوالي ⟦shr.%130⟧ جرام⟦shr.+130⟧ · ⟦mol.ANA⟧ حوالي ⟦mol.cooked⟧ جرام⟦mol.cookedmA⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام⟦ric.boxmA⟧."
               },
               {
                 "t": "p",
@@ -10252,7 +10252,7 @@
                   ],
                   [
                     "⟦ric.NdA⟧",
-                    "40 جرام (3 معالق كبيرة مسطوحة، أقل شوية من ربع كوباية قياس)",
+                    "40 جرام (معلقتين كبار مليانين، أقل شوية من ربع كوباية قياس)",
                     "⟦ric.boxg⟧ جرام مطبوخ"
                   ],
                   [
@@ -12585,7 +12585,9 @@
         "ANA": "الملوخية",
         "n0A": "ملوخية",
         "cupA": "كوباية",
-        "boilA": " متسيبهاش تغلي جامد، وإلا هتفصل."
+        "boilA": " متسيبهاش تغلي جامد، وإلا هتفصل.",
+        "cookedm": " (about 2½ measuring cups)",
+        "cookedmA": " (حوالي كوبايتين قياس ونص)"
       },
       "alts": [
         {
@@ -12611,7 +12613,9 @@
             "ANA": "السبانخ",
             "n0A": "سبانخ",
             "cupA": "نص كوباية",
-            "boilA": ""
+            "boilA": "",
+            "cookedm": " (about 2 measuring cups)",
+            "cookedmA": " (حوالي كوبايتين قياس)"
           }
         }
       ]
@@ -13484,7 +13488,9 @@
         "wcupA": "كوباية قياس وتلتين",
         "settingA": "على برنامج الرز البني، أو البرنامج العادي (حوالي 40 دقيقة).",
         "boxc": "about ⅔ measuring cup, cooked",
-        "boxcA": "حوالي تلتين كوباية قياس، مطبوخ"
+        "boxcA": "حوالي تلتين كوباية قياس، مطبوخ",
+        "boxm": " (about ⅔ measuring cup, or 6 heaped tablespoons)",
+        "boxmA": " (حوالي تلتين كوباية قياس، أو 6 معالق كبيرة مليانة)"
       },
       "alts": [
         {
@@ -13515,7 +13521,9 @@
             "nA": "رز أبيض",
             "ANA": "الرز الأبيض",
             "wcupA": "حوالي كوباية قياس",
-            "settingA": "على برنامج الرز الأبيض، أو البرنامج العادي (حوالي 20 دقيقة)."
+            "settingA": "على برنامج الرز الأبيض، أو البرنامج العادي (حوالي 20 دقيقة).",
+            "boxm": " (about ⅔ measuring cup, or 5 heaped tablespoons)",
+            "boxmA": " (حوالي تلتين كوباية قياس، أو 5 معالق كبيرة مليانة)"
           }
         }
       ]
@@ -13563,7 +13571,9 @@
         "cups": "2 cups",
         "cooked": "500",
         "NA": "عدس أصفر",
-        "cupsA": "2 كوباية"
+        "cupsA": "2 كوباية",
+        "cookedm": " (about 2 measuring cups)",
+        "cookedmA": " (حوالي كوبايتين قياس)"
       },
       "alts": [
         {
@@ -13585,7 +13595,9 @@
             "cups": "2⅓ cups",
             "cooked": "550",
             "NA": "عدس بجبة",
-            "cupsA": "2 كوباية وتلت"
+            "cupsA": "2 كوباية وتلت",
+            "cookedm": " (about 2¼ measuring cups)",
+            "cookedmA": " (حوالي كوبايتين قياس وربع)"
           }
         }
       ]
@@ -15063,7 +15075,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> lentil soup about ⟦len.cooked⟧ g. From a family pot with oil, butter or samna cooked in: about 350 g."
+              "html": "<strong>Your portion, cooked:</strong> lentil soup about ⟦len.cooked⟧ g⟦len.cookedm⟧. From a family pot with oil, butter or samna cooked in: about 350 g (about 1½ measuring cups)."
             },
             {
               "t": "p",
@@ -15215,7 +15227,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> شوربة العدس حوالي ⟦len.cooked⟧ جرام. لو من حلة العيلة واتطبخ فيها زيت أو زبدة أو سمنة: حوالي 350 جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> شوربة العدس حوالي ⟦len.cooked⟧ جرام⟦len.cookedmA⟧. لو من حلة العيلة واتطبخ فيها زيت أو زبدة أو سمنة: حوالي 350 جرام (حوالي كوباية قياس ونص)."
             },
             {
               "t": "p",
@@ -15355,7 +15367,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%110⟧ g⟦chk.+110⟧ · ⟦mus.m⟧ with onion and garlic about 160 g."
+              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%110⟧ g⟦chk.+110⟧ · ⟦mus.m⟧ with onion and garlic about 160 g (about 1 measuring cup)."
             },
             {
               "t": "p",
@@ -15507,7 +15519,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%110⟧ جرام⟦chk.+110⟧ · ⟦mus.ANA⟧ بالبصل والتوم حوالي 160 جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%110⟧ جرام⟦chk.+110⟧ · ⟦mus.ANA⟧ بالبصل والتوم حوالي 160 جرام (حوالي كوباية قياس)."
             },
             {
               "t": "p",
@@ -15647,7 +15659,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
+              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g⟦ric.boxm⟧."
             },
             {
               "t": "p",
@@ -15707,7 +15719,7 @@
                 [
                   "⟦ric.Nd⟧",
                   "<bdi lang=\"ar\" dir=\"rtl\">⟦ric.nA⟧</bdi>",
-                  "40 g (3 level tablespoons, a little under ¼ measuring cup)",
+                  "40 g (2 heaped tablespoons, a little under ¼ measuring cup)",
                   "⟦ric.boxg⟧ g cooked"
                 ],
                 [
@@ -15800,7 +15812,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام⟦ric.boxmA⟧."
             },
             {
               "t": "p",
@@ -15851,7 +15863,7 @@
                 ],
                 [
                   "⟦ric.NdA⟧",
-                  "40 جرام (3 معالق كبيرة مسطوحة، أقل شوية من ربع كوباية قياس)",
+                  "40 جرام (معلقتين كبار مليانين، أقل شوية من ربع كوباية قياس)",
                   "⟦ric.boxg⟧ جرام مطبوخ"
                 ],
                 [
@@ -15941,7 +15953,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> eggs with ⟦tom.mass⟧ about 250 g · ⟦qar.n⟧ 100 g."
+              "html": "<strong>Your portion, cooked:</strong> eggs with ⟦tom.mass⟧ about 250 g (the whole pan) · ⟦qar.n⟧ ⟦qar.#100⟧ g (⟦qar.@100⟧)."
             },
             {
               "t": "p",
@@ -16042,7 +16054,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> البيض ب⟦tom.ANPA⟧ حوالي 250 جرام · ⟦qar.ANA⟧ 100 جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> البيض ب⟦tom.ANPA⟧ حوالي 250 جرام (الطاسة كلها) · ⟦qar.ANA⟧ ⟦qar.#100⟧ جرام (⟦qar.@100⟧)."
             },
             {
               "t": "p",
@@ -16515,7 +16527,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g⟦chk.+180⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g · ⟦mus.m⟧ about 100 g."
+              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g⟦chk.+180⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g⟦ric.boxm⟧ · ⟦mus.m⟧ about 100 g (about ⅔ measuring cup)."
             },
             {
               "t": "table",
@@ -16627,7 +16639,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام⟦chk.+180⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام · ⟦mus.ANA⟧ حوالي 100 جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام⟦chk.+180⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام⟦ric.boxmA⟧ · ⟦mus.ANA⟧ حوالي 100 جرام (حوالي تلتين كوباية قياس)."
             },
             {
               "t": "table",
@@ -17050,7 +17062,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g⟦chk.+180⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g · ⟦mus.m⟧ about 100 g."
+              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%180⟧ g⟦chk.+180⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g⟦ric.boxm⟧ · ⟦mus.m⟧ about 100 g (about ⅔ measuring cup)."
             },
             {
               "t": "table",
@@ -17162,7 +17174,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام⟦chk.+180⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام · ⟦mus.ANA⟧ حوالي 100 جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%180⟧ جرام⟦chk.+180⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام⟦ric.boxmA⟧ · ⟦mus.ANA⟧ حوالي 100 جرام (حوالي تلتين كوباية قياس)."
             },
             {
               "t": "table",
@@ -17267,7 +17279,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> shakshuka about 400 g · ⟦qar.n⟧ ⟦qar.#100⟧ g."
+              "html": "<strong>Your portion, cooked:</strong> shakshuka about 400 g (the whole pan) · ⟦qar.n⟧ ⟦qar.#100⟧ g (⟦qar.@100⟧)."
             },
             {
               "t": "p",
@@ -17385,7 +17397,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> الشكشوكة حوالي 400 جرام · ⟦qar.ANA⟧ ⟦qar.#100⟧ جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> الشكشوكة حوالي 400 جرام (الطاسة كلها) · ⟦qar.ANA⟧ ⟦qar.#100⟧ جرام (⟦qar.@100⟧)."
             },
             {
               "t": "p",
@@ -17495,7 +17507,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> omelette about 300 g · ⟦qar.n⟧ ⟦qar.#100⟧ g."
+              "html": "<strong>Your portion, cooked:</strong> omelette about 300 g (the whole omelette) · ⟦qar.n⟧ ⟦qar.#100⟧ g (⟦qar.@100⟧)."
             },
             {
               "t": "p",
@@ -17620,7 +17632,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> الأومليت حوالي 300 جرام · ⟦qar.ANA⟧ ⟦qar.#100⟧ جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> الأومليت حوالي 300 جرام (الأومليت كله) · ⟦qar.ANA⟧ ⟦qar.#100⟧ جرام (⟦qar.@100⟧)."
             },
             {
               "t": "p",
@@ -17736,7 +17748,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> potatoes with eggs about 300 g · ⟦qar.n⟧ ⟦qar.#100⟧ g."
+              "html": "<strong>Your portion, cooked:</strong> potatoes with eggs about 300 g (the whole pan) · ⟦qar.n⟧ ⟦qar.#100⟧ g (⟦qar.@100⟧)."
             },
             {
               "t": "p",
@@ -17861,7 +17873,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> البطاطس بالبيض حوالي 300 جرام · ⟦qar.ANA⟧ ⟦qar.#100⟧ جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> البطاطس بالبيض حوالي 300 جرام (الطاسة كلها) · ⟦qar.ANA⟧ ⟦qar.#100⟧ جرام (⟦qar.@100⟧)."
             },
             {
               "t": "p",
@@ -17977,7 +17989,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> green beans in tomato about 350 g · ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
+              "html": "<strong>Your portion, cooked:</strong> green beans in tomato about 350 g (about 1½ measuring cups) · ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g⟦ric.boxm⟧."
             },
             {
               "t": "p",
@@ -18067,7 +18079,7 @@
                 [
                   "⟦ric.Nd⟧",
                   "<bdi lang=\"ar\" dir=\"rtl\">⟦ric.nA⟧</bdi>",
-                  "40 g (3 level tablespoons, a little under ¼ measuring cup)",
+                  "40 g (2 heaped tablespoons, a little under ¼ measuring cup)",
                   "⟦ric.boxg⟧ g cooked"
                 ],
                 [
@@ -18144,7 +18156,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> الفاصوليا بالصلصة حوالي 350 جرام · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> الفاصوليا بالصلصة حوالي 350 جرام (حوالي كوباية قياس ونص) · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام⟦ric.boxmA⟧."
             },
             {
               "t": "p",
@@ -18220,7 +18232,7 @@
                 ],
                 [
                   "⟦ric.NdA⟧",
-                  "40 جرام (3 معالق كبيرة مسطوحة، أقل شوية من ربع كوباية قياس)",
+                  "40 جرام (معلقتين كبار مليانين، أقل شوية من ربع كوباية قياس)",
                   "⟦ric.boxg⟧ جرام مطبوخ"
                 ],
                 [
@@ -18297,7 +18309,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> peas and carrots in tomato about 300 g · ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
+              "html": "<strong>Your portion, cooked:</strong> peas and carrots in tomato about 300 g (about 1¼ measuring cups) · ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g⟦ric.boxm⟧."
             },
             {
               "t": "p",
@@ -18321,7 +18333,7 @@
                 [
                   "Peas and carrots, frozen",
                   "<bdi lang=\"ar\" dir=\"rtl\">بسلة وجزر مجمدين</bdi>",
-                  "150 g, from a 400 g bag",
+                  "about 1 measuring cup, from a 400 g bag",
                   "150 g"
                 ],
                 [
@@ -18387,7 +18399,7 @@
                 [
                   "⟦ric.Nd⟧",
                   "<bdi lang=\"ar\" dir=\"rtl\">⟦ric.nA⟧</bdi>",
-                  "40 g (3 level tablespoons, a little under ¼ measuring cup)",
+                  "40 g (2 heaped tablespoons, a little under ¼ measuring cup)",
                   "⟦ric.boxg⟧ g cooked"
                 ],
                 [
@@ -18464,7 +18476,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> البسلة بالجزر والصلصة حوالي 300 جرام · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> البسلة بالجزر والصلصة حوالي 300 جرام (حوالي كوباية قياس وربع) · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام⟦ric.boxmA⟧."
             },
             {
               "t": "p",
@@ -18485,7 +18497,7 @@
                 ],
                 [
                   "بسلة وجزر مجمدين",
-                  "150 جرام، من كيس 400 جرام",
+                  "حوالي كوباية قياس، من كيس 400 جرام",
                   "150 جرام"
                 ],
                 [
@@ -18540,7 +18552,7 @@
                 ],
                 [
                   "⟦ric.NdA⟧",
-                  "40 جرام (3 معالق كبيرة مسطوحة، أقل شوية من ربع كوباية قياس)",
+                  "40 جرام (معلقتين كبار مليانين، أقل شوية من ربع كوباية قياس)",
                   "⟦ric.boxg⟧ جرام مطبوخ"
                 ],
                 [
@@ -18617,7 +18629,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> okra in tomato about 350 g · ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
+              "html": "<strong>Your portion, cooked:</strong> okra in tomato about 350 g (about 1½ measuring cups) · ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g⟦ric.boxm⟧."
             },
             {
               "t": "p",
@@ -18707,7 +18719,7 @@
                 [
                   "⟦ric.Nd⟧",
                   "<bdi lang=\"ar\" dir=\"rtl\">⟦ric.nA⟧</bdi>",
-                  "40 g (3 level tablespoons, a little under ¼ measuring cup)",
+                  "40 g (2 heaped tablespoons, a little under ¼ measuring cup)",
                   "⟦ric.boxg⟧ g cooked"
                 ],
                 [
@@ -18784,7 +18796,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> البامية بالصلصة حوالي 350 جرام · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> البامية بالصلصة حوالي 350 جرام (حوالي كوباية قياس ونص) · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام⟦ric.boxmA⟧."
             },
             {
               "t": "p",
@@ -18860,7 +18872,7 @@
                 ],
                 [
                   "⟦ric.NdA⟧",
-                  "40 جرام (3 معالق كبيرة مسطوحة، أقل شوية من ربع كوباية قياس)",
+                  "40 جرام (معلقتين كبار مليانين، أقل شوية من ربع كوباية قياس)",
                   "⟦ric.boxg⟧ جرام مطبوخ"
                 ],
                 [
@@ -18937,7 +18949,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> zucchini in tomato about 380 g · ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
+              "html": "<strong>Your portion, cooked:</strong> zucchini in tomato about 380 g (about 1½ measuring cups) · ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · ⟦ric.n⟧ ⟦ric.boxg⟧ g⟦ric.boxm⟧."
             },
             {
               "t": "p",
@@ -19027,7 +19039,7 @@
                 [
                   "⟦ric.Nd⟧",
                   "<bdi lang=\"ar\" dir=\"rtl\">⟦ric.nA⟧</bdi>",
-                  "40 g (3 level tablespoons, a little under ¼ measuring cup)",
+                  "40 g (2 heaped tablespoons, a little under ¼ measuring cup)",
                   "⟦ric.boxg⟧ g cooked"
                 ],
                 [
@@ -19104,7 +19116,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> الكوسة بالصلصة حوالي 380 جرام · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> الكوسة بالصلصة حوالي 380 جرام (حوالي كوباية قياس ونص) · ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام⟦ric.boxmA⟧."
             },
             {
               "t": "p",
@@ -19180,7 +19192,7 @@
                 ],
                 [
                   "⟦ric.NdA⟧",
-                  "40 جرام (3 معالق كبيرة مسطوحة، أقل شوية من ربع كوباية قياس)",
+                  "40 جرام (معلقتين كبار مليانين، أقل شوية من ربع كوباية قياس)",
                   "⟦ric.boxg⟧ جرام مطبوخ"
                 ],
                 [
@@ -19257,7 +19269,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> kofta about 110 g · salad about 250 g · 1 loaf of bread."
+              "html": "<strong>Your portion, cooked:</strong> kofta about 110 g (the 4 fingers) · salad about 250 g (about 1½ measuring cups) · 1 loaf of bread."
             },
             {
               "t": "p",
@@ -19275,7 +19287,7 @@
                 [
                   "Lean minced beef",
                   "<bdi lang=\"ar\" dir=\"rtl\">لحمة مفرومة قليلة الدهن</bdi>",
-                  "150 g",
+                  "makes the 4 kofta fingers",
                   "150 g"
                 ],
                 [
@@ -19311,7 +19323,7 @@
                 [
                   "Tahini",
                   "<bdi lang=\"ar\" dir=\"rtl\">طحينة</bdi>",
-                  "1 tablespoon",
+                  "1 level tablespoon (not heaped)",
                   "15 g"
                 ],
                 [
@@ -19392,7 +19404,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> الكفتة حوالي 110 جرام · السلطة حوالي 250 جرام · رغيف عيش."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> الكفتة حوالي 110 جرام (الـ4 صوابع) · السلطة حوالي 250 جرام (حوالي كوباية قياس ونص) · رغيف عيش."
             },
             {
               "t": "p",
@@ -19408,7 +19420,7 @@
               "rows": [
                 [
                   "لحمة مفرومة قليلة الدهن",
-                  "150 جرام",
+                  "بتعمل الـ4 صوابع كفتة",
                   "150 جرام"
                 ],
                 [
@@ -19438,7 +19450,7 @@
                 ],
                 [
                   "طحينة",
-                  "معلقة كبيرة",
+                  "معلقة كبيرة مسطوحة (مش مليانة)",
                   "15 جرام"
                 ],
                 [
@@ -19517,7 +19529,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · salad about 250 g · 1 loaf of bread."
+              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%145⟧ g⟦chk.+145⟧ · salad about 250 g (about 1½ measuring cups) · 1 loaf of bread."
             },
             {
               "t": "p",
@@ -19595,7 +19607,7 @@
                 [
                   "Tahini",
                   "<bdi lang=\"ar\" dir=\"rtl\">طحينة</bdi>",
-                  "1 tablespoon",
+                  "1 level tablespoon (not heaped)",
                   "15 g"
                 ],
                 [
@@ -19676,7 +19688,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · السلطة حوالي 250 جرام · رغيف عيش."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%145⟧ جرام⟦chk.+145⟧ · السلطة حوالي 250 جرام (حوالي كوباية قياس ونص) · رغيف عيش."
             },
             {
               "t": "p",
@@ -19742,7 +19754,7 @@
                 ],
                 [
                   "طحينة",
-                  "معلقة كبيرة",
+                  "معلقة كبيرة مسطوحة (مش مليانة)",
                   "15 جرام"
                 ],
                 [
@@ -19822,7 +19834,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> fish about 200 g · ⟦ric.n⟧ ⟦ric.boxg⟧ g."
+              "html": "<strong>Your portion, cooked:</strong> fish about 200 g · ⟦ric.n⟧ ⟦ric.boxg⟧ g⟦ric.boxm⟧."
             },
             {
               "t": "p",
@@ -19888,7 +19900,7 @@
                 [
                   "⟦ric.Nd⟧",
                   "<bdi lang=\"ar\" dir=\"rtl\">⟦ric.nA⟧</bdi>",
-                  "40 g (3 level tablespoons, a little under ¼ measuring cup)",
+                  "40 g (2 heaped tablespoons, a little under ¼ measuring cup)",
                   "⟦ric.boxg⟧ g cooked"
                 ],
                 [
@@ -19973,7 +19985,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> السمك حوالي 200 جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> السمك حوالي 200 جرام · ⟦ric.ANA⟧ ⟦ric.boxg⟧ جرام⟦ric.boxmA⟧."
             },
             {
               "t": "p",
@@ -20029,7 +20041,7 @@
                 ],
                 [
                   "⟦ric.NdA⟧",
-                  "40 جرام (3 معالق كبيرة مسطوحة، أقل شوية من ربع كوباية قياس)",
+                  "40 جرام (معلقتين كبار مليانين، أقل شوية من ربع كوباية قياس)",
                   "⟦ric.boxg⟧ جرام مطبوخ"
                 ],
                 [
@@ -20313,7 +20325,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> about 700 g of soup."
+              "html": "<strong>Your portion, cooked:</strong> about 700 g of soup (about 3 measuring cups)."
             },
             {
               "t": "p",
@@ -20446,7 +20458,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> حوالي 700 جرام شوربة."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> حوالي 700 جرام شوربة (حوالي 3 كوبايات قياس)."
             },
             {
               "t": "p",
@@ -20569,7 +20581,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%110⟧ g⟦chk.+110⟧ · salad about 350 g."
+              "html": "<strong>Your portion, cooked:</strong> ⟦chk.c⟧ about ⟦chk.%110⟧ g⟦chk.+110⟧ · salad about 350 g (about 2 measuring cups)."
             },
             {
               "t": "p",
@@ -20685,7 +20697,7 @@
           "body": [
             {
               "t": "p",
-              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%110⟧ جرام⟦chk.+110⟧ · السلطة حوالي 350 جرام."
+              "html": "<strong>نصيبك بعد الطبخ:</strong> ⟦chk.AFA⟧ حوالي ⟦chk.%110⟧ جرام⟦chk.+110⟧ · السلطة حوالي 350 جرام (حوالي كوبايتين قياس)."
             },
             {
               "t": "p",

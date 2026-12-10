@@ -79,7 +79,7 @@ const steps = async c => (await c.locator('ol.steps li').allTextContents()).map(
   (await steps(c)).slice(0, 3).forEach((s, i) => console.log('  step', i + 1, s));
   assert.ok(/^Chicken and beef, rice and mushrooms/.test(await txt(c.locator('summary .ttl'))));
   assert.strictEqual(await txt(c.locator('summary .kcal')), kcal0);
-  assert.ok(/chicken about 90 g · beef about 85 g · brown rice/.test(body), body);
+  assert.ok(/chicken about 90 g · beef about 85 g · brown rice 120 g \(about ⅔ measuring cup, or 6 heaped tablespoons\) · mushrooms about 100 g \(about ⅔ measuring cup\)/.test(body), body);
   assert.ok(/^Chicken breast, from the freezer.*the whole piece is cooked; half of it is yours.*250 g/.test(rows[0].replace(/\s+/g, ' ').trim()), rows[0]);
   assert.ok(/^Lean beef \(topside\), fat cut off.*in place of half the chicken.*115 g.*about 5 small pieces/.test(rows[1].replace(/\s+/g, ' ').trim()), rows[1]);
   assert.ok(/Cut the beef into 3 cm cubes: with a pinch of salt and pepper, they go in beside it for the last 10 minutes \(already cooked at home: the last 4\)/.test(body));

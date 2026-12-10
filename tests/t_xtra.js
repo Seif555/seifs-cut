@@ -12,15 +12,24 @@ async function open(b, lang, when, state) {
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await ctx.route(/\/api\//, r => r.abort());
   await ctx.addInitScript(([s, l]) => {
-    if (localStorage.getItem('seifcut.state.v1')) return;   // a reload keeps what the page saved
+    // the starting progress goes in on the first opening only (#seed): a reload keeps what the page saved
+    if (location.hash !== '#seed' || localStorage.getItem('seifcut.state.v1')) return;
     localStorage.setItem('seifcut.state.v1', JSON.stringify(s));
     localStorage.setItem('seifcut.prefs.v1', JSON.stringify({ lang: l, view: 'plan', theme: 'light' }));
   }, [state || CLEAN, lang]);
   const page = await ctx.newPage(), errs = [];
   await page.clock.install({ time: new Date(when) });
   page.on('pageerror', e => errs.push(e.message));
-  await page.goto(PAGE); await page.waitForTimeout(700);
+  await page.goto(PAGE + '#seed'); await page.waitForTimeout(700);
   return { ctx, page, errs };
+}
+// The page opened again, as after a reload. (Dec 10: in the test browser the seeding script above sometimes finds the
+// saved progress empty when a file:// page loads again, even a blank page with no script of ours, and then put the
+// starting progress back over what the page had saved. So it seeds only on the first opening, and this opens the
+// page again without #seed.)
+async function again(ctx, page) {
+  await page.goto(PAGE); await page.waitForTimeout(700);
+  return page;
 }
 const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem('seifcut.state.v1')));
 // every meal card of the week on screen: its calories, and whether it says Adjusted (and why)
@@ -126,7 +135,7 @@ const none = async page => { const x = (await saved(page)).xtra; return !x || !O
     assert.ok(/Konafa/.test(await page.locator('.wk-slips').first().innerText()), lang + ': in the week\'s day-by-day list');
     // a reload reads it back; junk beside it is dropped
     await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('seifcut.state.v1')); s.xtra['2026-12-06'].bad = { n: 'x', k: 100 }; s.xtra['2026-12-06'].xjunk1 = { n: 'x', k: 0 }; s.xtra['2026-12-06'].xjunk2 = { n: 'x', k: 99999 }; s.xtra.nonsense = { xabcd1: { k: 5 } }; localStorage.setItem('seifcut.state.v1', JSON.stringify(s)); });
-    await page.reload(); await page.waitForTimeout(700);
+    page = await again(ctx, page);
     await page.locator('[data-act="tab"][data-v="plan"]').first().click(); await page.waitForTimeout(300);
     assert.strictEqual(await page.locator('.xt-list li').count(), 1, lang + ': still one after a reload');
     // taken off again (a second tap confirms): the week is the plan's own again
@@ -147,7 +156,7 @@ const none = async page => { const x = (await saved(page)).xtra; return !x || !O
     assert.strictEqual(held.length, 1); assert.deepStrictEqual(st.xtra['2026-12-06'][held[0]], { n: 'Konafa', k: 400, h: 1 });
     assert.ok(/400/.test(await page.locator('.xt-sum').innerText()), lang + ': the day says its calories stay on top');
     assert.ok(!(await week(page)).some(r => r.adj), lang + ': left as they are: no meal is adjusted');
-    await page.reload(); await page.waitForTimeout(700);
+    page = await again(ctx, page);
     assert.strictEqual(await page.locator('.xt-list li').count(), 1, lang + ': still there after a reload');
     assert.ok(!(await week(page)).some(r => r.adj), lang + ': and still no meal adjusted');
     await page.locator('[data-act="tab"][data-v="prog"]').first().click(); await page.waitForTimeout(400);

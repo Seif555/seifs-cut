@@ -101,6 +101,12 @@ clicks through it, and checks what it shows and what it saves. What each test pr
 screenshots to `tests/out/`. They take about 3 minutes in all. They run one at a time because several browsers at once
 slow the page enough for a wait to time out.
 
+In the test browser a real reload of the file:// page can lose what was saved just before it (a blank page with no
+script does the same), and a seeding script that puts the starting progress in "when there is none" can then write it
+back over the saved progress. `t_xtra.js` therefore seeds on the first opening only (`#seed` in the address) and
+opens the page again without it. It can still fail about once in a dozen runs at "still one after a reload": run it
+again before looking for a bug in the page.
+
 | Test | What it checks |
 | --- | --- |
 | `smoke.js` | Every view, in both languages, at four dates (including next week and a Sunday), with no page errors |

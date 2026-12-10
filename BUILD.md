@@ -2,7 +2,13 @@
 
 `index.html` (the website), the offline file and the Claude copy are all the same page, built by `build.py` from the
 files in `src/` and `data/`. A fresh copy of this branch builds an `index.html` byte for byte identical to the one on
-`main`, and a Claude copy identical to the one published as the "Seif's Cut" artifact (Dec 4, 2026).
+`main`.
+
+**The Claude copy is published by hand, so it can be behind the website.** It was last published on Dec 10, 2026, from
+commit `4b2415b` of this branch, as version 64 of the "Seif's Cut" artifact. To see whether it is behind, run
+`git log --oneline 4b2415b..HEAD -- src data`: every commit it lists changed the page after that. Whoever publishes the
+Claude copy again puts the new date, commit and version here. The version before it (63, Dec 4, 2026) is the Claude
+copy that commit `353c9c0` builds, should it ever have to go back.
 
 **How this came about:** until Dec 9, 2026 there was no separate source. The page was one file, and every change was a
 script that edited that file directly (see `history/`). On Dec 9 it was cut into the parts below; from now on change the
@@ -71,7 +77,8 @@ code 1 if not).
   off the website if this branch is ever merged into `main` (merging changes nothing on the page).
 - **Claude copy:** in a claude.ai chat, attach `dist/seifs-cut-artifact.html` and ask Claude to publish it as an update to
   your existing "Seif's Cut" artifact, keeping its link and its runtime capabilities (`db` and `user`) as they are. A new
-  artifact would start with none of your saved progress.
+  artifact would start with none of your saved progress. Then put the date, the commit and the new version in the
+  paragraph at the top of this file.
 - **Offline copy:** send or open `dist/Seifs-Cut-Plan.html` as it is.
 
 ## Tests

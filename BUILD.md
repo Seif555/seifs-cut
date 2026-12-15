@@ -4,11 +4,11 @@
 files in `src/` and `data/`. A fresh copy of this branch builds an `index.html` byte for byte identical to the one on
 `main`.
 
-**The Claude copy is published by hand, so it can be behind the website.** It was last published on Dec 10, 2026, from
-commit `a4497d3` of this branch, as version 65 of the "Seif's Cut" artifact. To see whether it is behind, run
-`git log --oneline a4497d3..HEAD -- src data`: every commit it lists changed the page after that. Whoever publishes the
-Claude copy again puts the new date, commit and version here. The version before it (64, Dec 10, 2026) is the Claude
-copy that commit `4b2415b` builds, should it ever have to go back.
+**The Claude copy is published by hand, so it can be behind the website.** It was last published on Dec 15, 2026, from
+commit `e3aaa09` of this branch, as version 66 of the "Seif's Cut" artifact. To see whether it is behind, run
+`git log --oneline e3aaa09..HEAD -- src data`: every commit it lists changed the page after that. Whoever publishes the
+Claude copy again puts the new date, commit and version here. The version before it (65, Dec 10, 2026) is the Claude
+copy that commit `a4497d3` builds, should it ever have to go back.
 
 **How this came about:** until Dec 9, 2026 there was no separate source. The page was one file, and every change was a
 script that edited that file directly (see `history/`). On Dec 9 it was cut into the parts below; from now on change the

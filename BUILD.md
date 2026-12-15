@@ -105,7 +105,8 @@ In the test browser a real reload of the file:// page can lose what was saved ju
 script does the same), and a seeding script that puts the starting progress in "when there is none" can then write it
 back over the saved progress. `t_xtra.js` therefore seeds on the first opening only (`#seed` in the address) and
 opens the page again without it. It can still fail about once in a dozen runs at "still one after a reload": run it
-again before looking for a bug in the page.
+again before looking for a bug in the page. `t_mm.js` and `t_tm.js` seed the same way and never reload, and `t_ex3.js`
+goes from Progress to the Plan by its tab rather than by a reload.
 
 | Test | What it checks |
 | --- | --- |
@@ -116,9 +117,11 @@ again before looking for a bug in the page.
 | `t_chk.js` | Chicken in place of the shrimp: every cut, the steps, the omega-3 capsule |
 | `t_cu.js` | No "Yesterday's workouts" card; past workouts changed on Progress |
 | `t_dill.js` | Dill's replacements and the "didn't have it" X |
-| `t_ex3.js` | Workouts getting harder by the sessions done, bike and strength apart |
+| `t_ex3.js` | Workouts getting harder by the sessions done, bike and strength apart; a week or more without one takes a week back, six days nothing |
 | `t_mk.js`, `t_mk2.js` | The week's make-up: extra food on its own line; the cards it changes |
+| `t_mm.js` | Several days marked at once on Progress: the days that can be picked, a whole week at once, the bike, the strength circuit, the diet and one meal, what is saved, the numbers after a break, Undo, Arabic |
 | `t_prev.js`, `t_prevex.js` | Yesterday's meal and workout marks on the tab that shows next week's same day |
+| `t_tm.js` | A workout at another time of its day: the choices each day has, the card's new place and timing line, the cards around it (meals, the rice, lights out), the Now/Next line, back to the usual time, Arabic, saved values that make no sense |
 | `t_xtra.js` | "Extra food": the sheet, the step that shows what it would change before anything is saved (add it and adjust the meals, add it and leave them, or not at all), what is saved, the meals that give less for it, next week taking the rest, Progress, a day off the plan, a day of last week |
 
 ## Changing the page

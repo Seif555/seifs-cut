@@ -1949,7 +1949,7 @@
                 "t": "ol",
                 "start": 1,
                 "items": [
-                  "Open the can of ful. Tip half of it into a sieve, rinse it, and put it in a bowl. The other half goes in a small box in the ⟦sw.FstoreE⟧: it's ⟦sw.FnextE⟧ breakfast.",
+                  "Open the can of ful. Tip half of it into a sieve, rinse it, and put it in a bowl. Spoon the other half into a small box with the liquid left in the can, close it, and put it straight in the ⟦sw.FstoreE⟧: it's ⟦sw.FnextE⟧ breakfast.",
                   "Microwave the bowl on high for 2 minutes.",
                   "Mash it lightly with a fork. Squeeze the lemon in, then stir in the garlic, cumin, salt, chili and ⟦oil.n⟧.",
                   "Peel the egg. Put the ⟦qar.n⟧, the egg and the sliced ⟦tc.n⟧ beside the ful.",
@@ -2144,7 +2144,7 @@
                   "While it cooks, the stew: non-stick pan on medium-high, dry. Onion for 3 minutes, then the ⟦gar.cr3⟧ for 1 minute.",
                   "Add the ⟦mus.m⟧ and cook ⟦mus.panC⟧.",
                   "Add the ⟦tom.thes⟧, the 100 g of water, 1 teaspoon cumin, the 1/2 teaspoon of paprika, 1/4 teaspoon salt and a pinch of pepper. Lid on, 10 minutes.",
-                  "Open the ⟦chp.n⟧, tip half of them into a sieve and rinse them. Stir them into the stew for its last 5 minutes. The other half goes in a small box in the ⟦sw.HstoreE⟧: it's ⟦sw.HnextE⟧ lunch.",
+                  "Open the ⟦chp.n⟧, tip half of them into a sieve and rinse them. Stir them into the stew for its last 5 minutes. Spoon the other half into a small box with the liquid left in the can, close it, and put it straight in the ⟦sw.HstoreE⟧: it's ⟦sw.HnextE⟧ lunch.",
                   "Plate: the stew, the sliced ⟦chk.c⟧ on top, and the ⟦cuc.the⟧ sliced on the side.",
                   "Water: the first bottle should be empty by now; finish it with this meal. Fill it again: the second bottle has to be empty by the end of dinner, and it is also what you drink on the bike.",
                   "Vitamin D3 (<bdi lang=\"ar\" dir=\"rtl\">فيتامين د٣</bdi>): if today is a dose day on your prescription, take it now, with this meal."
@@ -3205,7 +3205,7 @@
                 "t": "ol",
                 "start": 1,
                 "items": [
-                  "Take ⟦sw.FprevE⟧ half can of ful out of the ⟦sw.FstoreE⟧.⟦sw.FthawE⟧ Tip it into a sieve, rinse it, and put it in a bowl.",
+                  "Take ⟦sw.FprevE⟧ half can of ful out of the ⟦sw.FstoreE⟧. ⟦sw.FtipE⟧",
                   "Microwave the bowl on high for 2 minutes.",
                   "Mash it lightly with a fork. Squeeze the lemon in, then stir in the garlic, cumin, salt, chili and ⟦oil.n⟧.",
                   "Peel the egg. Put the ⟦qar.n⟧, the egg and the sliced ⟦tc.n⟧ beside the ful.",
@@ -3593,7 +3593,7 @@
                     "the bag (⟦mac.#120⟧ g ⟦mac.n⟧)"
                   ],
                   [
-                    "Tuesday's ⟦chp.n⟧, from the fridge",
+                    "Tuesday's ⟦chp.n⟧, from the freezer",
                     "<bdi lang=\"ar\" dir=\"rtl\">⟦chp.nA⟧</bdi>",
                     "the small box (120 g)"
                   ],
@@ -3726,7 +3726,7 @@
                 "t": "ol",
                 "start": 1,
                 "items": [
-                  "Pack everything in the table into the cooler bag, with the frozen fish at the bottom. It covers all of Friday and Saturday's breakfast.",
+                  "Pack everything in the table into the cooler bag, with the frozen things at the bottom. It covers all of Friday and Saturday's breakfast.",
                   "Take the air fryer.",
                   "If you'll still be at the beach for Saturday's lunch and dinner, also pack: Saturday's ⟦shr.n⟧ bag and 1 bag of ⟦mol.n⟧ from the freezer, 40 g of ⟦ric.n⟧, 1 more can of tuna, ⟦tc.two⟧, 3 lemons, ⟦gar.n6⟧, ⟦ora.one⟧, ⟦yog.bag⟧, 10 g more ⟦oil.n⟧ and the ground coriander.",
                   "At the beach house: the frozen things go straight into the freezer, everything else into the fridge."
@@ -4056,7 +4056,7 @@
                   "Add the ⟦tom.thes⟧, the 100 g of water, 1 teaspoon cumin, the paprika, 1/4 teaspoon salt and a pinch of pepper. Lid on, 10 minutes.",
                   "While the stew cooks, the fish straight from the freezer, no thawing: rinse off the ice and pat it dry. Squeeze the lemon over it, then rub in the ⟦gar.cr2⟧, ⟦dil.th⟧, 1/2 teaspoon cumin, 1/4 teaspoon pepper and 1/4 teaspoon salt.⟦sar.friS⟧",
                   "Fish into the air fryer at 200°C: ⟦mac.n⟧ for ⟦mac.min⟧ minutes⟦sar.friFry⟧; flip halfway. It's done when the flesh flakes.",
-                  "⟦sw.HthawE⟧Tip ⟦sw.HprevE⟧ ⟦chp.n⟧ into a sieve, rinse them, and stir them into the stew for its last 5 minutes.",
+                  "⟦sw.HtipE⟧ Stir them into the stew for its last 5 minutes.",
                   "Plate: the fish, the stew beside it, and the ⟦cuc.the⟧ sliced on the side. No oil in this meal: the fish has its own fat.",
                   "Eat the ⟦ora.the⟧ after the meal.",
                   "Water: the first bottle should be empty by now; finish it with this meal. Fill it again: the second bottle has to be empty by the end of dinner, and it is also what you drink on the bike.",
@@ -7601,7 +7601,7 @@
                 "t": "ol",
                 "start": 1,
                 "items": [
-                  "افتح علبة الفول. صفّي نصها في المصفاية واغسله، وحطه في طبق. النص التاني في علبة صغيرة في ⟦sw.FstoreA⟧: ده فطار ⟦sw.FnextA⟧.",
+                  "افتح علبة الفول. صفّي نصها في المصفاية واغسله، وحطه في طبق. النص التاني حطه بالمية اللي فاضلة في العلبة في علبة صغيرة، اقفلها، ودخّلها ⟦sw.FstoreA⟧ على طول: ده فطار ⟦sw.FnextA⟧.",
                   "الطبق في الميكروويف على أعلى درجة دقيقتين.",
                   "اهرسه شوية بالشوكة. اعصر عليه اللمونة، وقلّب فيه التوم والكمون والملح والشطة و⟦oil.ANA⟧.",
                   "قشّر البيضة. حط ⟦qar.ANA⟧ والبيضة وشرايح ⟦tc.AP⟧ جنب الفول.",
@@ -7777,7 +7777,7 @@
                   "وهي بتستوى، ⟦tom.AsauA⟧: طاسة تيفال على نار متوسطة لعالية، ناشفة. البصل 3 دقايق، وبعدين ⟦gar.cr3A⟧ دقيقة.",
                   "ضيف ⟦mus.ANA⟧ وسيبه ⟦mus.panCA⟧.",
                   "ضيف ⟦tom.ANPA⟧ والـ100 جرام مية ومعلقة الكمون ونص معلقة البابريكا وربع معلقة الملح ورشة فلفل. غطّيها 10 دقايق.",
-                  "افتح علبة ⟦chp.ANA⟧، صفّي نصها في المصفاية و⟦chp.washA⟧. ⟦chp.stirA⟧ في ⟦tom.AsauA⟧ في آخر 5 دقايق. النص التاني في علبة صغيرة في ⟦sw.HstoreA⟧: ده غدا ⟦sw.HnextA⟧.",
+                  "افتح علبة ⟦chp.ANA⟧، صفّي نصها في المصفاية و⟦chp.washA⟧. ⟦chp.stirA⟧ في ⟦tom.AsauA⟧ في آخر 5 دقايق. النص التاني حطه بالمية اللي فاضلة في العلبة في علبة صغيرة، اقفلها، ودخّلها ⟦sw.HstoreA⟧ على طول: ده غدا ⟦sw.HnextA⟧.",
                   "الطبق: ⟦tom.AsauA⟧، وشرايح ⟦chk.AFA⟧ ⟦tom.onA⟧، و⟦cuc.ANA⟧ شرايح على جنب.",
                   "المية: الإزازة الأولى المفروض تكون خلصت؛ خلّصها مع الأكل ده. املاها تاني: الإزازة التانية لازم تخلص مع آخر العشا، وهي اللي هتشرب منها على العجلة.",
                   "فيتامين د٣: لو النهارده يوم جرعة في الروشتة بتاعتك، خدها دلوقتي مع الأكل."
@@ -8776,7 +8776,7 @@
                 "t": "ol",
                 "start": 1,
                 "items": [
-                  "طلّع نص علبة الفول بتاع ⟦sw.FprevA⟧ من ⟦sw.FstoreA⟧.⟦sw.FthawA⟧ صفّيه في المصفاية واغسله، وحطه في طبق.",
+                  "طلّع نص علبة الفول بتاع ⟦sw.FprevA⟧ من ⟦sw.FstoreA⟧. ⟦sw.FtipA⟧",
                   "الطبق في الميكروويف على أعلى درجة دقيقتين.",
                   "اهرسه شوية بالشوكة. اعصر عليه اللمونة، وقلّب فيه التوم والكمون والملح والشطة و⟦oil.ANA⟧.",
                   "قشّر البيضة. حط ⟦qar.ANA⟧ والبيضة وشرايح ⟦tc.AP⟧ جنب الفول.",
@@ -9135,7 +9135,7 @@
                     "الكيس (⟦mac.#120⟧ جرام ⟦mac.nA⟧)"
                   ],
                   [
-                    "⟦chp.nA⟧ التلات، من التلاجة",
+                    "⟦chp.nA⟧ التلات، من الفريزر",
                     "العلبة الصغيرة (120 جرام)"
                   ],
                   [
@@ -9251,7 +9251,7 @@
                 "t": "ol",
                 "start": 1,
                 "items": [
-                  "حط كل حاجة في الجدول في شنطة التلج (الكولمان)، والسمك المجمد تحت خالص. ده بيكفي الجمعة كلها وفطار السبت.",
+                  "حط كل حاجة في الجدول في شنطة التلج (الكولمان)، والحاجات المجمدة تحت خالص. ده بيكفي الجمعة كلها وفطار السبت.",
                   "خد الإير فراير معاك.",
                   "لو هتفضل في البحر لغدا وعشا السبت، ضيف كمان: كيس ⟦shr.n0A⟧ السبت وكيس ⟦mol.n0A⟧ من الفريزر، 40 جرام ⟦ric.nA⟧، علبة تونة كمان، ⟦tc.twoA⟧، 3 لمون، ⟦gar.n6A⟧، ⟦ora.oneA⟧، ⟦yog.bagA⟧، 10 جرام ⟦oil.NA⟧ كمان، والكسبرة الناشفة.",
                   "في بيت البحر: الحاجات المجمدة في الفريزر على طول، والباقي في التلاجة."
@@ -9553,7 +9553,7 @@
                   "ضيف ⟦tom.ANPA⟧ والـ100 جرام مية ومعلقة الكمون والبابريكا وربع معلقة الملح ورشة فلفل. غطّيها 10 دقايق.",
                   "⟦tom.whileA⟧، السمك من الفريزر على طول من غير تسييح: اغسل التلج من عليه ونشّفه. اعصر عليه اللمونة، وبعدين ادعكه ب⟦gar.cr2A⟧ و⟦dil.thA⟧ ونص معلقة الكمون وربع معلقة الفلفل وربع معلقة الملح.⟦sar.friSA⟧",
                   "السمك في الإير فراير على 200 درجة: ⟦mac.ANA⟧ ⟦mac.min⟧ دقيقة⟦sar.friFryA⟧؛ اقلبه في النص. يبقى استوى لما اللحم يتفتفت بسهولة.",
-                  "⟦sw.HthawA⟧صفّي ⟦chp.nA⟧ ⟦sw.HprevA⟧ في المصفاية و⟦chp.washA⟧، و⟦chp.stirA⟧ في ⟦tom.AsauA⟧ في آخر 5 دقايق.",
+                  "⟦sw.HtipA⟧، و⟦chp.stirA⟧ في ⟦tom.AsauA⟧ في آخر 5 دقايق.",
                   "الطبق: السمك، و⟦tom.AsauA⟧ جنبه، و⟦cuc.ANA⟧ شرايح على جنب. مفيش زيت في الوجبة دي: السمك فيه دهونه.",
                   "كُل ⟦ora.ANA⟧ بعد الأكل.",
                   "المية: الإزازة الأولى المفروض تكون خلصت؛ خلّصها مع الأكل ده. املاها تاني: الإزازة التانية لازم تخلص مع آخر العشا، وهي اللي هتشرب منها على العجلة.",
@@ -21437,7 +21437,7 @@
             "120 g"
           ],
           "ri": 16,
-          "step": "Open the ⟦chp.n⟧, tip half of them into a sieve and rinse them. Stir them into the stew for its last 5 minutes. The other half goes in a small box in the ⟦sw.HstoreE⟧: it's ⟦sw.HnextE⟧ lunch.",
+          "step": "Open the ⟦chp.n⟧, tip half of them into a sieve and rinse them. Stir them into the stew for its last 5 minutes. Spoon the other half into a small box with the liquid left in the can, close it, and put it straight in the ⟦sw.HstoreE⟧: it's ⟦sw.HnextE⟧ lunch.",
           "si": 6
         },
         "ar": {
@@ -21447,7 +21447,7 @@
             "120 جرام"
           ],
           "ri": 16,
-          "step": "افتح علبة ⟦chp.ANA⟧، صفّي نصها في المصفاية و⟦chp.washA⟧. ⟦chp.stirA⟧ في ⟦tom.AsauA⟧ في آخر 5 دقايق. النص التاني في علبة صغيرة في ⟦sw.HstoreA⟧: ده غدا ⟦sw.HnextA⟧.",
+          "step": "افتح علبة ⟦chp.ANA⟧، صفّي نصها في المصفاية و⟦chp.washA⟧. ⟦chp.stirA⟧ في ⟦tom.AsauA⟧ في آخر 5 دقايق. النص التاني حطه بالمية اللي فاضلة في العلبة في علبة صغيرة، اقفلها، ودخّلها ⟦sw.HstoreA⟧ على طول: ده غدا ⟦sw.HnextA⟧.",
           "si": 6
         }
       },
@@ -21460,7 +21460,7 @@
             "120 g"
           ],
           "ri": 16,
-          "step": "⟦sw.HthawE⟧Tip ⟦sw.HprevE⟧ ⟦chp.n⟧ into a sieve, rinse them, and stir them into the stew for its last 5 minutes.",
+          "step": "⟦sw.HtipE⟧ Stir them into the stew for its last 5 minutes.",
           "si": 5
         },
         "ar": {
@@ -21470,28 +21470,28 @@
             "120 جرام"
           ],
           "ri": 16,
-          "step": "⟦sw.HthawA⟧صفّي ⟦chp.nA⟧ ⟦sw.HprevA⟧ في المصفاية و⟦chp.washA⟧، و⟦chp.stirA⟧ في ⟦tom.AsauA⟧ في آخر 5 دقايق.",
+          "step": "⟦sw.HtipA⟧، و⟦chp.stirA⟧ في ⟦tom.AsauA⟧ في آخر 5 دقايق.",
           "si": 5
         }
       }
     },
     "swDefault": {
-      "FstoreE": "fridge",
+      "FstoreE": "freezer",
       "FnextE": "Thursday's",
       "FprevE": "Tuesday's",
-      "FthawE": "",
-      "FstoreA": "التلاجة",
+      "FtipE": "Run warm water over the closed box for a few seconds so the frozen block slides out. Rinse it in a sieve under warm water until it comes apart, then put it in a bowl.",
+      "FstoreA": "الفريزر",
       "FnextA": "الخميس",
       "FprevA": "التلات",
-      "FthawA": "",
-      "HstoreE": "fridge",
+      "FtipA": "حط العلبة وهي مقفولة تحت مية دافية ثواني عشان الحتة المتلّجة تطلع منها، وبعدين اغسل الفول في المصفاية بمية دافية لحد ما يتفكك، وحطه في طبق.",
+      "HstoreE": "freezer",
       "HnextE": "Friday's",
       "HprevE": "Tuesday's",
-      "HthawE": "",
-      "HstoreA": "التلاجة",
+      "HtipE": "Run warm water over the closed small box for a few seconds so the frozen block slides out. Rinse ⟦sw.HprevE⟧ ⟦chp.n⟧ in a sieve under warm water until they come apart.",
+      "HstoreA": "الفريزر",
       "HnextA": "الجمعة",
       "HprevA": "التلات",
-      "HthawA": "",
+      "HtipA": "حط العلبة الصغيرة وهي مقفولة تحت مية دافية ثواني عشان الحتة المتلّجة تطلع منها، وبعدين حط ⟦chp.nA⟧ ⟦sw.HprevA⟧ في المصفاية و⟦chp.washA⟧ بمية دافية لحد ما الحبات تفك من بعض",
       "CstoreE": "fridge",
       "CstoreA": "التلاجة",
       "PdayE": "Thursday's",

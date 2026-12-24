@@ -2203,13 +2203,12 @@
     if (cur) {
       [['ful', 'B', 'f', 'F'], ['chp', 'L', 'h', 'H']].forEach(function (x) {
         var kind = x[0], slot = x[1], p = x[2], sk = x[3];
-        var a1 = o[p + '1'], a2 = o[p + '2'], b1 = n[p + '1'], b2 = n[p + '2'];
+        var a1 = o[p + '1'], a2 = o[p + '2'], b2 = n[p + '2'];
         var opened = a1 != null && !isOpen(k, slot, a1), used = a2 != null && !isOpen(k, slot, a2);
         if (!opened || used) { setTodo(kind); delete store[sk]; return; }
         var pt = pend(kind), at = pt ? pt.from : o[p + 'store'];
-        var want = b2 - b1 <= 3 ? 'fridge' : 'freezer';
-        if (at === want) { setTodo(kind); delete store[sk]; }
-        else if (want === 'fridge') { setTodo(kind); store[sk] = 'freezer'; }
+        // Dec 24: the other half is always in the freezer now; only one an older page put in the fridge has to move
+        if (at === 'freezer') { setTodo(kind); delete store[sk]; }
         else { setTodo(kind, at, 'freezer', b2, false); delete store[sk]; }
       });
     }

@@ -118,6 +118,7 @@ goes from Progress to the Plan by its tab rather than by a reload.
 | `t_cu.js` | No "Yesterday's workouts" card; past workouts changed on Progress |
 | `t_dill.js` | Dill's replacements and the "didn't have it" X |
 | `t_ex3.js` | Workouts getting harder by the sessions done, bike and strength apart; a week or more without one takes a week back, six days nothing |
+| `t_half.js` | The half can of ful and of chickpeas: the other half goes straight into the freezer in the can's liquid and comes out with warm water on its day, in both languages, also when the second breakfast is moved to the next day; the beach cooler packs it frozen |
 | `t_mk.js`, `t_mk2.js` | The week's make-up: extra food on its own line; the cards it changes |
 | `t_mm.js` | Several days marked at once on Progress: the days that can be picked, a whole week at once, the bike, the strength circuit, the diet and one meal, what is saved, the numbers after a break, Undo, Arabic |
 | `t_prev.js`, `t_prevex.js` | Yesterday's meal and workout marks on the tab that shows next week's same day |

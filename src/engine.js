@@ -380,17 +380,20 @@ var ENG = (function () {
     var c = {}, f = daysOf('B', arr, ['F']), h = daysOf('L', arr, ['S', 'M']);
     var cd = daysOf('L', arr, ['C'])[0], kd = daysOf('D', arr, ['K'])[0];
     c.f1 = f[0]; c.f2 = f[1]; c.h1 = h[0]; c.h2 = h[1]; c.cd = cd; c.kd = kd;
-    c.fstore = store.F || (f[1] - f[0] <= 3 ? 'fridge' : 'freezer');
-    c.hstore = store.H || (h[1] - h[0] <= 3 ? 'fridge' : 'freezer');
+    // Dec 24: the other half of the can of ful or chickpeas goes straight into the freezer in the can's liquid, however
+    // soon its second meal is: drained and kept in the fridge, it went off before then. A warm rinse frees it on the
+    // day (no microwave: Friday's lunch is at the beach house). A "fridge" is only ever read from an older page's week.
+    c.fstore = store.F || 'freezer';
+    c.hstore = store.H || 'freezer';
     c.cstore = store.C || (cd === 0 ? 'fridge' : 'freezer');
     c.FstoreE = c.fstore; c.FstoreA = storeName(c.fstore, 'ar'); c.FnextE = POSS[f[1]]; c.FnextA = DAY_AR[f[1]];
     c.FprevE = POSS[f[0]]; c.FprevA = DAY_AR[f[0]];
-    c.FthawE = c.fstore === 'freezer' ? ' Microwave it in its box for 1 minute to thaw.' : '';
-    c.FthawA = c.fstore === 'freezer' ? ' سيّحه في علبته في الميكروويف دقيقة.' : '';
+    c.FtipE = c.fstore === 'freezer' ? SW.swDefault.FtipE : 'Tip it into a sieve, rinse it, and put it in a bowl.';
+    c.FtipA = c.fstore === 'freezer' ? SW.swDefault.FtipA : 'صفّيه في المصفاية واغسله، وحطه في طبق.';
     c.HstoreE = c.hstore; c.HstoreA = storeName(c.hstore, 'ar'); c.HnextE = POSS[h[1]]; c.HnextA = DAY_AR[h[1]];
     c.HprevE = POSS[h[0]]; c.HprevA = DAY_AR[h[0]];
-    c.HthawE = c.hstore === 'freezer' ? 'Microwave the small box for 1 minute to thaw. ' : '';
-    c.HthawA = c.hstore === 'freezer' ? 'سيّح العلبة الصغيرة في الميكروويف دقيقة. ' : '';
+    c.HtipE = c.hstore === 'freezer' ? SW.swDefault.HtipE : 'Tip ⟦sw.HprevE⟧ ⟦chp.n⟧ into a sieve and rinse them.';
+    c.HtipA = c.hstore === 'freezer' ? SW.swDefault.HtipA : 'صفّي ⟦chp.nA⟧ ⟦sw.HprevA⟧ في المصفاية و⟦chp.washA⟧';
     c.CstoreE = c.cstore; c.CstoreA = storeName(c.cstore, 'ar');
     c.KdayE = POSS[kd]; c.KdayA = DAY_AR[kd];
     // Nov 25: the 150 g chicken piece is the S lunch's (Tuesday's by default). At Tuesday's 7 PM card it is still in the

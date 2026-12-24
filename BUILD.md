@@ -122,6 +122,7 @@ goes from Progress to the Plan by its tab rather than by a reload.
 | `t_mk.js`, `t_mk2.js` | The week's make-up: extra food on its own line; the cards it changes |
 | `t_mm.js` | Several days marked at once on Progress: the days that can be picked, a whole week at once, the bike, the strength circuit, the diet and one meal, what is saved, the numbers after a break, Undo, Arabic |
 | `t_prev.js`, `t_prevex.js` | Yesterday's meal and workout marks on the tab that shows next week's same day |
+| `t_whole.js` | (Engine only, no browser.) Whole loaves only: no card, other meal or snack bag has half a loaf, and the week's make-up leaves a meal's whole loaf out rather than half; the mackerel is bought raw, and Friday's card says first what to do if it is salted, pickled or smoked |
 | `t_tm.js` | A workout at another time of its day: the choices each day has, the card's new place and timing line, the cards around it (meals, the rice, lights out), the Now/Next line, back to the usual time, Arabic, saved values that make no sense |
 | `t_xtra.js` | "Extra food": the sheet, the step that shows what it would change before anything is saved (add it and adjust the meals, add it and leave them, or not at all), what is saved, the meals that give less for it, next week taking the rest, Progress, a day off the plan, a day of last week |
 

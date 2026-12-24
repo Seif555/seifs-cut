@@ -793,6 +793,9 @@ var ENG = (function () {
       else if (x.t === 'ol' || x.t === 'ul') x.items = x.items.map(txt);
     });
     delete b.kcalNote;
+    // Dec 24: the supermarket's mackerel is sometimes salted, pickled or smoked: already cooked, and very salty. Cooked
+    // and salted again by the steps, it came out burnt and far too salty. The card says first what to do if so.
+    if (!sar && !(subs && subs.mac)) { var olF = firstOl(b); if (olF) olF.items.unshift(en ? '⟦mac.rawChk⟧' : '⟦mac.rawChkA⟧'); }
     // the sardines' calories: the plan's sardine version of this lunch (636), and the week's kind of sardines on top
     if (sar && b.kcal) {
       var k0 = parseInt(b.kcal, 10);
@@ -1059,7 +1062,7 @@ var ENG = (function () {
   // ---------------------------------------------------------------- nutrition: what a card gives, and balancing the week
   // When something is replaced, the week keeps the plan's protein, vitamins and minerals (and its calories) by changing
   // other home meals: a little more or less qareesh or rayeb, a tomato, a cup of yogurt or a piece of fruit more, fruit or
-  // half the bread less, or a few almonds. Office lunches are packed the evening before, and Friday and Saturday's food goes
+  // no bread at one meal, or a few almonds. Office lunches are packed the evening before, and Friday and Saturday's food goes
   // in the beach cooler, so those never change.
   function nzero() { return D.nut.cols.map(function () { return 0; }); }
   function nadd(v, key, mult) { var f = D.nut.foods[key]; if (!f || !mult) return; for (var i = 0; i < v.length; i++) v[i] += f[i] * mult; }
@@ -1125,7 +1128,7 @@ var ENG = (function () {
     return v;
   }
   // What a home card can change, one step at a time: q = 25 g qareesh, r = 50 g rayeb, t = 1 tomato, f = 1 fruit,
-  // b = half the bread, y = 1 cup of yogurt (breakfast and dinner), a = 10 g almonds (breakfast), e = 1 more boiled egg
+  // b = no bread at this meal, y = 1 cup of yogurt (breakfast and dinner), a = 10 g almonds (breakfast), e = 1 more boiled egg
   // (breakfast), k = 1 more can of tuna (the tuna salad). s: +1 adds, -1 takes away.
   function leversOf(b, subs, slot, wide, drop) {
     var out = [], e = ingTable(b), F = D.nut.foods, hasY = false, no = function (g) { return !!(drop && drop.indexOf(g) >= 0); };
@@ -1159,7 +1162,8 @@ var ENG = (function () {
         var dr = subs.ray ? 0 : Math.min(2, Math.floor((g - 100) / 50));
         if (dr > 0) out.push({ t: 'r', s: -1, cap: dr, cost: 1.2, vec: vec(key, -0.5) });
       } else if (t === 'tun' && slot === 'D') out.push({ t: 'k', s: 1, cap: 1, cost: 2, vec: vec(key, g / 100) });
-      else if (t === 'brd' && g >= 80) out.push({ t: 'b', s: -1, cap: 1, cost: 2.5, vec: vec(key, -g / 200) });
+      // Dec 24: never half a loaf (a frozen loaf doesn't break in two neatly): the meal goes without its bread
+      else if (t === 'brd' && g >= 80) out.push({ t: 'b', s: -1, cap: 1, cost: 2.5, vec: vec(key, -g / 100) });
       else if (t === 'oil' && g >= 5 && !/already on|small bottle/.test(plain(r[2]))) out.push({ t: 'o', s: -1, cap: 1, cost: 2, vec: vec(key, -0.05) });
       else if (t === 'ora') {
         out.push({ t: 'f', s: 1, cap: 1, cost: 2, vec: vec(key, 1) });
@@ -1352,7 +1356,7 @@ var ENG = (function () {
   var MKT = {
     en: { amt: function (n, now, was, m) { return n + ': ' + now + ' g' + (m ? ' (' + m + ')' : '') + ' today instead of ' + was + ' g'; },
           cnt: function (n, now, was) { return n + ': ' + now + ' today instead of ' + was; },
-          brd: function (n) { return n + ': half today'; }, fPlus: function (more) { return more; }, fMinus: function (the) { return 'No ' + the + ' today'; },
+          brd: function (n) { return n + ': none today'; }, fPlus: function (more) { return more; }, fMinus: function (the) { return 'No ' + the + ' today'; },
           tom: function (n) { return '1 more ' + n; }, alm: function (g, c, n) { return 'Add ' + g + ' g ' + n + ' (' + c + ')'; }, yog: function (bag) { return 'Add ' + bag; },
           sAlm: function (g, c, n) { return 'Changed: eat the ' + g + ' g of ' + n + ' (' + c + ') with this meal.'; },
           sAlmMore: function (g, c, was, n) { return 'Changed: use ' + g + ' g of ' + n + ' today (' + c + '), not ' + was + ' g.'; },
@@ -1362,14 +1366,14 @@ var ENG = (function () {
           oil: function (n) { return n + ': 1 teaspoon (5 g) less'; },
           sOil: function (n, left) { return left ? 'Changed today: only 1 teaspoon (5 g) of ' + n + '; the salad goes without it.' : 'Changed today: no ' + n + ' in this meal; skip it in the steps below.'; },
           sOilDone: function (n, left) { return left ? 'Changed today: only 1 teaspoon (5 g) of ' + n + ', for the cooking; the salad goes without it (the steps below already say so).' : 'Changed today: no ' + n + ' in this meal (the steps below already leave it out).'; },
-          sBrd: 'Changed today: take only half of the bread out of the freezer (it cuts easily while frozen); the other half stays in.',
+          sBrd: 'Changed today: no bread with this meal; it stays in the freezer.',
           egg: '1 more boiled egg', tun: '1 more can of tuna',
           sEgg: function (n) { return n === 2 ? 'Changed today: 2 eggs, not 1. Both go in the egg boiler when you wake up; peel both.' : 'Changed today: ' + n + ' eggs, not ' + (n - 1) + '. All ' + n + ' go in the egg boiler when you wake up; peel them all.'; },
           sTun: 'Changed today: 2 cans of tuna, not 1. Open and drain both the same way, and put all of it on top.',
           wake: function (n) { return n + ' eggs in the egg boiler today, not ' + (n - 1) + ': the extra one is for breakfast'; } },
     ar: { amt: function (n, now, was, m) { return n + ': ' + now + ' جرام' + (m ? ' (' + m + ')' : '') + ' النهارده بدل ' + was + ' جرام'; },
           cnt: function (n, now, was) { return n + ': ' + now + ' النهارده بدل ' + was; },
-          brd: function (n) { return n + ': النص بس النهارده'; }, fPlus: function (more) { return more; }, fMinus: function (the) { return 'من غير ' + the + ' النهارده'; },
+          brd: function (n) { return n + ': مش النهارده'; }, fPlus: function (more) { return more; }, fMinus: function (the) { return 'من غير ' + the + ' النهارده'; },
           tom: function (n) { return n + ' زيادة'; }, alm: function (g, c, n) { return 'زوّد ' + g + ' جرام ' + n + ' (' + c + ')'; }, yog: function (bag) { return 'زوّد ' + bag; },
           sAlm: function (g, c, n) { return 'متغيّر: كُل الـ' + g + ' جرام ' + n + ' (' + c + ') مع الأكل ده.'; },
           sAlmMore: function (g, c, was, n) { return 'متغيّر: استخدم ' + g + ' جرام ' + n + ' النهارده (' + c + ')، مش ' + was + ' جرام.'; },
@@ -1379,7 +1383,7 @@ var ENG = (function () {
           oil: function (n) { return n + ': معلقة صغيرة (5 جرام) أقل'; },
           sOil: function (n, left) { return left ? 'متغيّر النهارده: معلقة صغيرة بس (5 جرام) ' + n + '؛ والسلطة من غيره.' : 'متغيّر النهارده: من غير ' + n + ' في الأكل ده؛ اتخطاه في الخطوات اللي تحت.'; },
           sOilDone: function (n, left) { return left ? 'متغيّر النهارده: معلقة صغيرة بس (5 جرام) ' + n + ' للطبخ؛ والسلطة من غيره (الخطوات اللي تحت مكتوبة كده).' : 'متغيّر النهارده: من غير ' + n + ' في الأكل ده (الخطوات اللي تحت من غيره).'; },
-          sBrd: 'متغيّر النهارده: طلّع نص العيش بس من الفريزر (بيتقطع بسهولة وهو متلّج)؛ والنص التاني يفضل جوه.',
+          sBrd: 'متغيّر النهارده: من غير عيش في الأكل ده؛ يفضل في الفريزر.',
           egg: 'بيضة مسلوقة زيادة', tun: 'علبة تونة زيادة',
           sEgg: function (n) { return n === 2 ? 'متغيّر النهارده: بيضتين بدل بيضة. الاتنين يدخلوا سلاقة البيض أول ما تصحى؛ وقشّر الاتنين.' : 'متغيّر النهارده: ' + n + ' بيضات بدل ' + (n - 1 === 2 ? 'بيضتين' : n - 1) + '. كلهم يدخلوا سلاقة البيض أول ما تصحى؛ وقشّرهم كلهم.'; },
           sTun: 'متغيّر النهارده: علبتين تونة بدل علبة. افتح وصفّي الاتنين بنفس الطريقة، وحط التونة كلها فوق.',
@@ -1463,10 +1467,12 @@ var ENG = (function () {
     if (mk.b) {
       var ib = ri('brd');
       if (ib >= 0) {
-        var amt = e.amts[ib] || 90, half = Math.round(amt / 2), rowB = e.rows[ib];
-        e.mkAdd[ib] = -half;
-        rowB[en ? 2 : 1] = F(en ? '⟦brd.half⟧' : '⟦brd.halfA⟧');
-        if (rowB.length > (en ? 3 : 2)) rowB[en ? 3 : 2] = half + (en ? ' g' : ' جرام');
+        var amt = e.amts[ib] || 90, rowB = e.rows[ib], heat = F(en ? '⟦brd.heat⟧' : '⟦brd.heatA⟧');
+        e.mkAdd[ib] = -amt;
+        rowB[en ? 2 : 1] = en ? 'none today' : 'مش النهارده';
+        if (rowB.length > (en ? 3 : 2)) rowB[en ? 3 : 2] = '';
+        // its warming step says so in place (same place, so the fruit steps' places still hold)
+        ol.items = ol.items.map(function (x) { return x === heat ? (en ? 'No bread with this meal today.' : 'من غير عيش في الأكل ده النهارده.') : x; });
         items.push(M.brd(F(en ? '⟦brd.N⟧' : '⟦brd.NA⟧')));
         first.push(M.sBrd);
       }

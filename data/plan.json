@@ -12142,14 +12142,16 @@
         "N2": "Mackerel",
         "T": "Mackerel",
         "n": "mackerel",
-        "shopAmt": "1 piece of 120 g",
+        "shopAmt": "1 piece of 120 g, raw (not salted, pickled or smoked)",
         "pcs": "1 piece",
         "min": "16–18",
         "NA": "ماكريل، فيليه أو شريحة",
         "nA": "ماكريل",
         "ANA": "الماكريل",
-        "shopAmtA": "حتة 120 جرام",
-        "pcsA": "حتة"
+        "shopAmtA": "حتة 120 جرام، نيّة (مش مملحة ولا مخللة ولا مدخنة)",
+        "pcsA": "حتة",
+        "rawChk": "First, look at the mackerel: it should be raw. If it's salted, pickled or smoked, it's already cooked and very salty: leave out every bit of salt below, skip the air fryer, and eat about 80 g of it as it is, with the lemon squeezed over it.",
+        "rawChkA": "الأول بص على الماكريل: المفروض يكون ني. لو مملح أو مخلل أو مدخن، يبقى مستوي ومالح جدًا: متحطش أي ملح من اللي تحت، ومتدخلوش الإير فراير، وكُل حوالي 80 جرام منه زي ما هو، واعصر عليه اللمونة."
       },
       "alts": [
         {
@@ -17273,7 +17275,7 @@
           "label": "",
           "title": "Shakshuka and ⟦qar.n⟧",
           "arName": "<bdi lang=\"ar\" dir=\"rtl\">شكشوكة و⟦qar.nA⟧</bdi>",
-          "kcal": "480 kcal",
+          "kcal": "600 kcal",
           "kcalNote": "",
           "note": "",
           "body": [
@@ -17345,8 +17347,8 @@
                 [
                   "⟦brd.N⟧, from the freezer",
                   "<bdi lang=\"ar\" dir=\"rtl\">⟦brd.NA⟧</bdi>",
-                  "⟦brd.half⟧",
-                  "45 g"
+                  "⟦brd.one⟧",
+                  "90 g"
                 ]
               ],
               "tags": [
@@ -17369,7 +17371,7 @@
                 null,
                 null,
                 100,
-                45
+                90
               ]
             },
             {
@@ -17380,7 +17382,7 @@
                 "Non-stick pan on medium with the ⟦oil.n⟧: the onion and pepper for 4–5 minutes, stirring, until soft.",
                 "In go the ⟦tom.thes⟧, the cumin and a pinch of salt and pepper: 6–8 minutes, stirring now and then, until it is a thick sauce.",
                 "Make 2 hollows in the sauce with a spoon and crack an egg into each. Lid on, low heat, 4–6 minutes, until the whites are set.",
-                "Bread: take half a loaf out of the freezer (it cuts easily while frozen) and warm it: 20 seconds in the microwave. The other half goes back in.",
+                "⟦brd.heat⟧",
                 "Plate: the shakshuka, the ⟦qar.n⟧ beside it, and the bread."
               ]
             }
@@ -17391,7 +17393,7 @@
           "label": "",
           "title": "شكشوكة و⟦qar.nA⟧",
           "arName": "",
-          "kcal": "480 سعر",
+          "kcal": "600 سعر",
           "kcalNote": "",
           "note": "",
           "body": [
@@ -17453,8 +17455,8 @@
                 ],
                 [
                   "⟦brd.NA⟧، من الفريزر",
-                  "⟦brd.halfA⟧",
-                  "45 جرام"
+                  "⟦brd.oneA⟧",
+                  "90 جرام"
                 ]
               ],
               "tags": [
@@ -17477,7 +17479,7 @@
                 null,
                 null,
                 100,
-                45
+                90
               ]
             },
             {
@@ -17488,7 +17490,7 @@
                 "طاسة تيفال على نار متوسطة ب⟦oil.ANA⟧: البصل والفلفل 4–5 دقايق وانت بتقلّب، لحد ما يدبلوا.",
                 "ضيف ⟦tom.ANA⟧ والكمون ورشة ملح وفلفل: 6–8 دقايق، وقلّب كل شوية، لحد ما تبقى صلصة تقيلة.",
                 "اعمل حفرتين في الصلصة بالمعلقة، واكسر بيضة في كل حفرة. غطّيها، على نار هادية، 4–6 دقايق لحد ما بياض البيض يستوي.",
-                "العيش: طلّع نص رغيف من الفريزر (بيتقطع بسهولة وهو متلّج) وسخّنه 20 ثانية في الميكروويف. والنص التاني يرجع الفريزر.",
+                "⟦brd.heatA⟧",
                 "الطبق: الشكشوكة، و⟦qar.ANA⟧ جنبها، والعيش."
               ]
             }
@@ -17501,7 +17503,7 @@
           "label": "",
           "title": "Omelette with ⟦mus.m⟧ and onion",
           "arName": "<bdi lang=\"ar\" dir=\"rtl\">أومليت ب⟦mus.ANA⟧ والبصل</bdi>",
-          "kcal": "495 kcal",
+          "kcal": "615 kcal",
           "kcalNote": "",
           "note": "",
           "body": [
@@ -17567,8 +17569,8 @@
                 [
                   "⟦brd.N⟧, from the freezer",
                   "<bdi lang=\"ar\" dir=\"rtl\">⟦brd.NA⟧</bdi>",
-                  "⟦brd.half⟧",
-                  "45 g"
+                  "⟦brd.one⟧",
+                  "90 g"
                 ],
                 [
                   "⟦tom.N⟧",
@@ -17603,7 +17605,7 @@
                 null,
                 null,
                 100,
-                45,
+                90,
                 120,
                 100
               ]
@@ -17615,7 +17617,7 @@
                 "⟦mus.M⟧: ⟦mus.pan0⟧, ⟦mus.panD⟧.",
                 "Turn it down to medium, and add the ⟦oil.n⟧ and the onion: 3–4 minutes, until soft.",
                 "Beat the eggs in a bowl with a pinch of salt, pepper and thyme, and pour them over. Lid on, low heat, 3–4 minutes, until set on top. Fold it in half.",
-                "Bread: take half a loaf out of the freezer (it cuts easily while frozen) and warm it: 20 seconds in the microwave. The other half goes back in.",
+                "⟦brd.heat⟧",
                 "Plate: the omelette, the ⟦qar.n⟧ beside it, and the ⟦tc.n⟧ sliced."
               ]
             }
@@ -17626,7 +17628,7 @@
           "label": "",
           "title": "أومليت ب⟦mus.ANA⟧ والبصل",
           "arName": "",
-          "kcal": "495 سعر",
+          "kcal": "615 سعر",
           "kcalNote": "",
           "note": "",
           "body": [
@@ -17683,8 +17685,8 @@
                 ],
                 [
                   "⟦brd.NA⟧، من الفريزر",
-                  "⟦brd.halfA⟧",
-                  "45 جرام"
+                  "⟦brd.oneA⟧",
+                  "90 جرام"
                 ],
                 [
                   "⟦tom.NA⟧",
@@ -17717,7 +17719,7 @@
                 null,
                 null,
                 100,
-                45,
+                90,
                 120,
                 100
               ]
@@ -17729,7 +17731,7 @@
                 "⟦mus.ANA⟧: ⟦mus.pan0A⟧، ⟦mus.panDA⟧.",
                 "وطّي النار لمتوسطة، وضيف ⟦oil.ANA⟧ والبصل: 3–4 دقايق لحد ما يدبل.",
                 "اخفق البيض في طبق مع رشة ملح وفلفل وزعتر، وصبّه فوقهم. غطّيها، على نار هادية، 3–4 دقايق لحد ما يستوي من فوق. واقفله نصين.",
-                "العيش: طلّع نص رغيف من الفريزر (بيتقطع بسهولة وهو متلّج) وسخّنه 20 ثانية في الميكروويف. والنص التاني يرجع الفريزر.",
+                "⟦brd.heatA⟧",
                 "الطبق: الأومليت، و⟦qar.ANA⟧ جنبه، و⟦tc.A⟧ شرايح."
               ]
             }
@@ -20993,7 +20995,7 @@
           "label": "",
           "title": "⟦qar.T⟧ sandwich",
           "arName": "<bdi lang=\"ar\" dir=\"rtl\">ساندويتش ⟦qar.nA⟧</bdi>",
-          "kcal": "175 kcal",
+          "kcal": "295 kcal",
           "kcalNote": "",
           "note": "",
           "body": [
@@ -21009,8 +21011,8 @@
                 [
                   "⟦brd.N⟧, from the freezer",
                   "<bdi lang=\"ar\" dir=\"rtl\">⟦brd.NA⟧</bdi>",
-                  "⟦brd.half⟧",
-                  "45 g"
+                  "⟦brd.one⟧",
+                  "90 g"
                 ],
                 [
                   "⟦qar.N⟧",
@@ -21045,7 +21047,7 @@
                 null
               ],
               "amts": [
-                45,
+                90,
                 50,
                 100,
                 null,
@@ -21066,7 +21068,7 @@
           "label": "",
           "title": "ساندويتش ⟦qar.nA⟧",
           "arName": "",
-          "kcal": "175 سعر",
+          "kcal": "295 سعر",
           "kcalNote": "",
           "note": "",
           "body": [
@@ -21080,8 +21082,8 @@
               "rows": [
                 [
                   "⟦brd.NA⟧، من الفريزر",
-                  "⟦brd.halfA⟧",
-                  "45 جرام"
+                  "⟦brd.oneA⟧",
+                  "90 جرام"
                 ],
                 [
                   "⟦qar.NA⟧",
@@ -21112,7 +21114,7 @@
                 null
               ],
               "amts": [
-                45,
+                90,
                 50,
                 100,
                 null,
@@ -21312,8 +21314,8 @@
           "block": "sqar",
           "mins": 0,
           "pack": {
-            "en": "Pack: a ⟦qar.n⟧ sandwich, made now: half a loaf from the freezer (it cuts easily while frozen), opened, with the ⟦qar.#50⟧ g of ⟦qar.n⟧, a pinch of pepper and mint, and the ⟦cuc.the⟧ sliced inside. Wrap it.",
-            "ar": "جهّز: ساندويتش ⟦qar.nA⟧ تعمله دلوقتي: نص رغيف من الفريزر (بيتقطع بسهولة وهو متلّج)، تفتحه وتحط فيه الـ⟦qar.#50⟧ جرام ⟦qar.nA⟧ ورشة فلفل ونعناع و⟦cuc.ANA⟧ شرايح. ولفّه."
+            "en": "Pack: a ⟦qar.n⟧ sandwich, made now: a loaf from the freezer, 20 seconds in the microwave so it opens, with the ⟦qar.#50⟧ g of ⟦qar.n⟧, a pinch of pepper and mint, and the ⟦cuc.the⟧ sliced inside. Wrap it.",
+            "ar": "جهّز: ساندويتش ⟦qar.nA⟧ تعمله دلوقتي: رغيف من الفريزر، 20 ثانية في الميكروويف عشان يتفتح، وتحط فيه الـ⟦qar.#50⟧ جرام ⟦qar.nA⟧ ورشة فلفل ونعناع و⟦cuc.ANA⟧ شرايح. ولفّه."
           }
         }
       ],

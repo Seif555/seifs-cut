@@ -70,7 +70,8 @@ var ENG = (function () {
   function rnd(ing, x) { var q = (ING[ing] && ING[ing].rnd) || 5; return q === 5 ? r5(x) : Math.max(q, Math.round(x / q) * q); }
   function factor(ing, alt) { return alt && (alt.mode === 'kcal' || alt.mode === 'cups') ? ING[ing].k / alt.k : 1; }
   // cups: whole cups only (Greek yogurt in place of qareesh), as close to the calories as whole cups get, at least one
-  function wholeCups(ing, alt, g) { return Math.max(1, Math.round(g * factor(ing, alt) / alt.g)) * alt.g; }
+  // (Dec 24) alt.max: never more than that many cups for one line (one big cup of low-fat yogurt where the plan has qareesh)
+  function wholeCups(ing, alt, g) { var n = Math.max(1, Math.round(g * factor(ing, alt) / alt.g)); return (alt.max ? Math.min(alt.max, n) : n) * alt.g; }
   // Nov 26: piece for piece (a pepper or a carrot for each tomato or cucumber): the same number of pieces, at the new piece's weight
   function pieces(ing, g) { return Math.max(1, Math.round(g / (ING[ing].pcg || g || 1))); }
   function scaled(ing, alt, g) {
@@ -137,14 +138,17 @@ var ENG = (function () {
     return lang === 'en' ? 'about 1½ glasses' : 'حوالي كوباية ونص';
   }
   var GCUP = 170;
-  function cups(g, lang, whole) {
+  // alt (Dec 24): the yogurt in use, for its cup's size (alt.g) and what its cup is called (alt.cupW: "big cup")
+  function cups(g, lang, whole, alt) {
+    var per = (alt && alt.g) || GCUP, W = alt && alt.cupW;
     // whole cups are counted, not guessed: "1 cup", "2 cups"
     if (whole) {
-      var c = Math.max(1, Math.round(g / GCUP));
+      var c = Math.max(1, Math.round(g / per));
+      if (W) return lang === 'en' ? c + ' ' + W.en[c > 1 ? 1 : 0] : c === 1 ? W.ar[0] : c === 2 ? W.ar[1] : c + ' ' + (c <= 10 ? W.ar[2] : W.ar[0]);
       if (lang === 'en') return c + ' cup' + (c > 1 ? 's' : '');
       return c === 1 ? 'علبة' : c === 2 ? 'علبتين' : c + (c <= 10 ? ' علب' : ' علبة');
     }
-    var q = Math.max(0.25, Math.round(g / GCUP * 4) / 4), w = Math.floor(q), fr = q - w;
+    var q = Math.max(0.25, Math.round(g / per * 4) / 4), w = Math.floor(q), fr = q - w;
     if (lang === 'en') return 'about ' + (w || '') + (fr === 0.25 ? '¼' : fr === 0.5 ? '½' : fr === 0.75 ? '¾' : '') + ' cup' + (q > 1 ? 's' : '');
     var fa = fr === 0.25 ? 'ربع' : fr === 0.5 ? 'نص' : fr === 0.75 ? 'تلت ربع' : '';
     if (!w) return 'حوالي ' + fa + ' علبة';
@@ -155,7 +159,7 @@ var ENG = (function () {
   function measure(ing, alt, g, lang) {
     var en = lang === 'en', n;
     if (!(g > 0)) return '';
-    if (ing === 'qar') return isGreek('qar', alt) ? cups(g, lang, alt.mode === 'cups') : tbsp(g, lang, true);
+    if (ing === 'qar') return isGreek('qar', alt) ? cups(g, lang, alt.mode === 'cups', alt) : tbsp(g, lang, true);
     if (ing === 'yog') return isGreek('yog', alt) ? cups(g, lang, true) : alt && alt.id === 'rayeb' ? glass(g, lang, true) : whole(g / 150, lang, ['cup', 'cups', 'علبة', 'علبتين', 'علب']);
     if (ing === 'ray') return glass(g, lang, true);
     if (ing === 'alm') return countOf('alm', alt, g, lang);
@@ -164,7 +168,7 @@ var ENG = (function () {
     if (ing === 'len') { n = Math.max(1, Math.round(g / 17)); return en ? 'about ' + n + ' heaped tablespoons' : 'حوالي ' + n + ' معالق كبيرة مليانة'; }
     // Nov 25: the rest, so every choice in a replacement sheet says it in things you can count or scoop
     var id = alt ? alt.id : '';
-    if (ing === 'chk' || (ing === 'shr' && id === 'chicken')) {
+    if (ing === 'chk' || (ing === 'shr' && (id === 'chicken' || id === 'chkplain'))) {
       if (id === 'turkey' || id === 'beef') return '';   // sold as one piece of any size: weighed
       if (id === 'thigh') return approx(g / 100, lang, ['thigh', 'thighs', 'ورك', 'وركين', 'وراك']);
       // a breast or a leg is cut to the plan's piece: about how much of one
@@ -231,11 +235,42 @@ var ENG = (function () {
     if (lang === 'en') return n + ' ' + (n === 1 ? u[0] : u[1]);
     return n === 1 ? u[2] : n === 2 ? u[3] : n + ' ' + (n <= 10 ? u[4] : u[2]);
   }
-  function isGreek(ing, alt) { return !!(alt && /^greek/.test(alt.id) && (ing === 'qar' || ing === 'yog')); }
-  function cupsShop(g, per, lang) {
-    var n = Math.max(1, Math.round(g / per));
+  // yogurt by the cup: Greek yogurt, or (Dec 24) any yogurt that stands in for the qareesh in whole cups
+  function isGreek(ing, alt) { return !!(alt && (ing === 'qar' || ing === 'yog') && (/^greek/.test(alt.id) || (ing === 'qar' && alt.mode === 'cups'))); }
+  function cupsShop(g, per, lang, alt) {
+    var n = Math.max(1, Math.round(g / per)), W = alt && alt.cupW;
+    if (W) return lang === 'en' ? n + ' ' + W.en[n === 1 ? 0 : 1] + ' of ' + per + ' g' : (n === 1 ? W.ar[0] : n === 2 ? W.ar[1] : n + ' ' + (n <= 10 ? W.ar[2] : W.ar[0])) + '، ' + per + ' جرام العلبة';
     if (lang === 'en') return n + (n === 1 ? ' cup of ' : ' cups of ') + per + ' g';
     return (n === 1 ? 'علبة' : n === 2 ? 'علبتين' : n + (n <= 10 ? ' علب' : ' علبة')) + '، ' + per + ' جرام العلبة';
+  }
+  // ---- Dec 24: the week's chicken top-up. When the replacements in use leave the week short of protein and one of them
+  // says to make that up with chicken (alt.top), every chicken piece of the week is the same few grams bigger (add.up,
+  // worked out by topUp): the plan's own pieces, and the piece of a chicken that stands in for the shrimp (alt.up).
+  function upOn(ing, alt) { return ing === 'chk' ? !(alt && (alt.plus || alt.mode === 'part')) : ing === 'shr' ? !!(alt && alt.up) : false; }
+  // how many of the week's pieces an amount written "200" or "200+250+250+150" stands for (0: it is not one of them)
+  var UP_RAW = { chk: { 150: 1, 200: 1, 250: 1 }, shr: { 200: 1 } }, UP_COOKED = { chk: { 110: 1, 145: 1, 180: 1 }, shr: { 130: 1 } };
+  function upParts(ing, rest, set) {
+    var ps = String(rest).split('+'), S = (set || UP_RAW)[ing];
+    if (!S) return 0;
+    for (var i = 0; i < ps.length; i++) if (!S[ps[i]]) return 0;
+    return ps.length;
+  }
+  // Air-fryer and defrost minutes by the piece's weight: the plan's own numbers at 150, 200 and 250 g (and at 400 g for
+  // two pieces defrosted together), and on from there for a bigger piece. "cnt": about how many breasts that weight is.
+  function fryLo(g) { return Math.round(11 + g / 50); }
+  function dfrLo(g) { return Math.round(2.6 + g / 90); }
+  var BYW = /^(fryLo|fryHi|fry|flip|dfrLo|dfrHi|dfr|cnt)(\d+(?:\+\d+)*)$/;
+  function byWeight(kind, g, lang) {
+    if (kind === 'cnt') return measure('chk', null, g, lang);
+    var f = fryLo(g), d = dfrLo(g);
+    return kind === 'fry' ? f + '–' + (f + 2) : kind === 'fryLo' ? String(f) : kind === 'fryHi' ? String(f + 2) : kind === 'flip' ? String(Math.ceil((f + 1) / 2))
+      : kind === 'dfr' ? d + '–' + (d + 1) : kind === 'dfrLo' ? String(d) : String(d + 1);
+  }
+  // "about 4½ breasts", for the week's chicken on Saturday's list (a breast is one side of a chicken, about 200 g)
+  function breasts(g, lang) {
+    var q = Math.max(0.5, Math.ceil(g / 200 * 2 - 0.15) / 2), w = Math.floor(q), h = q > w;
+    if (lang === 'en') return 'about ' + (w || '') + (h ? '½' : '') + ' ' + (q > 1 ? 'breasts' : 'breast');
+    return 'حوالي ' + (w === 0 ? 'نص صدر' : w === 1 ? 'صدر' + (h ? '' : ' واحد') : w === 2 ? 'صدرين' : w + ' صدور') + (h && w > 0 ? ' ونص' : '');
   }
   function shopW(g, lang) {
     if (g >= 1000) { var kg = (Math.ceil(g / 100) / 10).toFixed(1).replace(/\.0$/, ''); return lang === 'en' ? kg + ' kg' : kg + ' كيلو'; }
@@ -267,6 +302,13 @@ var ENG = (function () {
         if (ing === 'tc') return pairOf(f, subs);
         if (!ING[ing]) return m;
         var alt = subs ? subs[ing] : null, c = f.charAt(0), rest = f.slice(1), ad = add && add[ing] || 0;
+        // (Dec 24) the week's chicken top-up, on each of the week's pieces
+        var up = add && add.up && upOn(ing, alt) ? add.up : 0, bw;
+        if ((ing === 'chk' || ing === 'shr') && (bw = BYW.exec(f))) {
+          var ws = bw[2].split('+');
+          return byWeight(bw[1], ws.reduce(function (a, x) { return a + +x; }, 0) + up * ws.length, lang);
+        }
+        if (up && ing === 'chk' && (f === 'wkCnt' || f === 'wkCntA')) return alt ? '' : (lang === 'en' ? ', ' : '، ') + breasts(850 + 4 * up, lang);
         // Dec 10: "+180", after a food's cooked weight: the cooked weight of what shares the plate with it (" · beef
         // about 85 g"); nothing when nothing does
         if (c === '+') {
@@ -275,13 +317,13 @@ var ENG = (function () {
           return lang === 'en' ? ' · ' + alt.plus.c.en + ' about ' + pc + ' g' : ' · ' + alt.plus.c.ar + ' حوالي ' + pc + ' جرام';
         }
         if (title && alt && alt.f && alt.f[f + '^'] != null) return alt.f[f + '^'];
-        if (c === '#') return String(partsOf(ing, alt, rest) + ad);
-        if (c === '%') return String(cooked(ing, alt, +rest));
-        if (c === '@') return isGreek(ing, alt) ? cups(partsOf(ing, alt, rest) + ad, lang, alt.mode === 'cups') : tbsp(partsOf(ing, alt, rest) + ad, lang, !!(alt && alt.mode === 'kcal'));
+        if (c === '#') return String(partsOf(ing, alt, rest) + ad + (up ? up * upParts(ing, rest) : 0));
+        if (c === '%') return String(cooked(ing, alt, +rest) + (up && upParts(ing, rest, UP_COOKED) ? r5(up * ((alt && alt.y) || ING[ing].y || 1)) : 0));
+        if (c === '@') return isGreek(ing, alt) ? cups(partsOf(ing, alt, rest) + ad, lang, alt.mode === 'cups', alt) : tbsp(partsOf(ing, alt, rest) + ad, lang, !!(alt && alt.mode === 'kcal'));
         if (c === '!') return glass(partsOf(ing, alt, rest) + ad, lang, !!(alt && alt.mode === 'kcal') || !!ad);
         if (c === '^') return countOf(ing, alt, partsOf(ing, alt, rest) + ad, lang);
         // a week of Greek yogurt in whole cups is bought by the cup
-        if (c === '~') return alt && alt.mode === 'cups' ? cupsShop(partsOf(ing, alt, rest) + ad, alt.g, lang) : shopW(partsOf(ing, alt, rest) + ad, lang);
+        if (c === '~') return alt && alt.mode === 'cups' ? cupsShop(partsOf(ing, alt, rest) + ad, alt.g, lang, alt) : shopW(partsOf(ing, alt, rest) + ad, lang);
         if (ad && ing === 'ray' && f === 'bowl') return String(+field(ing, f, alt) + ad);
         return field(ing, f, alt);
       });
@@ -668,8 +710,8 @@ var ENG = (function () {
     if (acc.brd) row('⟦brd.N⟧, from the freezer', '⟦brd.NA⟧', (acc.brd === 1 ? '⟦brd.one⟧' : '⟦brd.two⟧') + ' (about ' + 90 * acc.brd + ' g)', '⟦brd.NA⟧، من الفريزر', (acc.brd === 1 ? '⟦brd.oneA⟧' : '⟦brd.twoA⟧') + ' (حوالي ' + 90 * acc.brd + ' جرام)');
     if (acc.mus) row('⟦mus.N⟧', '⟦mus.NA⟧', acc.mus === 1 ? '⟦mus.one⟧ (⟦mus.g1⟧)' : acc.mus === 2 ? '⟦mus.two⟧ (⟦mus.g2⟧)' : acc.mus + ' × ⟦mus.one⟧ (⟦mus.g1⟧ each)', '⟦mus.NA⟧',
       acc.mus === 1 ? '⟦mus.oneA⟧ (⟦mus.g1A⟧)' : acc.mus === 2 ? '⟦mus.twoA⟧ (⟦mus.g2A⟧)' : acc.mus + ' × ⟦mus.oneA⟧ (⟦mus.g1A⟧ كل واحدة)');
-    if (acc.tuna) row('⟦tun.N⟧', '⟦tun.NA⟧', n2(acc.tuna, '1 can', 'cans', 'علبة', 'علبتين') + ' (about 130 g drained' + (acc.tuna > 1 ? ' each)' : ')'), '⟦tun.NA⟧',
-      n2(acc.tuna, '', '', 'علبة', 'علبتين') + ' (حوالي 130 جرام مصفّية' + (acc.tuna > 1 ? ' كل علبة)' : ')'));
+    if (acc.tuna) row('⟦tun.N⟧', '⟦tun.NA⟧', n2(acc.tuna, '1 can', 'cans', 'علبة', 'علبتين') + ' (about ⟦tun.#130⟧ g drained' + (acc.tuna > 1 ? ' each)' : ')'), '⟦tun.NA⟧',
+      n2(acc.tuna, '', '', 'علبة', 'علبتين') + ' (حوالي ⟦tun.#130⟧ جرام مصفّية' + (acc.tuna > 1 ? ' كل علبة)' : ')'));
     // Nov 26: with a pepper or a carrot in place of the tomatoes, the same number of them
     var tm = acc.tomM || 0, ts = acc.tomS || 0;
     if ((tm || ts) && subs.tom) row('⟦tom.NP⟧', '⟦tom.NA⟧', (tm + ts) + '⟦tom.sfx⟧ (about ' + (tm + ts) * (subs.tom.pcg || 120) + ' g)', '⟦tom.NA⟧', (tm + ts) + '⟦tom.sfxA⟧ (حوالي ' + (tm + ts) * (subs.tom.pcg || 120) + ' جرام)');
@@ -888,12 +930,15 @@ var ENG = (function () {
       var ol0 = firstOl(b);
       if (ol0) ol0.items.forEach(function (x, i) { if (x === 'Eat the ⟦ora.the⟧ after the meal.' || x === 'كُل ⟦ora.ANA⟧ بعد الأكل.') fruitSteps.push(i); });
     }
-    var add = mk ? { qar: (mk.q || 0) * 25 + (mk.Q || 0) * qStep(subs), ray: (mk.r || 0) * 50 } : null;
+    // (Dec 24) opts.up: the week's chicken top-up, grams on each of the week's chicken pieces (see topUp)
+    var up = Math.max(0, +opts.up || 0);
+    var add = mk || up ? { qar: mk ? (mk.q || 0) * 25 + (mk.Q || 0) * qStep(subs) : 0, ray: mk ? (mk.r || 0) * 50 : 0, up: up } : null;
     var g0 = b.noGap ? null : boxOnly ? BOX_GAP[lang] : D[lang].days[d].blocks[bi].gap;
     if (g0) b.gap = g0; else delete b.gap;
     b = oneFish(b, lang, subs);
     var out = fishAfter(applyRows(fillBlock(b, lang, subs, sw, add), lang, subs));
     if (mk) out = applyMk(out, lang, subs, mk, fruitSteps);
+    if (up) out = applyUp(out, lang, subs, up);
     if ((opts.skip && opts.skip.length) || (opts.drop && opts.drop.length)) out = applySkip(out, lang, d, bi, subs !== (opts.subs || {}) ? Object.assign({}, opts, { subs: subs }) : opts);
     // what another meal is made with isn't a replacement of the plan's ("instead of shrimp" on a day without shrimp)
     if (A && A.subs) out.body.forEach(function (e) { if (e.chg) e.chg = e.chg.map(function (l) { return (l || []).filter(function (g) { return !A.subs[g]; }); }); });
@@ -938,7 +983,68 @@ var ENG = (function () {
   function beforeBlock(lang, bi, opts) {
     var b = clone(D[lang].before.blocks[bi]);
     if (bi === 1) b = withBagging(b, lang, opts.perm || defaultArr(), 'before', opts.subs, opts.cook);
-    return applyRows(fillBlock(b, lang, opts.subs || {}, {}), lang, opts.subs || {});
+    return applyRows(fillBlock(b, lang, opts.subs || {}, {}, opts.up > 0 ? { up: +opts.up } : null), lang, opts.subs || {});
+  }
+  // ---- Dec 24: the chicken top-up on a card. Its chicken line counts for more (mkAdd, as the week's make-up does), the
+  // card's calories go up with it, and the card says why the piece is bigger. A piece whose minutes are its replacement's
+  // own (thighs, on the bone) gets a first step: cook as written, then check the middle.
+  var UPT = {
+    en: { item: function (n, now, was, up) { return n + ': ' + now + ' g, not ' + was + ' g. Every chicken piece is ' + up + ' g bigger this week, for the protein your replacements leave out.'; },
+          step: function (now) { return 'Changed this week: the piece is bigger (' + now + ' g). Cook it as the steps below say, then cut into the thickest part: if it is still pink, give it 2–3 more minutes.'; } },
+    ar: { item: function (n, now, was, up) { return n + ': ' + now + ' جرام، مش ' + was + ' جرام. كل حتة فراخ أكبر بـ' + up + ' جرام الأسبوع ده، عشان تعوّض البروتين اللي البدايل نقّصته.'; },
+          step: function (now) { return 'متغيّر الأسبوع ده: الحتة أكبر (' + now + ' جرام). اطبخها زي الخطوات اللي تحت، وبعدين اقطع في أتخن حتة: لو لسه لونها وردي، سيبها 2–3 دقايق كمان.'; } }
+  };
+  // how many of the week's pieces a line's amount stands for (the 7 PM card that cooks two pieces has both in one line)
+  function upCount(g, amt) { return upParts(g, g === 'chk' && amt === 400 ? '250+150' : String(amt)); }
+  function applyUp(b, lang, subs, up) {
+    var e = ingTable(b), ol = firstOl(b), en = lang === 'en', T = UPT[lang], items = [], steps = [], dk = 0;
+    if (!e || !e.tags) return b;
+    e.tags.forEach(function (t, ri) {
+      var tl = tagList(t), g = tl[0], alt = subs[g], amt = e.amts ? e.amts[ri] : null;
+      if (tl.length !== 1 || !upOn(g, alt) || typeof amt !== 'number' || /^(or |أو )/.test(plain(e.rows[ri][0]))) return;
+      var n = upCount(g, amt);
+      if (!n) return;
+      var was = gramsOf(g, alt, amt), now = was + up * n;
+      if (!e.mkAdd) e.mkAdd = e.rows.map(function () { return 0; });
+      e.mkAdd[ri] = (e.mkAdd[ri] || 0) + up * n;
+      dk += up * n * (alt ? alt.k : ING[g].k) / 100;
+      items.push(T.item(fill(g === 'chk' ? (en ? '⟦chk.CB⟧' : '⟦chk.RFsA⟧') : (en ? '⟦shr.N⟧' : '⟦shr.NA⟧'), lang, subs, {}), now, was, up));
+      // minutes that follow the weight: the plan's own breast, and a breast in place of the shrimp
+      var byW = g === 'chk' ? !(alt && alt.f && alt.f.tA != null) : /⟦shr\.fry/.test((alt && alt.f && alt.f.time) || '');
+      if (!byW) steps.push(T.step(now));
+    });
+    if (!items.length) return b;
+    if (ol && steps.length) ol.items = steps.concat(ol.items);
+    dk = Math.round(dk);
+    if (dk && b.kcal) { var m = /^(\d+)/.exec(b.kcal); if (m) b.kcal = b.kcal.replace(m[1], String(+m[1] + dk)); }
+    b.mk = b.mk ? { items: items.concat(b.mk.items), kcal: (b.mk.kcal || 0) + dk } : { items: items, kcal: dk };
+    b.up = up;
+    return b;
+  }
+  // How many grams bigger each of the week's chicken pieces is, for these replacements (resolved, the whole week's):
+  // 0 unless one of them makes the protein up with chicken (alt.top). What the plan's own week loses in protein with
+  // them, shared evenly over its chicken pieces, to the nearest 5 g. The week's make-up (balanceWeek) sees the pieces
+  // as they then are, and makes up what is left with its own steps.
+  var upCache = {};
+  function topUp(subs) {
+    subs = subs || {};
+    var gs = Object.keys(subs).filter(function (g) { return subs[g]; }).sort();
+    if (!gs.some(function (g) { return subs[g].top === 'chk'; })) return 0;
+    var key = gs.map(function (g) { return g + '.' + subs[g].id; }).join();
+    if (upCache[key] != null) return upCache[key];
+    var arr = defaultArr(), P = D.nut.cols.indexOf('prot'), F = D.nut.foods, short = 0, per = 0;
+    for (var d = 0; d < 7; d++) D.meta.days[d].blocks.forEach(function (mb, bi) {
+      if (mb.cat !== 'meal') return;
+      var b1 = dayBlock('en', d, bi, { arr: arr, subs: subs }), e = ingTable(b1);
+      short += nutOf(dayBlock('en', d, bi, { arr: arr, subs: {} }), {})[P] - nutOf(b1, subs)[P];
+      if (e && e.tags) e.tags.forEach(function (t, ri) {
+        var tl = tagList(t), g = tl[0], amt = e.amts ? e.amts[ri] : null, f = F[foodOf(g, subs)];
+        if (tl.length !== 1 || !upOn(g, subs[g]) || typeof amt !== 'number' || !f || /^or /.test(plain(e.rows[ri][0]))) return;
+        per += upCount(g, amt) * f[P] / 100;
+      });
+    });
+    var x = short > 0 && per > 0 ? Math.round(short / per / 5) * 5 : 0;
+    return (upCache[key] = x < 10 ? 0 : Math.min(150, x));
   }
   // ex: the week's balancing on top of the usual amounts ({qar: g, ray: g, yog: cups, tom: n, ora: servings, alm: g}).
   // o.mk[ri] says why a line has more (or less) this week.
@@ -950,8 +1056,10 @@ var ENG = (function () {
           n: function (n) { return Math.abs(n) + ' ' + (n > 0 ? 'زيادة' : 'أقل') + ' الأسبوع ده، عشان يعوّض بديل'; },
           alm: 'الأسبوع ده بس، عشان يعوّض بديل' }
   };
-  function listGroups(lang, key, subs, ex) {
-    var L = D[lang][key], en = lang === 'en', M = MKL[lang], add = ex ? { qar: ex.qar || 0, ray: ex.ray || 0, alm: ex.alm || 0 } : null;
+  // up (Dec 24): the week's chicken top-up, grams on each piece
+  function listGroups(lang, key, subs, ex, up) {
+    up = Math.max(0, +up || 0);
+    var L = D[lang][key], en = lang === 'en', M = MKL[lang], add = ex || up ? { qar: (ex && ex.qar) || 0, ray: (ex && ex.ray) || 0, alm: (ex && ex.alm) || 0, up: up } : null;
     return L.groups.map(function (g, gi) {
       var o = clone(g);
       o.rows = o.rows.map(function (r, ri) { var mac = tagList(g.tags && g.tags[ri]).join() === 'mac'; return r.map(function (x) { return fill(mac ? noOrFish(x) : x, lang, subs, {}, gi === 0 ? add : null); }); });
@@ -963,6 +1071,10 @@ var ENG = (function () {
         o.rows.push(en ? [fill('⟦dil.N⟧', lang, subs, {}), '<bdi lang="ar" dir="rtl">' + fill('⟦dil.NA⟧', lang, subs, {}) + '</bdi>', fill('⟦dil.wk⟧', lang, subs, {})] : [fill('⟦dil.NA⟧', lang, subs, {}), fill('⟦dil.wkA⟧', lang, subs, {})]);
         o.tags.push('dil'); o.chg.push(['dil']); o.mk.push('');
       }
+      if (up && gi === 0) o.rows.forEach(function (r, ri) {
+        var tl = tagList(g.tags && g.tags[ri]), n = tl[0] === 'chk' ? 4 : tl[0] === 'shr' ? 2 : 0;
+        if (n && tl.length === 1 && upOn(tl[0], subs[tl[0]])) o.mk[ri] = M.g(up * n);
+      });
       if (!ex || gi !== 0) return o;
       var almDone = false;
       o.rows.forEach(function (r, ri) {
@@ -980,8 +1092,9 @@ var ENG = (function () {
         } else if (!t && ex.egg && (nm === 'Eggs' || nm === 'بيض')) {
           if (/^\d+$/.test(r[ac])) { r[ac] = String(+r[ac] + ex.egg); o.mk[ri] = M.n(ex.egg); }
         } else if (t === 'tun' && ex.tun) {
-          if ((m = /^(\d+) cans?$/.exec(r[ac]))) { var ncn = +m[1] + ex.tun; r[ac] = ncn + (ncn === 1 ? ' can' : ' cans'); o.mk[ri] = M.n(ex.tun); }
-          else if ((m = /^(\d+) (علبة|علب)$/.exec(r[ac]))) { var nca = +m[1] + ex.tun; r[ac] = nca + ' ' + (nca > 2 && nca < 11 ? 'علب' : 'علبة'); o.mk[ri] = M.n(ex.tun); }
+          // (Dec 24: what comes after the count stays: "3 cans of 125 g (about 90 g drained each)")
+          if ((m = /^(\d+) cans?(?= |$)/.exec(r[ac]))) { var ncn = +m[1] + ex.tun; r[ac] = ncn + (ncn === 1 ? ' can' : ' cans') + r[ac].slice(m[0].length); o.mk[ri] = M.n(ex.tun); }
+          else if ((m = /^(\d+) (علبة|علب)(?= |$)/.exec(r[ac]))) { var nca = +m[1] + ex.tun; r[ac] = nca + ' ' + (nca > 2 && nca < 11 ? 'علب' : 'علبة') + r[ac].slice(m[0].length); o.mk[ri] = M.n(ex.tun); }
         } else if (t === 'tom' && ex.tom && subs.tom) {
           var tn = ING.tom.wkN + ex.tom;
           r[ac] = tn + field('tom', en ? 'sfx' : 'sfxA', subs.tom) + (en ? ', about ' : '، حوالي ') + shopW(tn * subs.tom.pcg, lang);
@@ -1367,9 +1480,9 @@ var ENG = (function () {
           sOil: function (n, left) { return left ? 'Changed today: only 1 teaspoon (5 g) of ' + n + '; the salad goes without it.' : 'Changed today: no ' + n + ' in this meal; skip it in the steps below.'; },
           sOilDone: function (n, left) { return left ? 'Changed today: only 1 teaspoon (5 g) of ' + n + ', for the cooking; the salad goes without it (the steps below already say so).' : 'Changed today: no ' + n + ' in this meal (the steps below already leave it out).'; },
           sBrd: 'Changed today: no bread with this meal; it stays in the freezer.',
-          egg: '1 more boiled egg', tun: '1 more can of tuna',
+          egg: '1 more boiled egg', tun: function (n) { return '1 more can of ' + n; },
           sEgg: function (n) { return n === 2 ? 'Changed today: 2 eggs, not 1. Both go in the egg boiler when you wake up; peel both.' : 'Changed today: ' + n + ' eggs, not ' + (n - 1) + '. All ' + n + ' go in the egg boiler when you wake up; peel them all.'; },
-          sTun: 'Changed today: 2 cans of tuna, not 1. Open and drain both the same way, and put all of it on top.',
+          sTun: function (n) { return 'Changed today: 2 cans of ' + n + ', not 1. Open and drain both the same way, and put all of it on top.'; },
           wake: function (n) { return n + ' eggs in the egg boiler today, not ' + (n - 1) + ': the extra one is for breakfast'; } },
     ar: { amt: function (n, now, was, m) { return n + ': ' + now + ' جرام' + (m ? ' (' + m + ')' : '') + ' النهارده بدل ' + was + ' جرام'; },
           cnt: function (n, now, was) { return n + ': ' + now + ' النهارده بدل ' + was; },
@@ -1384,9 +1497,9 @@ var ENG = (function () {
           sOil: function (n, left) { return left ? 'متغيّر النهارده: معلقة صغيرة بس (5 جرام) ' + n + '؛ والسلطة من غيره.' : 'متغيّر النهارده: من غير ' + n + ' في الأكل ده؛ اتخطاه في الخطوات اللي تحت.'; },
           sOilDone: function (n, left) { return left ? 'متغيّر النهارده: معلقة صغيرة بس (5 جرام) ' + n + ' للطبخ؛ والسلطة من غيره (الخطوات اللي تحت مكتوبة كده).' : 'متغيّر النهارده: من غير ' + n + ' في الأكل ده (الخطوات اللي تحت من غيره).'; },
           sBrd: 'متغيّر النهارده: من غير عيش في الأكل ده؛ يفضل في الفريزر.',
-          egg: 'بيضة مسلوقة زيادة', tun: 'علبة تونة زيادة',
+          egg: 'بيضة مسلوقة زيادة', tun: function (n) { return 'علبة ' + n + ' زيادة'; },
           sEgg: function (n) { return n === 2 ? 'متغيّر النهارده: بيضتين بدل بيضة. الاتنين يدخلوا سلاقة البيض أول ما تصحى؛ وقشّر الاتنين.' : 'متغيّر النهارده: ' + n + ' بيضات بدل ' + (n - 1 === 2 ? 'بيضتين' : n - 1) + '. كلهم يدخلوا سلاقة البيض أول ما تصحى؛ وقشّرهم كلهم.'; },
-          sTun: 'متغيّر النهارده: علبتين تونة بدل علبة. افتح وصفّي الاتنين بنفس الطريقة، وحط التونة كلها فوق.',
+          sTun: function (n, all) { return 'متغيّر النهارده: علبتين ' + n + ' بدل علبة. افتح وصفّي الاتنين بنفس الطريقة، وحط ' + all + ' فوق.'; },
           wake: function (n) { return (n === 2 ? 'بيضتين' : n + ' بيضات') + ' في سلاقة البيض النهارده بدل ' + (n - 1 === 1 ? 'بيضة' : n - 1 === 2 ? 'بيضتين' : n - 1) + ': الزيادة للفطار'; } }
   };
   // "1 orange" -> "1 more orange"; "2 small mandarins" -> "2 more small mandarins"; Arabic: "برتقانة" -> "برتقانة زيادة"
@@ -1552,9 +1665,11 @@ var ENG = (function () {
       if (it >= 0) {
         var rt = e.rows[it], gtx = rt[rt.length - 1], ta = e.amts[it];
         var cans = function (h) { return en ? (h === '1 can' ? '2 cans' : null) : (h === 'علبة' ? 'علبتين' : null); };
-        if (typeof ta === 'number' && bumpRow(it, 0, ta, cans)) { e.mkAdd[it] += ta; items.push(M.cnt(F(en ? '⟦tun.N⟧' : '⟦tun.NA⟧'), en ? '2 cans' : 'علبتين', en ? '1 can' : 'علبة')); }
-        else { push(en ? [F('⟦tun.N⟧'), B(F('⟦tun.NA⟧')), '1 can', gtx] : [F('⟦tun.NA⟧'), 'علبة', gtx], 'tun', ta, 'x-tun'); items.push(M.tun); }
-        first.push(M.sTun);
+        // (Dec 24) the can in use: its own drained weight and its own name (canned sardines in place of the tuna)
+        var tg = typeof ta === 'number' ? gramsOf('tun', subs.tun, ta) : 0, tn = F(en ? '⟦tun.n⟧' : '⟦tun.n0A⟧');
+        if (typeof ta === 'number' && bumpRow(it, 0, tg, cans)) { e.mkAdd[it] += tg; items.push(M.cnt(F(en ? '⟦tun.N⟧' : '⟦tun.NA⟧'), en ? '2 cans' : 'علبتين', en ? '1 can' : 'علبة')); }
+        else { push(en ? [F('⟦tun.N⟧'), B(F('⟦tun.NA⟧')), '1 can', gtx] : [F('⟦tun.NA⟧'), 'علبة', gtx], 'tun', ta, 'x-tun'); items.push(M.tun(tn)); }
+        first.push(M.sTun(tn, F('⟦tun.allA⟧')));
       }
     }
     if (first.length) ol.items = first.concat(ol.items);
@@ -1574,11 +1689,12 @@ var ENG = (function () {
     return null;
   }
   // the whole week's changes on the shopping list: {qar: g, ray: g, yog: cups, tom: n, ora: servings, alm: g, egg: n, tun: cans}
-  function mkExtras(byMeal) {
+  // subs (Dec 24): the week's replacements, for the size of the cup that stands in for the qareesh
+  function mkExtras(byMeal, subs) {
     var x = { qar: 0, ray: 0, yog: 0, tom: 0, ora: 0, alm: 0, egg: 0, tun: 0 }, any = false;
     Object.keys(byMeal || {}).forEach(function (id) {
       var o = byMeal[id];
-      x.qar += (o.q || 0) * 25 + (o.Q || 0) * GCUP; x.ray += (o.r || 0) * 50; x.yog += o.y || 0; x.tom += o.t || 0; x.ora += o.f || 0; x.alm += (o.a || 0) * 10;
+      x.qar += (o.q || 0) * 25 + (o.Q || 0) * (qStep(subs) || GCUP); x.ray += (o.r || 0) * 50; x.yog += o.y || 0; x.tom += o.t || 0; x.ora += o.f || 0; x.alm += (o.a || 0) * 10;
       x.egg += o.e || 0; x.tun += o.k || 0;
     });
     Object.keys(x).forEach(function (k) { if (x[k]) any = true; });
@@ -1609,7 +1725,7 @@ var ENG = (function () {
     POSS: POSS, DAY_EN: DAY_EN, DAY_AR: DAY_AR, cups: cups, isGreek: isGreek, ING: function () { return ING; }, needsOf: needsOf, BUY: BUY,
     nutOf: nutOf, leversOf: leversOf, balanceWeek: balanceWeek, solveMk: solveMk, nzero: nzero, mkLever: mkLever, mkExtras: mkExtras,
     altDef: altDef, altList: altList, altSubs: altSubs, freshen: freshen, measure: measure, countOf: countOf, glass: glass, tbsp: tbsp, partsOfKind: partsOfKind,
-    plusRaw: plusRaw
+    plusRaw: plusRaw, topUp: topUp
   };
 })();
 if (typeof module !== 'undefined') module.exports = ENG;

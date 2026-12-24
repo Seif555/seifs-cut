@@ -107,7 +107,7 @@
       offRules: ['Protein first, at every meal: grilled chicken or fish, eggs, ful, tuna, or grilled meat (kofta or kebab). About the size of your palm, cooked.',
         'Half the plate vegetables or salad. Then one portion of rice or one loaf of bread, not both, and no second plate.',
         'Grilled or boiled, not fried. No tahini, toum or mayo, and none of the oil poured on top. Lemon, vinegar and spices are free.',
-        'Water as on a plan day: 3,000 g, your big bottle filled twice. No juice and no sugary drinks; diet soda, and tea or coffee without sugar, are fine.',
+        'Water as on a plan day: 3,000 g, your big bottle filled twice (12 cups of 250 g). No juice and no sugary drinks; diet soda, and tea or coffee without sugar, are fine.',
         'Fruit is the sweet: one or two pieces. If you want a dessert, one small portion, once.',
         "Eat slowly and stop when you're comfortable, not full. No picking at food between meals.",
         'Move: a 30-minute walk or a swim counts as the day\u2019s exercise.',
@@ -424,7 +424,7 @@
       tmTitle: function (kind) { return (kind === 'b' ? 'Bike' : 'Strength circuit') + ': another time'; },
       tmLede: function (day) { return day + ', this day only. The food stays the same: only the timing around it changes.'; },
       tmOpt: { usual: 'Its usual time', wake: 'Before breakfast', brk: 'After breakfast', lun: 'After lunch', din: 'After dinner' },
-      tmHint: { wake: 'Drink a glass of water (about 250 g) first. Breakfast can come straight after.', brk: '1½ to 2 hours after breakfast.', lun: '1½ to 2 hours after lunch.', din: '1½ to 2 hours after dinner, and at least 1 hour before lights out.' },
+      tmHint: { wake: 'Drink a cup of water (about 250 g) first. Breakfast can come straight after.', brk: '1½ to 2 hours after breakfast.', lun: '1½ to 2 hours after lunch.', din: '1½ to 2 hours after dinner, and at least 1 hour before lights out.' },
       tmUsualAfter: 'Straight after the strength circuit',
       tmDone: function (kind, sl, day) { return (kind === 'b' ? 'Bike' : 'Strength circuit') + ' moved to ' + T.en.tmOpt[sl].toLowerCase() + ' on ' + day + '. The meals stay as they are.'; },
       tmBack: function (kind, day) { return (kind === 'b' ? 'Bike' : 'Strength circuit') + ' back at its usual time on ' + day + '.'; },
@@ -530,7 +530,7 @@
       offRules: ['البروتين الأول، في كل وجبة: فراخ أو سمك مشوي، بيض، فول، تونة، أو لحمة مشوية (كفتة أو كباب). حتة قد كف إيدك، مستوية.',
         'نص الطبق خضار أو سلطة. وبعدين حصة واحدة رز أو رغيف عيش واحد، مش الاتنين، ومن غير طبق تاني.',
         'مشوي أو مسلوق، مش مقلي. من غير طحينة ولا تومية ولا مايونيز، ومن غير الزيت اللي بيتحط من فوق. اللمون والخل والبهارات براحتك.',
-        'المية زي يوم الخطة: 3000 جرام، يعني إزازتك الكبيرة مرتين. من غير عصير ولا حاجة ساقعة بسكر؛ الدايت، والشاي أو القهوة من غير سكر، ماشيين.',
+        'المية زي يوم الخطة: 3000 جرام، يعني إزازتك الكبيرة مرتين (12 كوباية، الكوباية 250 جرام). من غير عصير ولا حاجة ساقعة بسكر؛ الدايت، والشاي أو القهوة من غير سكر، ماشيين.',
         'الفاكهة هي الحلو: حباية أو اتنين. ولو نفسك في حلو، حتة صغيرة، مرة واحدة.',
         'كُل على مهلك، ووقّف لما تبقى مرتاح، مش لما تتملي. ومن غير تسالي بين الوجبات.',
         'اتحرك: مشي نص ساعة أو عوم يتحسب تمرين اليوم.',
@@ -1752,6 +1752,19 @@
     });
     return out;
   }
+  // (Dec 24) The chicken top-up of the week bought in shop S: how many grams bigger each of its chicken pieces is, to
+  // put back the protein that week's replacements leave out (ENG.topUp). It goes by the replacements in place when
+  // that week's chicken was bought and cut: one picked after Saturday's bagging can't make a bagged piece bigger, so
+  // the week's make-up makes that one up its usual way. Bought day by day, the chicken is bought for its meal, so
+  // every replacement of the week counts.
+  var upMemo = {};
+  function upFor(S) {
+    if (!S || !state) return 0;
+    var m = subMap(S, null);
+    if (!buyDay()) subFresh(S, null).forEach(function (g) { delete m[g]; });
+    var key = JSON.stringify(m);
+    return upMemo[key] != null ? upMemo[key] : (upMemo[key] = ENG.topUp(ENG.resolve(m)));
+  }
   // a week's meals use what was bought the Saturday before; Saturday's shopping and bagging use that day's shop
   function ctxFor(k, d, bi, arr) {
     arr = arr || arrFor(k);
@@ -1767,7 +1780,7 @@
     if (meal && !al && (!arr || sameArr(arr, arrFor(k)))) mk = mkWeek(k).byMeal[d + '-' + bi] || null;
     // the wake-up card boils breakfast's eggs: one more when the week's make-up adds an egg to breakfast
     if (cat === 'wake' && (!arr || sameArr(arr, arrFor(k))) && SWD.block.B[d] != null) { var bm = mkWeek(k).byMeal[d + '-' + SWD.block.B[d]]; eggPlus = bm && bm.e > 0 ? bm.e : 0; }
-    var b = ENG.dayBlock(lang, d, bi, { arr: x.arr, perm: arrFor(x.next), store: x.store, subs: ENG.freshen(ENG.resolve(x.map), x.fresh), mk: mk, skip: meal ? skipFor(k, d, bi, x.arr, al) : null, eggPlus: eggPlus,
+    var b = ENG.dayBlock(lang, d, bi, { arr: x.arr, perm: arrFor(x.next), store: x.store, subs: ENG.freshen(ENG.resolve(x.map), x.fresh), up: upFor(x.shopK), mk: mk, skip: meal ? skipFor(k, d, bi, x.arr, al) : null, eggPlus: eggPlus,
       drop: meal || cat === 'prep' ? dropFor(k, d, bi) : null,
       cook: cookFor(k), cookNext: buyCookFor(x.next), alt: al, sunAlt: d === 0 && bi === 3 && !!altAt(k, 0, SWD.block.D[0], x.arr),
       tueAlt: d === 2 && bi === 3 && !!altAt(k, 2, SWD.block.D[2], x.arr),
@@ -1837,7 +1850,7 @@
   }
   // Dec 3: what a meal is made of that a week can have too much of: fish (more fish meals than the plan's week has),
   // tuna (cans) and red meat
-  var GROUP_FISH = { sar: 1, mac: 1, tun: 1, shr: 1, til: 1 }, NOT_FISH = { 'shr.chicken': 1, 'shr.chkbone': 1, 'shr.chkthigh': 1, 'shr.chkleg': 1, 'shr.beef': 1 };
+  var GROUP_FISH = { sar: 1, mac: 1, tun: 1, shr: 1, til: 1 }, NOT_FISH = { 'shr.chicken': 1, 'shr.chkplain': 1, 'shr.chkbone': 1, 'shr.chkthigh': 1, 'shr.chkleg': 1, 'shr.beef': 1 };
   function mealGroups(b, map, A) {
     var g = { fish: 0, tun: 0, red: 0 }, subs = Object.assign({}, map || {}, (A && A.subs) || {});
     (b.body || []).forEach(function (e) {
@@ -2021,7 +2034,7 @@
     if (s.skip) Object.keys(s.skip).forEach(function (key) { if (key.slice(0, 10) === k) sk[key] = s.skip[key]; });
     var nb = s.nobuy && s.nobuy[k] ? s.nobuy[k] : null;
     var off = [0, 1, 2, 3, 4, 5, 6].filter(function (d) { return offDay(k, d); }).join('');
-    return JSON.stringify([k, arrFor(k), arrFor(addK(k, 7)), storeFor(k), s.sub || null, s.mk && s.mk[k] || null, sk, !!(s.mkHold && s.mkHold[k]), off, cookSig(k), cookSig(addK(k, 7)), altSig(k), nb, xtWeek(k).map(function (x) { return x.d + ':' + x.kcal; }).join()]);
+    return JSON.stringify([k, arrFor(k), arrFor(addK(k, 7)), storeFor(k), s.sub || null, s.mk && s.mk[k] || null, sk, !!(s.mkHold && s.mkHold[k]), off, cookSig(k), cookSig(addK(k, 7)), altSig(k), nb, xtWeek(k).map(function (x) { return x.d + ':' + x.kcal; }).join(), upFor(addK(k, -1)), buyDay()]);
   }
   function holdOn(k) { return !!(state && state.mkHold && state.mkHold[k]); }
   // Dec 4: a week that is over and was changed afterwards is shut: every meal of it keeps what it was shown with
@@ -2049,7 +2062,7 @@
       if (off) m.cur = m.base.slice();
       else if (f) { m.cur = f.v.slice(); m.fixed = f.m || 0; }
       else {
-        o.subs = subs; o.skip = sk; o.alt = al; o.drop = dr;
+        o.subs = subs; o.skip = sk; o.alt = al; o.drop = dr; o.up = upFor(x.shopK);
         var cb = ENG.dayBlock('en', d, bi, o), slot = past || al ? null : ENG.mkLever(d, bi, wide);
         m.cur = ENG.nutOf(cb, subs);
         if (slot) m.levers = ENG.leversOf(cb, subs, slot, wide, dr);
@@ -2128,7 +2141,7 @@
       if (touched && touched.indexOf(m.id) >= 0) {
         var x = ctxFor(k, m.d, m.bi), subs = ENG.resolve(x.map), al = offDay(k, m.d) ? null : altRaw(k, m.d, m.bi, x.arr);
         if (al) mo = null;
-        v = ENG.nutOf(ENG.dayBlock('en', m.d, m.bi, { arr: x.arr, perm: arrFor(x.next), store: x.store, subs: subs, mk: mo, skip: skipFor(k, m.d, m.bi, x.arr, al), drop: dropFor(k, m.d, m.bi), alt: al }), subs);
+        v = ENG.nutOf(ENG.dayBlock('en', m.d, m.bi, { arr: x.arr, perm: arrFor(x.next), store: x.store, subs: subs, up: upFor(x.shopK), mk: mo, skip: skipFor(k, m.d, m.bi, x.arr, al), drop: dropFor(k, m.d, m.bi), alt: al }), subs);
       } else {
         v = m.cur.slice();
         var av = m.fixed == null ? old.addV[m.id] : null;
@@ -3500,7 +3513,7 @@
     en: {
       timing: 'Timing:', sep: ', ',
       when: { wake: 'Before breakfast', brk: '1½ to 2 hours after breakfast', lun: '1½ to 2 hours after lunch', din: '1½ to 2 hours after dinner', after: 'Straight after' },
-      pre: { wake: 'Before breakfast is fine: drink a glass of water (about 250 g) first', brk: 'At least 1½ hours after breakfast', lun: 'At least 1½ hours after lunch', din: 'At least 1½ hours after dinner', after: 'Straight after the strength circuit is fine' },
+      pre: { wake: 'Before breakfast is fine: drink a cup of water (about 250 g) first', brk: 'At least 1½ hours after breakfast', lun: 'At least 1½ hours after lunch', din: 'At least 1½ hours after dinner', after: 'Straight after the strength circuit is fine' },
       post: { wake: 'and breakfast can come straight after', brkL: 'and lunch can come straight after', brkS: 'and the snack can come straight after', lun: 'and dinner can come straight after', din: 'and at least 1 hour before lights out', bike: 'and the bike can follow straight after' },
       lunS: ', and at least 1½ hours before the strength circuit.', lunB: ', and at least 1½ hours before the bike.', snB: ', and at least 30 minutes before the bike.',
       sThenB: ', and the bike can follow straight after.', sThenD: ', and dinner can come straight after.',
@@ -3745,7 +3758,7 @@
       var had = {}, plan = {};
       ENG.needsOf(blockAt('en', k, d, bi)).forEach(function (n) { had[n.id] = (had[n.id] || 0) + n.n; });
       var y = clone(state); delete y.skip[k + '|' + d + '-' + bi];
-      withState(y, function () { ENG.needsOf(ENG.dayBlock('en', d, bi, { arr: x.arr, perm: arrFor(x.next), store: x.store, subs: ENG.resolve(x.map), cook: cookFor(k) })).forEach(function (n) { plan[n.id] = (plan[n.id] || 0) + n.n; }); });
+      withState(y, function () { ENG.needsOf(ENG.dayBlock('en', d, bi, { arr: x.arr, perm: arrFor(x.next), store: x.store, subs: ENG.resolve(x.map), up: upFor(x.shopK), cook: cookFor(k) })).forEach(function (n) { plan[n.id] = (plan[n.id] || 0) + n.n; }); });
       Object.keys(plan).forEach(function (g) {
         var spare = plan[g] - (had[g] || 0), key = k + '|' + g + '|' + (ENG.BUY[g] && ENG.BUY[g].each ? d : 'w');
         if (spare > 0 && state.buy.got[key] && agg[g]) agg[g].left += spare;
@@ -4002,8 +4015,8 @@
   }
   function hintHtml() { return '<p class="hint">' + ICON_SWAP + '<span>' + esc(T_().repHint) + '</span></p>'; }
   function shopGroups(list, S) {
-    var key = list === 'f' ? 'first' : 'weekly', subs = ENG.resolve(subMap(S, null)), ex = ENG.mkExtras(mkWeek(addK(S, 1)).byMeal);
-    var g = ENG.listGroups(prefs.lang, key, subs, ex), ge = prefs.lang === 'en' ? g : ENG.listGroups('en', key, subs, ex);
+    var key = list === 'f' ? 'first' : 'weekly', subs = ENG.resolve(subMap(S, null)), ex = ENG.mkExtras(mkWeek(addK(S, 1)).byMeal, subs), up = upFor(S);
+    var g = ENG.listGroups(prefs.lang, key, subs, ex, up), ge = prefs.lang === 'en' ? g : ENG.listGroups('en', key, subs, ex, up);
     g.forEach(function (o, gi) { o.sig = ge[gi].rows.map(function (r) { return stripTags(r[0]) + '|' + stripTags(r[r.length - 1]); }); });
     var rows = g[0] && g[0].rows;
     if (rows) {
@@ -4452,7 +4465,7 @@
     var t = T_(), lang = prefs.lang;
     var d1 = state && state.start ? parseYmd(state.start) : nextSunday(clock().day);
     var sat = addDays(d1, -1), S = ymd(sat);
-    var subs = ENG.resolve(subMap(S, null)), opts = { perm: arrFor(ymd(d1)), subs: subs, cook: buyCookFor(ymd(d1)) };
+    var subs = ENG.resolve(subMap(S, null)), opts = { perm: arrFor(ymd(d1)), subs: subs, cook: buyCookFor(ymd(d1)), up: upFor(S) };
     var b0 = ENG.beforeBlock(lang, 0, opts), b1 = ENG.beforeBlock(lang, 1, opts), fg = shopGroups('f', S), byDay = buyDay();
     var h = '<h2>' + esc(t.startTitle) + '</h2><div class="banner"><p>' + t.startBanner(esc(fmtDate(d1, true)), esc(fmtDate(sat, true))) + '</p></div>';
     // 1. shopping

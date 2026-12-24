@@ -49,7 +49,13 @@ parts and build.
   one meal at a time only (`one`), count as red meat for the week (`red`), stand in for only part of the food with
   something else for the rest (`mode: "part"` or `share`, with `plus`: half the chicken, lean beef for the other half),
   and name itself its own way in a card's title (a field ending in `^`). `⟦chk.+180⟧` after a cooked weight adds the
-  cooked weight of what shares the plate, and nothing otherwise.
+  cooked weight of what shares the plate, and nothing otherwise. Since Dec 24 a replacement can also make the protein
+  it loses up with chicken (`top: "chk"`): with one of those picked, every chicken piece of the week is the same few
+  grams bigger (`topUp` in the engine works out how many, and the app passes it to every card and list as `up`). `up`
+  on a replacement of the shrimp marks its piece as one of the week's chicken pieces; `max` caps the whole cups one
+  line gets, and `cupW` names the cup. `⟦chk.fry200⟧`, `⟦chk.dfr250+150⟧` and `⟦shr.cnt140+140⟧` are minutes in the air
+  fryer, minutes on defrost and "about how many breasts", worked out from the piece's weight (the number in the token,
+  plus the top-up), so a bigger piece gets its own minutes.
 - `sw`: swapping meals between days, the other meals, the weekly limits on fish, tuna and red meat.
 - `nut`: the nutrition table (calories and 20 nutrients per 100 g of each food) the make-up balances.
 
@@ -114,6 +120,7 @@ goes from Progress to the Plan by its tab rather than by a reload.
 | `t_alt.js`, `t_alt_ar.js` | "Another meal": the choices, their order, the weekly limits, what follows a pick, the groceries |
 | `t_back.js` | Going back: a day's meals from Progress; changing this week's and last week's cards afterwards; meals already eaten keep what they had |
 | `t_beef.js` | Lean beef in place of the chicken or the shrimp, or for half of it: the cards in both languages, one meal at a time, never from a shopping list, red meat counted for the week |
+| `t_cheap.js` | (Engine, then the page.) The cheaper replacements: canned sardines for the tuna, a whole big cup of the plan's low-fat yogurt for the qareesh, chicken with no capsule for the shrimp. The week's chicken top-up: one number on every piece, on Saturday's cutting and bags, each card, its minutes, the lists and the week's balance; not on pieces bagged before the replacement was picked. Water in cups on every line that has an amount |
 | `t_chk.js` | Chicken in place of the shrimp: every cut, the steps, the omega-3 capsule |
 | `t_cu.js` | No "Yesterday's workouts" card; past workouts changed on Progress |
 | `t_dill.js` | Dill's replacements and the "didn't have it" X |

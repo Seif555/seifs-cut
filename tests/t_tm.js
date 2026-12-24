@@ -87,7 +87,7 @@ async function pick(p, id, v) {
   assert.deepStrictEqual(s.exAt['2026-12-21'], { b: 'wake' });
   assert.deepStrictEqual(await order(p), ['1-0', '1-5', '1-1', '1-2', '1-3', '1-4', '1-8', '1-6', '1-7']);
   assert.strictEqual(await when(p, '1-5'), 'Before breakfast');
-  assert.strictEqual(await gap(p, '1-5'), 'Before breakfast is fine: drink a glass of water (about 250 g) first, and breakfast can come straight after.');
+  assert.strictEqual(await gap(p, '1-5'), 'Before breakfast is fine: drink a cup of water (about 250 g) first, and breakfast can come straight after.');
   assert.strictEqual(await gap(p, '1-4'), 'At least 3 hours after breakfast.', 'the office snack');
   assert.strictEqual(await when(p, '1-8'), 'When you get home', 'rice on');
   assert.ok((await body(p, '1-8')).includes('The rice looks after itself.') && !(await body(p, '1-8')).includes('Now the bike'));

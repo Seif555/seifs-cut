@@ -1308,7 +1308,10 @@ var ENG = (function () {
   // seed (Dec 9): the steps the same levers had before something came on top (extra food). The search also starts from
   // them, and what it finds that way is kept unless starting afresh is clearly better: the cards then change only where
   // a change pays, not because the search happened to end somewhere else.
-  function solveMk(levers, need, pen, e, tol, kpen, seed) {
+  // dayf (Dec 24): {gap: each day's calories over the plan before any step, lim: how far below its plan each day may
+  // end, pen: cost per kcal below that}. With it, a step is never taken off a day that is already as light as the
+  // plan's lightest day: what a replacement adds is taken off the days that got more, or stays.
+  function solveMk(levers, need, pen, e, tol, kpen, seed, dayf) {
     var J = levers.length;
     if (!J) return [];
     var NI = []; for (var i0 = 1; i0 < need.length; i0++) NI.push(i0);
@@ -1377,6 +1380,11 @@ var ENG = (function () {
       });
       NI.forEach(function (n) { var sh = need[n] - tot[n]; if (sh > 0) fsum += pen[n] * sh; });
       var dev = Math.abs(e + tot[0]); if (dev > tol) fsum += kpen * (dev - tol);
+      if (dayf) {
+        var dk = dayf.gap.slice();
+        levers.forEach(function (l, j) { if (xs[j] && l.day != null) dk[l.day] += l.vec[0] * xs[j]; });
+        for (var dn = 0; dn < dk.length; dn++) if (dayf.lim[dn] != null && dk[dn] < -dayf.lim[dn]) fsum += dayf.pen * (-dayf.lim[dn] - dk[dn]);
+      }
       return fsum;
     }
     function whole(v, j) { return Math.max(0, Math.min(levers[j].cap, Math.round(v))); }
@@ -1419,21 +1427,33 @@ var ENG = (function () {
   // for them, as far as the protein, vitamins and minerals allow.
   // Returns {byMeal: {id: {q, r, t, f, b, y, a, kcal}}, addV: {id: nutrients the changes add}, short: [columns still short],
   // kcal: calories over the plan after the changes, resid: what is left for the next week}.
-  function balanceWeek(meals, days, carry, extra) {
-    var base = nzero(), cur = nzero(), levers = [], owner = [];
+  // opt.dayFloor (Dec 24): no day may end lighter than the plan's lightest day (less DAY_TOL). The week was balanced as
+  // one sum before: with some replacements that took the bread off both office days and put eggs and yogurt on
+  // Thursday, so Monday and Wednesday ended well under the plan's own lightest day. With the floor a day that falls
+  // under it gets food back, and what a replacement adds is taken off the days that have room, or stays in the week.
+  var DAY_TOL = 25, DAY_PEN = 3;
+  function balanceWeek(meals, days, carry, extra, opt) {
+    var base = nzero(), cur = nzero(), levers = [], owner = [], dBase = {}, dGap = {};
     meals.forEach(function (m) {
       for (var i = 0; i < base.length; i++) { base[i] += m.base[i]; cur[i] += m.cur[i]; }
+      dBase[m.d] = (dBase[m.d] || 0) + m.base[0]; dGap[m.d] = (dGap[m.d] || 0) + m.cur[0] - m.base[0];
       (m.levers || []).forEach(function (l) {
         // a tiny preference for later meals, so ties go to the end of the week
-        levers.push({ t: l.t, s: l.s, cap: l.cap, cost: l.cost + 0.002 * (6 - m.d), vec: l.vec, g: m.id }); owner.push(m.id);
+        levers.push({ t: l.t, s: l.s, cap: l.cap, cost: l.cost + 0.002 * (6 - m.d), vec: l.vec, g: m.id, day: m.d }); owner.push(m.id);
       });
     });
+    var dayf = null;
+    if (opt && opt.dayFloor) {
+      var dks = Object.keys(dBase), low = Math.min.apply(null, dks.map(function (d) { return dBase[d]; }));
+      dayf = { gap: [], lim: [], pen: DAY_PEN };
+      for (var dq = 0; dq < 7; dq++) { dayf.gap.push(dGap[dq] || 0); dayf.lim.push(dBase[dq] != null ? dBase[dq] - low + DAY_TOL : null); }
+    }
     var xk = Math.max(0, +extra || 0), nd = needOf(base, cur, days), e = cur[0] - base[0] + (carry && carry.kcal || 0) + xk;
     if (carry && carry.need) for (var c = 1; c < nd.need.length; c++) if (carry.need[c] > 0) nd.need[c] += carry.need[c];
     // (Dec 9) What came on top: this week's extra food, and the calories of an earlier week's that it passed on. The week
     // is solved without it first, and with it from there, so only what pays for it changes.
-    var xin = xk + Math.max(0, carry && carry.xk || 0), x0 = xin > 0 ? solveMk(levers, nd.need, nd.pen, e - xin, KTOL, 1) : null;
-    var x = solveMk(levers, nd.need, nd.pen, e, KTOL, 1, x0), byMeal = {}, addV = {}, got = nzero();
+    var xin = xk + Math.max(0, carry && carry.xk || 0), x0 = xin > 0 ? solveMk(levers, nd.need, nd.pen, e - xin, KTOL, 1, null, dayf) : null;
+    var x = solveMk(levers, nd.need, nd.pen, e, KTOL, 1, x0, dayf), byMeal = {}, addV = {}, got = nzero();
     levers.forEach(function (l, j) {
       if (!x[j]) return;
       var o = byMeal[owner[j]] || (byMeal[owner[j]] = { q: 0, Q: 0, r: 0, t: 0, f: 0, b: 0, o: 0, y: 0, a: 0, e: 0, k: 0, kcal: 0 });
@@ -1461,7 +1481,9 @@ var ENG = (function () {
     }
     // a few dozen calories over is not worth moving into next week; nor are calories that came with putting protein back
     // (Dec 9: of those, only what is left of the food eaten on top of the plan moves on)
-    var mv = kc > 0 && nd.need[P] > 0 ? Math.min(xleft, xk) : kc;
+    // (Dec 24) with the day floor, calories a replacement adds that no day has room to give back stay in the week:
+    // they would be left over again every week, so they are not passed on either
+    var mv = kc > 0 && (nd.need[P] > 0 || dayf) ? Math.min(xleft, xk) : kc;
     rest[0] = Math.abs(mv) > 2 * KTOL ? mv : 0;
     return { byMeal: byMeal, addV: addV, short: short, kcal: Math.round(kc), resid: { need: rest, kcal: rest[0] }, floor: nd.floor, base: base, cur: cur, got: got, extra: xk, xleft: xleft };
   }

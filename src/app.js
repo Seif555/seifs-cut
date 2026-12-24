@@ -2029,6 +2029,9 @@
     return n;
   }
   var mkCache = {}, mkCacheN = 0;
+  // (Dec 24) From the week of Dec 27 the week's make-up keeps every day at least as full as the plan's lightest day
+  // (ENG.balanceWeek's dayFloor). Earlier weeks keep the make-up they were shown with.
+  var FLOOR_FROM = '2026-12-27';
   function mkSig(k) {
     var s = state || {}, sk = {};
     if (s.skip) Object.keys(s.skip).forEach(function (key) { if (key.slice(0, 10) === k) sk[key] = s.skip[key]; });
@@ -2076,7 +2079,7 @@
       if (Math.abs(cv[0]) >= 1 || cv.some(function (x, i) { return i > 0 && x > 1e-6; })) { carry = { need: cv, kcal: cv[0], xk: P.xtra.length && cv[0] > 0 ? cv[0] : 0 }; P.alts.forEach(function (a) { alts[a] = 1; }); skips = P.skips.concat(skips); altMeals = P.altMeals.concat(altMeals); Object.keys(P.drops || {}).forEach(function (g) { if (!drops[g]) drops[g] = P.drops[g]; }); if (cv[0] > 0) xt = P.xtra.concat(xt); }
     }
     // (Dec 9) what was eaten on top of the plan this week: the meals still ahead give that much less, as far as they can
-    var r = ENG.balanceWeek(meals, 7, carry, xk);
+    var r = ENG.balanceWeek(meals, 7, carry, xk, { dayFloor: k >= FLOOR_FROM });
     meals.forEach(function (m) { if (m.fixed) r.byMeal[m.id] = m.fixed; });
     r.meals = meals; r.alts = Object.keys(alts); r.carried = !!carry; r.skips = skips; r.altMeals = altMeals; r.drops = drops; r.k = k; r.xtra = xt;
     if (++mkCacheN > 60) { mkCache = {}; mkCacheN = 1; }
